@@ -57,6 +57,18 @@
   --g5: #e6b86a;
   --g5-2: #63d6b0;
   --g5-soft: rgba(230, 184, 106, 0.14);
+  --g6: #34e5d0;
+  --g6-2: #ffc857;
+  --g6-soft: rgba(52, 229, 208, 0.14);
+  --g7: #4cd6c4;
+  --g7-2: #ffc857;
+  --g7-soft: rgba(76, 214, 196, 0.14);
+  --g8: #ffca63;
+  --g8-2: #f4a261;
+  --g8-soft: rgba(255, 202, 99, 0.16);
+  --g9: #ff6b5c;
+  --g9-2: #ffd166;
+  --g9-soft: rgba(255, 107, 92, 0.16);
 
   /* Spacing */
   --sp-1: 0.25rem;
@@ -115,6 +127,10 @@
 [data-theme="advmath"] { --theme: var(--g3); --theme-2: var(--g3-2); --theme-soft: var(--g3-soft); }
 [data-theme="memo"] { --theme: var(--g4); --theme-2: var(--g4-2); --theme-soft: var(--g4-soft); }
 [data-theme="nusantara"] { --theme: var(--g5); --theme-2: var(--g5-2); --theme-soft: var(--g5-soft); }
+[data-theme="refleks"] { --theme: var(--g6); --theme-2: var(--g6-2); --theme-soft: var(--g6-soft); }
+[data-theme="kata"] { --theme: var(--g7); --theme-2: var(--g7-2); --theme-soft: var(--g7-soft); }
+[data-theme="susun"] { --theme: var(--g8); --theme-2: var(--g8-2); --theme-soft: var(--g8-soft); }
+[data-theme="piksel"] { --theme: var(--g9); --theme-2: var(--g9-2); --theme-soft: var(--g9-soft); }
 [data-theme="hub"] { --theme: var(--brand); --theme-2: var(--accent); --theme-soft: var(--brand-soft); }
 
 /* Reduced motion */

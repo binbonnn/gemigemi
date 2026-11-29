@@ -14,6 +14,8 @@ rules_version = '2';
      • Room multiplayer (1v1)     : duels, knowledge_duels, advmath_duels, memo_duels
      • Memo Mayhem (Auth anonim)  : memo_names, memo_profiles, memo_boards
      • Nusantara Sirna            : ns_players, ns_secrets, ns_scores, ns_rooms
+     • Duel Refleks               : refleks_records, refleks_daily,
+                                    refleks_duels, refleks_duel_wins
 
     TIDAK ADA localStorage/sessionStorage untuk data user. Tamu tidak
     menulis data apa pun; semua data permanen milik UID Firebase Auth.
@@ -24,7 +26,8 @@ rules_version = '2';
      3. Uji dulu dengan Firestore Emulator sebelum produksi.
 
    PENTING — identitas & penulisan permanen:
-     Game 1–4 (skor & duel) dan rekor permanen kini memakai Firebase Auth anonim, jadi
+     Game 1–4 dan Duel Refleks (skor & duel) serta rekor permanen kini memakai
+     Firebase Auth anonim, jadi
      Rules memeriksa BENTUK data dan uid == request.auth.uid.
      Klien yang dimodifikasi tetap bisa mengirim skor palsu. Rules tetap
      menolak field tak dikenal, tipe salah, nilai
@@ -113,6 +116,248 @@ service cloud.firestore {
         && request.resource.data.keys().hasOnly(['name', 'avatar', 'wins', 'updatedAt', 'uid']);
     }
 
+    function validRefleksRecord() {
+      return isSignedIn()
+        && validPlayerName(request.resource.data.name)
+        && validAvatar(request.resource.data.avatar)
+        && isInt(request.resource.data.score, 0, 1000000)
+        && isNum(request.resource.data.avg, 0, 10000)
+        && isNum(request.resource.data.consistency, 0, 10000)
+        && isInt(request.resource.data.correct, 0, 100000)
+        && isStr(request.resource.data.mode, 0, 20)
+        && validTime(request.resource.data.ts)
+        && optionalUid(request.resource.data)
+        && request.resource.data.keys().hasOnly(['name', 'avatar', 'score', 'avg', 'consistency', 'correct', 'mode', 'ts', 'uid']);
+    }
+
+    function validRefleksSeat(p) {
+      return p == null
+        || (p is map
+          && isStr(p.uid, 1, 128)
+          && validPlayerName(p.name)
+          && validAvatar(p.avatar)
+          && (!('ready' in p) || p.ready == null || p.ready is bool)
+          && validTime(p.lastSeen)
+          && p.keys().hasOnly(['uid', 'name', 'avatar', 'ready', 'lastSeen']));
+    }
+
+    function validRefleksCards(v) {
+      return v is map
+        && v.keys().hasAll(['host', 'guest'])
+        && v.keys().hasOnly(['host', 'guest'])
+        && (v.host == null || isStr(v.host, 0, 20))
+        && (v.guest == null || isStr(v.guest, 0, 20));
+    }
+
+    function validRefleksRoom(d) {
+      return d is map
+        && isInt(d.v, 1, 1)
+        && validDuelCode(d.code)
+        && d.code.size() == 5
+        && d.status in ['waiting', 'playing', 'finished', 'abandoned']
+        && d.mode in ['klasik', 'campur', 'taktis']
+        && isInt(d.seed, 0, 2147483647)
+        && isInt(d.round, 0, 9999)
+        && validRefleksCards(d.cards)
+        && d.messages is list
+        && d.messages.size() <= 200
+        && (!('result' in d) || d.result == null || d.result is map)
+        && (!('winner' in d) || d.winner == null || d.winner in ['host', 'guest', 'draw'])
+        && d.host != null
+        && validRefleksSeat(d.host)
+        && validRefleksSeat(d.guest)
+        && validTime(d.createdAt)
+        && validTime(d.updatedAt)
+        && (!('leftBy' in d) || d.leftBy == null || isStr(d.leftBy, 0, 128))
+        && d.keys().hasOnly(['v', 'code', 'status', 'mode', 'seed', 'round', 'cards', 'messages', 'result', 'winner', 'host', 'guest', 'createdAt', 'updatedAt', 'leftBy']);
+    }
+
+    function validSusunRecord() {
+      return isSignedIn()
+        && validPlayerName(request.resource.data.name)
+        && validAvatar(request.resource.data.avatar)
+        && isInt(request.resource.data.score, 0, 1000000)
+        && isInt(request.resource.data.kata, 0, 200)
+        && isInt(request.resource.data.bintang, 0, 3)
+        && isStr(request.resource.data.mode, 0, 40)
+        && validTime(request.resource.data.ts)
+        && optionalUid(request.resource.data)
+        && request.resource.data.keys().hasOnly(['name', 'avatar', 'score', 'kata', 'bintang', 'mode', 'ts', 'uid']);
+    }
+
+    function validSusunRoom(d) {
+      return d is map
+        && isInt(d.v, 1, 1)
+        && validDuelCode(d.code)
+        && d.code.size() == 5
+        && d.status in ['waiting', 'playing', 'finished', 'abandoned']
+        && d.mode in ['race', 'coop']
+        && isInt(d.seed, 0, 2147483647)
+        && isInt(d.round, 0, 9999)
+        && d.cards is map
+        && d.messages is list
+        && d.messages.size() <= 200
+        && (!('result' in d) || d.result == null || d.result is map)
+        && (!('winner' in d) || d.winner == null || d.winner in ['host', 'guest', 'draw'])
+        && d.game == 'susun'
+        && d.phase in ['lobby', 'ready', 'play', 'beber', 'finished']
+        && isInt(d.epoch, 0, 9999999999999)
+        && isInt(d.ronde, 0, 99)
+        && (!('rak' in d) || d.rak == null || d.rak is map)
+        && (!('kataKunci' in d) || d.kataKunci == null || isStr(d.kataKunci, 0, 8))
+        && (!('emasJadwal' in d) || d.emasJadwal == null || d.emasJadwal is list)
+        && (!('jadwal' in d) || d.jadwal == null || d.jadwal is list)
+        && (!('mulaiMs' in d) || d.mulaiMs == null || isInt(d.mulaiMs, 0, 9999999999999))
+        && (!('durasiMs' in d) || d.durasiMs == null || isInt(d.durasiMs, 0, 300000))
+        && (!('skor' in d) || d.skor == null || d.skor is map)
+        && (!('progres' in d) || d.progres == null || d.progres is map)
+        && (!('beber' in d) || d.beber == null || d.beber is map)
+        && (!('kata' in d) || d.kata == null || d.kata is map)
+        && (!('selesai' in d) || d.selesai == null || d.selesai is map)
+        && (!('hasil' in d) || d.hasil == null || d.hasil is map)
+        && (!('joker' in d) || d.joker is bool)
+        && (!('diam' in d) || d.diam is bool)
+        && (!('reaksi' in d) || d.reaksi is list)
+        && (!('deadlineMs' in d) || d.deadlineMs == null || validTime(d.deadlineMs))
+        && d.host != null
+        && validRefleksSeat(d.host)
+        && validRefleksSeat(d.guest)
+        && validTime(d.createdAt)
+        && validTime(d.updatedAt)
+        && (!('leftBy' in d) || d.leftBy == null || isStr(d.leftBy, 0, 128))
+        && d.keys().hasOnly(['v', 'code', 'status', 'mode', 'seed', 'round', 'cards', 'messages', 'result', 'winner',
+          'host', 'guest', 'createdAt', 'updatedAt', 'leftBy', 'game', 'phase', 'epoch', 'ronde', 'rak', 'kataKunci',
+          'emasJadwal', 'jadwal', 'mulaiMs', 'durasiMs', 'skor', 'progres', 'beber', 'kata',
+          'selesai', 'hasil', 'joker', 'diam', 'reaksi', 'deadlineMs']);
+    }
+
+    function susunRoomParticipant(d) {
+      return isSignedIn()
+        && ((d.host != null && d.host.uid == request.auth.uid)
+          || (d.guest != null && d.guest.uid == request.auth.uid));
+    }
+
+    function susunSeatStable(oldSeat, newSeat) {
+      return (oldSeat == null && newSeat == null)
+        || (oldSeat != null && newSeat != null
+          && newSeat.uid == oldSeat.uid
+          && newSeat.name == oldSeat.name
+          && newSeat.avatar == oldSeat.avatar);
+    }
+
+    function susunSeatsStable(oldRoom, newRoom) {
+      return susunSeatStable(oldRoom.host, newRoom.host)
+        && ((oldRoom.guest == null && newRoom.guest == null)
+          || (oldRoom.guest == null
+            && newRoom.guest != null
+            && newRoom.guest.uid == request.auth.uid)
+          || susunSeatStable(oldRoom.guest, newRoom.guest));
+    }
+
+    function validKataRecord() {
+      return isSignedIn()
+        && validPlayerName(request.resource.data.name)
+        && validAvatar(request.resource.data.avatar)
+        && isInt(request.resource.data.score, 0, 1000000)
+        && isInt(request.resource.data.percobaan, 0, 99)
+        && isInt(request.resource.data.panjang, 0, 9)
+        && request.resource.data.menang is bool
+        && isStr(request.resource.data.mode, 0, 40)
+        && validTime(request.resource.data.ts)
+        && optionalUid(request.resource.data)
+        && request.resource.data.keys().hasOnly(['name', 'avatar', 'score', 'percobaan', 'panjang', 'menang', 'mode', 'ts', 'uid']);
+    }
+
+    function validKataRoom(d) {
+      return d is map
+        && isInt(d.v, 1, 1)
+        && validDuelCode(d.code)
+        && d.code.size() == 5
+        && d.status in ['waiting', 'playing', 'finished', 'abandoned']
+        && d.mode in ['sandi', 'coop']
+        && isInt(d.seed, 0, 2147483647)
+        && isInt(d.round, 0, 9999)
+        && d.cards is map
+        && d.messages is list
+        && d.messages.size() <= 200
+        && (!('result' in d) || d.result == null || d.result is map)
+        && (!('winner' in d) || d.winner == null || d.winner in ['host', 'guest', 'draw'])
+        && d.game == 'kata'
+        && d.phase in ['lobby', 'ready', 'play', 'finished']
+        && isInt(d.epoch, 0, 9999999999999)
+        && isInt(d.ronde, 0, 99)
+        && d.papan is map
+        && d.skor is map
+        && d.selesai is map
+        && d.usul is list
+        && d.reaksi is list
+        && (!('secret' in d) || d.secret == null || isStr(d.secret, 0, 20))
+        && (!('giliran' in d) || d.giliran == null || d.giliran in ['host', 'guest'])
+        && (!('deadlineMs' in d) || d.deadlineMs == null || validTime(d.deadlineMs))
+        && (!('hasil' in d) || d.hasil == null || d.hasil is map)
+        && (!('diam' in d) || d.diam is bool)
+        && (!('kataList' in d) || d.kataList is list)
+        && d.host != null
+        && validRefleksSeat(d.host)
+        && validRefleksSeat(d.guest)
+        && validTime(d.createdAt)
+        && validTime(d.updatedAt)
+        && (!('leftBy' in d) || d.leftBy == null || isStr(d.leftBy, 0, 128))
+        && d.keys().hasOnly(['v', 'code', 'status', 'mode', 'seed', 'round', 'cards', 'messages', 'result', 'winner',
+          'host', 'guest', 'createdAt', 'updatedAt', 'leftBy', 'game', 'phase', 'epoch', 'ronde', 'secret', 'papan',
+          'skor', 'selesai', 'giliran', 'deadlineMs', 'usul', 'reaksi', 'hasil', 'diam', 'kataList']);
+    }
+
+    function kataRoomParticipant(d) {
+      return isSignedIn()
+        && ((d.host != null && d.host.uid == request.auth.uid)
+          || (d.guest != null && d.guest.uid == request.auth.uid));
+    }
+
+    function kataSeatStable(oldSeat, newSeat) {
+      return (oldSeat == null && newSeat == null)
+        || (oldSeat != null
+          && newSeat != null
+          && newSeat.uid == oldSeat.uid
+          && newSeat.name == oldSeat.name
+          && newSeat.avatar == oldSeat.avatar);
+    }
+
+    function kataSeatsStable(oldRoom, newRoom) {
+      return kataSeatStable(oldRoom.host, newRoom.host)
+        && ((oldRoom.guest == null && newRoom.guest == null)
+          || (oldRoom.guest == null
+            && newRoom.guest != null
+            && newRoom.guest.uid == request.auth.uid)
+          || kataSeatStable(oldRoom.guest, newRoom.guest));
+    }
+
+    function refleksRoomParticipant(d) {
+      return isSignedIn()
+        && ((d.host != null && d.host.uid == request.auth.uid)
+          || (d.guest != null && d.guest.uid == request.auth.uid));
+    }
+
+    function refleksSeatIdentityStable(oldSeat, newSeat) {
+      return (oldSeat == null && newSeat == null)
+        || (oldSeat != null
+          && newSeat != null
+          && newSeat.uid == oldSeat.uid
+          && newSeat.name == oldSeat.name
+          && newSeat.avatar == oldSeat.avatar);
+    }
+
+    // Identitas seat tidak boleh diambil alih; tamu baru hanya boleh bergabung
+    // saat slot guest masih kosong. lastSeen/ready tetap boleh diperbarui.
+    function refleksSeatsStable(oldRoom, newRoom) {
+      return refleksSeatIdentityStable(oldRoom.host, newRoom.host)
+        && ((oldRoom.guest == null && newRoom.guest == null)
+          || (oldRoom.guest == null
+            && newRoom.guest != null
+            && newRoom.guest.uid == request.auth.uid)
+          || refleksSeatIdentityStable(oldRoom.guest, newRoom.guest));
+    }
+
     // Data hub per UID: satu dokumen privat berisi preferensi, riwayat,
     // penanda harian, dan cache papan. Tidak ada field profil di sini.
     function validHubState() {
@@ -128,10 +373,13 @@ service cloud.firestore {
         && request.resource.data.daily is map
         && request.resource.data.duelWins is map
         && request.resource.data.memo is map
+        && request.resource.data.refleks is map
+        && request.resource.data.kata is map
+        && request.resource.data.susun is map
         && request.resource.data.nusantara is map
         && validTime(request.resource.data.createdAt)
         && validTime(request.resource.data.updatedAt)
-        && request.resource.data.keys().hasOnly(['uid', 'version', 'createdAt', 'updatedAt', 'settings', 'boards', 'activity', 'sessions', 'lastPlayed', 'daily', 'duelWins', 'memo', 'nusantara']);
+        && request.resource.data.keys().hasOnly(['uid', 'version', 'createdAt', 'updatedAt', 'settings', 'boards', 'activity', 'sessions', 'lastPlayed', 'daily', 'duelWins', 'memo', 'refleks', 'kata', 'susun', 'nusantara']);
     }
 
     function validDuelPlayer1(p) {
@@ -335,6 +583,18 @@ service cloud.firestore {
     match /advmath_records_20/{docId} { allow read: if true; allow create: if validAdvmathRecord(); allow update, delete: if false; }
     match /advmath_records_30/{docId} { allow read: if true; allow create: if validAdvmathRecord(); allow update, delete: if false; }
 
+    // Game 6 — Duel Refleks (papan solo & tantangan harian)
+    match /refleks_records/{docId} { allow read: if true; allow create: if validRefleksRecord(); allow update, delete: if false; }
+    match /refleks_daily/{docId} { allow read: if true; allow create: if validRefleksRecord(); allow update, delete: if false; }
+
+    // Game 7 — Tebak Kata Angkasa
+    match /kata_records/{docId} { allow read: if true; allow create: if validKataRecord(); allow update, delete: if false; }
+    match /kata_daily/{docId} { allow read: if true; allow create: if validKataRecord(); allow update, delete: if false; }
+
+    // Game 8 — Susun Kata
+    match /susun_records/{docId} { allow read: if true; allow create: if validSusunRecord(); allow update, delete: if false; }
+    match /susun_daily/{docId} { allow read: if true; allow create: if validSusunRecord(); allow update, delete: if false; }
+
     /* =====================================================================
        2. PAPAN KEMENANGAN DUEL
        Satu dokumen per nama (ID = nameToDocId(nama)). Klien memakai
@@ -362,6 +622,36 @@ service cloud.firestore {
     }
 
     match /advmath_duel_wins/{docId} {
+      allow read: if true;
+      allow create: if validWinDoc() && request.resource.data.wins == 1;
+      allow update: if validWinDoc()
+        && request.resource.data.name == resource.data.name
+        && request.resource.data.avatar == resource.data.avatar
+        && request.resource.data.wins > resource.data.wins;
+      allow delete: if false;
+    }
+
+    match /refleks_duel_wins/{docId} {
+      allow read: if true;
+      allow create: if validWinDoc() && request.resource.data.wins == 1;
+      allow update: if validWinDoc()
+        && request.resource.data.name == resource.data.name
+        && request.resource.data.avatar == resource.data.avatar
+        && request.resource.data.wins > resource.data.wins;
+      allow delete: if false;
+    }
+
+    match /kata_duel_wins/{docId} {
+      allow read: if true;
+      allow create: if validWinDoc() && request.resource.data.wins == 1;
+      allow update: if validWinDoc()
+        && request.resource.data.name == resource.data.name
+        && request.resource.data.avatar == resource.data.avatar
+        && request.resource.data.wins > resource.data.wins;
+      allow delete: if false;
+    }
+
+    match /susun_duel_wins/{docId} {
       allow read: if true;
       allow create: if validWinDoc() && request.resource.data.wins == 1;
       allow update: if validWinDoc()
@@ -742,6 +1032,97 @@ service cloud.firestore {
         && (request.resource.data.matchJson == null || request.resource.data.matchJson.size() < 200000)
         && request.resource.data.lobby.players.keys().size()
            <= (request.resource.data.lobby.mode == 'duel' ? 2 : 5);
+      allow delete: if false;
+    }
+
+    /* =====================================================================
+       6. DUEL REFLEKS
+       Room 1v1 memakai kode 5 karakter. Host/guest tidak boleh diambil alih;
+       tamu hanya boleh bergabung saat slot guest masih kosong.
+       ===================================================================== */
+    match /refleks_duels/{code} {
+      allow get: if validDuelCode(code) && isSignedIn();
+      allow create: if validDuelCode(code)
+        && isSignedIn()
+        && validRefleksRoom(request.resource.data)
+        && request.resource.data.code == code
+        && request.resource.data.host.uid == request.auth.uid
+        && request.resource.data.guest == null
+        && request.resource.data.status == 'waiting'
+        && request.resource.data.round == 0
+        && request.resource.data.messages.size() == 0;
+      allow update: if validDuelCode(code)
+        && isSignedIn()
+        && validRefleksRoom(request.resource.data)
+        && request.resource.data.code == code
+        && request.resource.data.createdAt == resource.data.createdAt
+        && (refleksRoomParticipant(resource.data) || refleksRoomParticipant(request.resource.data))
+        && refleksSeatsStable(resource.data, request.resource.data)
+        && request.resource.data.v == resource.data.v
+        && request.resource.data.mode == resource.data.mode
+        && request.resource.data.seed == resource.data.seed;
+      allow delete: if false;
+    }
+
+    /* =====================================================================
+       7. TEBAK KATA ANGKASA — room Balapan Sandi & Co-op Bergantian.
+       Kata rahasia dikirim host lewat messages; papan lawan hanya status.
+       ===================================================================== */
+    match /kata_rooms/{code} {
+      allow get: if validDuelCode(code) && isSignedIn();
+      allow create: if validDuelCode(code)
+        && isSignedIn()
+        && validKataRoom(request.resource.data)
+        && request.resource.data.code == code
+        && request.resource.data.host.uid == request.auth.uid
+        && request.resource.data.guest == null
+        && request.resource.data.status == 'waiting'
+        && request.resource.data.phase == 'lobby'
+        && request.resource.data.round == 0
+        && request.resource.data.messages.size() == 0;
+      allow update: if validDuelCode(code)
+        && isSignedIn()
+        && validKataRoom(request.resource.data)
+        && request.resource.data.code == code
+        && request.resource.data.createdAt == resource.data.createdAt
+        && (kataRoomParticipant(resource.data) || kataRoomParticipant(request.resource.data))
+        && kataSeatsStable(resource.data, request.resource.data)
+        && request.resource.data.v == resource.data.v
+        && request.resource.data.mode == resource.data.mode
+        && request.resource.data.seed == resource.data.seed
+        && request.resource.data.game == 'kata'
+        && request.resource.data.epoch == resource.data.epoch;
+      allow delete: if false;
+    }
+
+    /* =====================================================================
+       8. SUSUN KATA — room Race Unik & Co-op Bersama.
+       Kata lawan tidak pernah dikirim sebelum pembeberan akhir ronde.
+       ===================================================================== */
+    match /susun_rooms/{code} {
+      allow get: if validDuelCode(code) && isSignedIn();
+      allow create: if validDuelCode(code)
+        && isSignedIn()
+        && validSusunRoom(request.resource.data)
+        && request.resource.data.code == code
+        && request.resource.data.host.uid == request.auth.uid
+        && request.resource.data.guest == null
+        && request.resource.data.status == 'waiting'
+        && request.resource.data.phase == 'lobby'
+        && request.resource.data.round == 0
+        && request.resource.data.messages.size() == 0;
+      allow update: if validDuelCode(code)
+        && isSignedIn()
+        && validSusunRoom(request.resource.data)
+        && request.resource.data.code == code
+        && request.resource.data.createdAt == resource.data.createdAt
+        && (susunRoomParticipant(resource.data) || susunRoomParticipant(request.resource.data))
+        && susunSeatsStable(resource.data, request.resource.data)
+        && request.resource.data.v == resource.data.v
+        && request.resource.data.mode == resource.data.mode
+        && request.resource.data.seed == resource.data.seed
+        && request.resource.data.game == 'susun'
+        && request.resource.data.epoch == resource.data.epoch;
       allow delete: if false;
     }
 

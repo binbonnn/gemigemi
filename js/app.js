@@ -59,6 +59,37 @@
         var row = S.bestScore('nusantara:solo');
         return row ? U.formatNumber(row.score) + ' poin' : 'Belum dimainkan';
       }
+    },
+    refleks: {
+      name: 'Duel Refleks', short: 'Refleks', icon: '⚡', href: 'refleks',
+      stat: function () {
+        var row = S.bestScore('refleks:solo');
+        return row ? U.formatNumber(row.score) + ' poin' : 'Belum dimainkan';
+      }
+    },
+    kata: {
+      name: 'Tebak Kata Angkasa', short: 'Kata', icon: '◇', href: 'kata',
+      stat: function () {
+        var row = S.bestScore('kata:solo');
+        return row ? U.formatNumber(row.score) + ' poin' : 'Belum dimainkan';
+      }
+    },
+    susun: {
+      name: 'Susun Kata', short: 'Susun', icon: '▤', href: 'susun',
+      stat: function () {
+        var row = S.bestScore('susun:bebas');
+        return row ? U.formatNumber(row.score) + ' poin' : 'Belum dimainkan';
+      }
+    },
+    piksel: {
+      name: 'Piksel Prix', short: 'Piksel', icon: '▰', href: 'piksel',
+      stat: function () {
+        var rekor = (S.getPikselPrefs && S.getPikselPrefs().rekor) || {};
+        var times = Object.keys(rekor).map(function (id) { return Number(rekor[id]) || 0; })
+          .filter(function (ms) { return ms > 0; });
+        var best = times.length ? Math.min.apply(null, times) : 0;
+        return best ? U.formatMs(best) + ' · rekor sirkuit' : 'Belum ada rekor';
+      }
     }
   };
 
@@ -72,7 +103,7 @@
     var stats = $$('#heroStats dd');
     if (stats.length < 3) return;
     stats[0].textContent = fmt(S.getSessions());
-    stats[1].textContent = S.gamesPlayed() + ' / 5';
+    stats[1].textContent = S.gamesPlayed() + ' / 9';
     stats[2].textContent = S.streak() + ' hari';
   }
 
@@ -92,7 +123,7 @@
     else label.textContent = 'Mulai bermain';
   }
 
-  var ACTIVITY_ICONS = { multiply: '✕', knowledge: '?', advmath: '∑', memo: '✦', nusantara: '♜' };
+  var ACTIVITY_ICONS = { multiply: '✕', knowledge: '?', advmath: '∑', memo: '✦', nusantara: '♜', refleks: '⚡', kata: '◇', susun: '▤', piksel: '▰' };
 
   function updateRecent() {
     var list = $('#recentList');
@@ -250,7 +281,7 @@
     },
     online: {
       title: 'Penyimpanan Firestore aktif',
-      desc: 'Profil, preferensi, riwayat, rekor solo, kemenangan duel online, room duel G1–G4, Memo, dan Nusantara tersimpan di Firestore.'
+      desc: 'Profil, preferensi, riwayat, rekor solo, kemenangan duel online, room duel G1–G4, Memo, Nusantara, Duel Refleks, Tebak Kata Angkasa, dan Susun Kata tersimpan di Firestore.'
     },
     degraded: {
       title: 'Firestore belum terjangkau',
@@ -461,7 +492,11 @@
     knowledge: { label: 'Pengetahuan', keys: ['knowledge', 'knowledge:duel'] },
     advmath: { label: 'Perkalian+', keys: ['advmath:10', 'advmath:20', 'advmath:30', 'advmath:duel'] },
     memo: { label: 'Memo', keys: ['memo', 'memo:daily'] },
-    nusantara: { label: 'Nusantara', keys: ['nusantara:solo', 'nusantara:duel', 'nusantara:week'] }
+    nusantara: { label: 'Nusantara', keys: ['nusantara:solo', 'nusantara:duel', 'nusantara:week'] },
+    refleks: { label: 'Refleks', keys: ['refleks:solo', 'refleks:daily', 'refleks:duel'] },
+    kata: { label: 'Kata', keys: ['kata:solo', 'kata:daily', 'kata:ekspedisi', 'kata:duel'] },
+    susun: { label: 'Susun', keys: ['susun:bebas', 'susun:harian', 'susun:level', 'susun:panjang', 'susun:race', 'susun:coop'] }
+    // Papan global Piksel Prix menyusul pada Fase C; rekor sirkuit memakai preferensi profil.
   };
 
   var GLOBAL_CACHE = {};
@@ -697,7 +732,7 @@
     var body = document.createElement('div');
     body.className = 'lontar';
     body.innerHTML =
-      '<div class="notice"><strong>Penyimpanan.</strong> Firestore adalah satu-satunya tempat data user: profil di <code>players/{uid}</code>, preferensi dan riwayat di <code>user_data/{uid}</code>, rekor solo, kemenangan duel online, room G1–G4, Memo, serta nama dan skor Nusantara (papan mingguan berganti Senin 00:00 UTC) di proyek <code>multgame-9f7e6</code>. Tidak ada localStorage/sessionStorage. Data tamu hanya ada di memori tab ini.</div>' +
+      '<div class="notice"><strong>Penyimpanan.</strong> Firestore adalah satu-satunya tempat data user: profil di <code>players/{uid}</code>, preferensi dan riwayat di <code>user_data/{uid}</code>, rekor solo, kemenangan duel online, room G1–G4, Memo, Nusantara, rekor dan room Duel Refleks, serta rekor dan room Tebak Kata Angkasa di proyek <code>multgame-9f7e6</code>. Tidak ada localStorage/sessionStorage. Data tamu hanya ada di memori tab ini.</div>' +
       '<div class="lontar-grid">' +
         '<section class="lontar-block"><h3>Kuis · G1–G3</h3><ul>' +
           '<li>Perkalian dan Perkalian Lanjutan: 10/20/30 soal, waktu per soal, keypad, dan hint berbayar.</li>' +
@@ -716,6 +751,36 @@
             return '<li><strong>' + esc(ch.title) + '</strong><span>' + esc(ch.body) + '</span></li>';
           }).join('') + '</ol>' +
         '</section>' +
+        '<section class="lontar-block"><h3>Duel Refleks · G6</h3><ul>' +
+          '<li>Empat tantangan: T1 Sinyal, T2 Target, T3 Go/No-Go, dan T4 Pilih Tepat.</li>' +
+          '<li>Waktu diukur di perangkat masing-masing lewat requestAnimationFrame dan pointerdown.</li>' +
+          '<li>Mode Taktis memakai satu kartu rahasia per ronde; ronde 1 dan ronde penentu tanpa kartu.</li>' +
+          '<li>Duel online wajib profil terdaftar. Tamu tetap bisa bermain solo dan harian.</li>' +
+        '</ul></section>' +
+        '<section class="lontar-block"><h3>Tebak Kata Angkasa · G7</h3><ul>' +
+          '<li>Orbit Tepat = huruf benar di posisi benar, Orbit Lain = huruf ada di posisi lain, Kosong = huruf tidak ada. Ikon dipakai selain warna.</li>' +
+          '<li>Misi Harian memakai tanggal WIB; kata dan urutan sama untuk semua pemain.</li>' +
+          '<li>Ekspedisi: 5 sektor, Integritas 3, Energi awal 3 (maks 8), satu modifier per sektor, dan Modul Radar/Pemindai/Cadangan.</li>' +
+          '<li>Balapan Sandi dan Co-op Bergantian wajib profil terdaftar; kata rahasia dikirim tuan rumah lewat jaringan.</li>' +
+        '</ul></section>' +
+        '<section class="lontar-block"><h3>Susun Kata · G8</h3><ul>' +
+          '<li>Nilai huruf A–Z mengikuti tabel baku; pengali panjang 3/4/5/6/7/8 = 1/1,5/2/3/4/5. Bonus kata kunci +50 tidak ikut dikalikan.</li>' +
+          '<li>Huruf Emas berpindah ke ubin lain pada detik 30 dan 60. Penilaian memakai posisi emas saat kata dikirim.</li>' +
+          '<li>Kata valid minimal 3 huruf; tiap ubin dipakai paling banyak sekali. Kata yang sama hanya dihitung sekali per ronde.</li>' +
+          '<li>Kombo naik sampai ×2,0; kata 3 huruf ke-9 dan seterusnya bernilai setengah. Bintang = 25/40/55% dari skor maksimum rak.</li>' +
+          '<li>Tantangan Harian memakai benih WIB yang sama untuk semua pemain dan hanya bisa dimainkan sekali per hari.</li>' +
+          '<li>Kampanye 30 level memakai rak deterministik; Joker aktif mulai level 10, kata minimal 4 huruf pada level tertentu, dan huruf wajib mulai level 12.</li>' +
+          '<li>Kata Panjang berdurasi 120 detik; kata di bawah 5 huruf boleh diketik tetapi tidak dihitung.</li>' +
+          '<li>Race Unik memakai tiga ronde 90 detik: kata yang sama dengan lawan menjadi Bersama, kata Unik mendapat ×1,5, dan pembeberan memakai hasil tuan rumah.</li>' +
+          '<li>Co-op Bersama berdurasi 120 detik dengan satu daftar kata; kata dari salah satu pemain langsung tercoret. Bintang gabungan memakai dua kali skor maksimum rak. Lawan putus menjeda ronde sampai tuan rumah melanjutkan.</li>' +
+          '<li>Race dan Co-op wajib profil terdaftar. Kata yang ditolak bisa dilaporkan dan kata baru bisa diusulkan; daftar tinjauan hanya hidup di memori tab.</li>' +
+        '</ul></section>' +
+        '<section class="lontar-block"><h3>Piksel Prix · G9</h3><ul>' +
+          '<li>Sepuluh sirkuit 2.400–3.400 px dipilih dari beranda; setiap balapan terdiri dari tiga lap dan checkpoint berurutan.</li>' +
+          '<li>Akselerasi, rem, belok, drift, nitro, dan tabrakan dinding memakai fisika tetap 1/60 detik dengan interpolasi.</li>' +
+          '<li>Gas otomatis adalah bawaan; Gas Manual, bantuan kemudi, garis balap, dan panel F2 bisa diatur dari beranda.</li>' +
+          '<li>Rekor per sirkuit dan preferensi F2 mengikuti profil di Firestore. Papan global Piksel Prix belum tersedia.</li>' +
+        '</ul></section>' +
         '<section class="lontar-block lontar-block--wide"><h3>Istilah Nusantara</h3><div class="terms-grid">' +
           terms.map(function (t) {
             return '<div class="term"><strong>' + esc(t.term) + '</strong><span class="term__old">' + esc(t.old) + '</span><p>' + esc(t.desc) + '</p></div>';
@@ -733,7 +798,7 @@
       '</div>';
     UI.modal({
       title: 'Lontar Sangkala',
-      subtitle: 'Panduan lengkap lima dunia',
+      subtitle: 'Panduan lengkap sembilan dunia',
       body: body,
       wide: true,
       actions: [{ label: 'Tutup', value: null, variant: 'ghost' }]
@@ -745,10 +810,10 @@
       title: 'Tentang Game Hub',
       subtitle: 'Rebuild v2.0 · Bahasa Indonesia',
       body: '<div class="about-copy">' +
-        '<p>Game Hub adalah ruang main privat berisi lima game: tiga kuis edukasi, satu game memori kosmik, dan satu auto-battler Nusantara. Tampilan dirancang ulang untuk layar 320–1280 px, tanpa iklan, tanpa pembelian, dan tanpa mekanik pay-to-win.</p>' +
+        '<p>Game Hub adalah ruang main privat berisi sembilan game: tiga kuis edukasi, satu game memori kosmik, satu auto-battler Nusantara, satu duel refleks, satu tebak kata angkasa, satu susun kata, dan satu balapan piksel. Tampilan dirancang ulang untuk layar 320–1280 px, tanpa iklan, tanpa pembelian, dan tanpa mekanik pay-to-win.</p>' +
         '<p>Build ini adalah implementasi statis tanpa langkah build: HTML, CSS, dan JavaScript biasa dengan jalur relatif. Game 1–3 memakai bank soal lokal yang dihasilkan untuk 2.000 soal per bank; Game 5 memakai data aturan yang disusun ulang dari PRD.</p>' +
-        '<div class="notice"><strong>Penyimpanan.</strong> Satu profil terdaftar dipakai di seluruh game dengan UID Firebase yang sama. Firestore adalah satu-satunya penyimpanan data user: profil, preferensi, riwayat, statistik game, rekor solo, kemenangan duel online, papan Memo, dan data Nusantara di proyek <code>multgame-9f7e6</code>. Pemain tamu tidak menghasilkan rekor permanen.</div>' +
-        '<p>Duel G1–G4 dimainkan online dengan satu kode room (dua perangkat, balapan langsung; kedua pemain wajib memakai profil terdaftar). Nusantara Sirna tersedia dalam mode solo.</p>' +
+        '<div class="notice"><strong>Penyimpanan.</strong> Satu profil terdaftar dipakai di seluruh game dengan UID Firebase yang sama. Firestore adalah satu-satunya penyimpanan data user: profil, preferensi, riwayat, statistik game, rekor solo, kemenangan duel online, papan Memo, data Nusantara, serta rekor dan room Duel Refleks, Tebak Kata Angkasa, dan Susun Kata di proyek <code>multgame-9f7e6</code>. Preferensi dan rekor sirkuit Piksel Prix juga mengikuti profil. Pemain tamu tidak menghasilkan rekor permanen.</div>' +
+        '<p>Duel G1–G4, Duel Refleks, Balapan Sandi, dan Co-op Bergantian dimainkan online dengan satu kode room (dua perangkat; kedua pemain wajib memakai profil terdaftar). Nusantara Sirna tersedia dalam mode solo.</p>' +
         '<p class="tiny muted">Tanpa iklan dan tanpa Firebase Analytics. Untuk menghapus data pemain di Firestore, buka Setelan → Reset data pemain.</p>' +
       '</div>',
       wide: false,
@@ -820,6 +885,10 @@
     if (GH.quiz) GH.quiz.init();
     if (GH.memo) GH.memo.init();
     if (GH.nusantara) GH.nusantara.init();
+    if (GH.refleks) GH.refleks.init();
+    if (GH.kata) GH.kata.init();
+    if (GH.susun) GH.susun.init();
+    if (GH.piksel) GH.piksel.init();
 
     R.register('hub', {
       title: '',

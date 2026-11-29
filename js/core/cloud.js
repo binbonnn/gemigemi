@@ -692,13 +692,27 @@
     'advmath:20': { coll: 'advmath_records_20', kind: 'timed3' },
     'advmath:30': { coll: 'advmath_records_30', kind: 'timed3' },
     'memo': { coll: 'memo_boards/memo_all/entries', kind: 'memo' },
-    'memo:daily': { coll: 'memo_boards/memo_daily/entries', kind: 'memo' }
+    'memo:daily': { coll: 'memo_boards/memo_daily/entries', kind: 'memo' },
+    'refleks:solo': { coll: 'refleks_records', kind: 'refleks' },
+    'refleks:daily': { coll: 'refleks_daily', kind: 'refleks' },
+    'kata:solo': { coll: 'kata_records', kind: 'kata' },
+    'kata:daily': { coll: 'kata_daily', kind: 'kata' },
+    'kata:ekspedisi': { coll: 'kata_records', kind: 'kata' },
+    'susun:bebas': { coll: 'susun_records', kind: 'susun' },
+    'susun:harian': { coll: 'susun_daily', kind: 'susun' },
+    'susun:level': { coll: 'susun_records', kind: 'susun' },
+    'susun:panjang': { coll: 'susun_records', kind: 'susun' },
+    'susun:race': { coll: 'susun_records', kind: 'susun' },
+    'susun:coop': { coll: 'susun_records', kind: 'susun' }
   };
 
   var WIN_MAP = {
     multiply: 'multiply_duel_wins',
     knowledge: 'knowledge_duel_wins',
-    advmath: 'advmath_duel_wins'
+    advmath: 'advmath_duel_wins',
+    refleks: 'refleks_duel_wins',
+    kata: 'kata_duel_wins',
+    susun: 'susun_duel_wins'
   };
 
   var BOARD_QUERY = {
@@ -714,6 +728,20 @@
     'advmath:duel': { coll: 'advmath_duel_wins', field: 'wins', dir: 'desc', kind: 'wins', limit: 10 },
     'memo': { coll: 'memo_boards/memo_all/entries', field: 'score', dir: 'desc', kind: 'memo', limit: 20 },
     'memo:daily': { coll: 'memo_boards/memo_daily/entries', field: 'score', dir: 'desc', kind: 'memo', limit: 20 },
+    'refleks:solo': { coll: 'refleks_records', field: 'score', dir: 'desc', kind: 'refleks', limit: 10 },
+    'refleks:daily': { coll: 'refleks_daily', field: 'score', dir: 'desc', kind: 'refleks', limit: 10 },
+    'refleks:duel': { coll: 'refleks_duel_wins', field: 'wins', dir: 'desc', kind: 'wins', limit: 10 },
+    'kata:solo': { coll: 'kata_records', field: 'score', dir: 'desc', kind: 'kata', limit: 10 },
+    'kata:daily': { coll: 'kata_daily', field: 'score', dir: 'desc', kind: 'kata', limit: 10 },
+    'kata:ekspedisi': { coll: 'kata_records', field: 'score', dir: 'desc', kind: 'kata', limit: 10 },
+    'kata:duel': { coll: 'kata_duel_wins', field: 'wins', dir: 'desc', kind: 'wins', limit: 10 },
+    'susun:bebas': { coll: 'susun_records', field: 'score', dir: 'desc', kind: 'susun', limit: 10 },
+    'susun:harian': { coll: 'susun_daily', field: 'score', dir: 'desc', kind: 'susun', limit: 10 },
+    'susun:level': { coll: 'susun_records', field: 'score', dir: 'desc', kind: 'susun', limit: 10 },
+    'susun:panjang': { coll: 'susun_records', field: 'score', dir: 'desc', kind: 'susun', limit: 10 },
+    'susun:race': { coll: 'susun_records', field: 'score', dir: 'desc', kind: 'susun', limit: 10 },
+    'susun:coop': { coll: 'susun_records', field: 'score', dir: 'desc', kind: 'susun', limit: 10 },
+    'susun:duel': { coll: 'susun_duel_wins', field: 'wins', dir: 'desc', kind: 'wins', limit: 10 },
     'nusantara:solo': { coll: 'ns_players', field: 'tot.score', dir: 'desc', kind: 'ns', path: 'tot', limit: 20 },
     'nusantara:duel': { coll: 'ns_players', field: 'mode.duel.score', dir: 'desc', kind: 'ns', path: 'mode.duel', limit: 20 },
     'nusantara:week': { coll: 'ns_players', field: 'wk.score', dir: 'desc', kind: 'ns', path: 'wk', limit: 20 }
@@ -782,6 +810,50 @@
       };
       if (record.uid) rapid.uid = record.uid;
       return { coll: map.coll, docId: docIdOf(record.id), data: rapid };
+    }
+
+    if (map.kind === 'refleks') {
+      var refleks = {
+        name: name,
+        avatar: avatar,
+        score: clampInt(record.score, 0, 1000000, 0),
+        avg: clampNum(record.avg, 0, 10000, 0),
+        consistency: clampNum(record.consistency, 0, 10000, 0),
+        correct: clampInt(record.correct, 0, 100000, 0),
+        mode: String(record.mode || 'uji').slice(0, 20),
+        ts: Date.now()
+      };
+      if (record.uid) refleks.uid = record.uid;
+      return { coll: map.coll, docId: docIdOf(record.id), data: refleks };
+    }
+
+    if (map.kind === 'kata') {
+      var kata = {
+        name: name,
+        avatar: avatar,
+        score: clampInt(record.score, 0, 1000000, 0),
+        percobaan: clampInt(record.percobaan, 0, 99, 0),
+        panjang: clampInt(record.panjang, 0, 9, 0),
+        menang: record.menang === true,
+        mode: String((record.meta && record.meta.label) || record.mode || 'latihan').slice(0, 40),
+        ts: Date.now()
+      };
+      if (record.uid) kata.uid = record.uid;
+      return { coll: map.coll, docId: docIdOf(record.id), data: kata };
+    }
+
+    if (map.kind === 'susun') {
+      var susun = {
+        name: name,
+        avatar: avatar,
+        score: clampInt(record.score, 0, 1000000, 0),
+        kata: clampInt(record.kata, 0, 200, 0),
+        bintang: clampInt(record.bintang, 0, 3, 0),
+        mode: String((record.meta && record.meta.label) || record.mode || 'latihan').slice(0, 40),
+        ts: Date.now()
+      };
+      if (record.uid) susun.uid = record.uid;
+      return { coll: map.coll, docId: docIdOf(record.id), data: susun };
     }
 
     // Memo: dokumen per pemilik per papan (hanya skor terbaik).
@@ -1499,6 +1571,12 @@
       row.meta.label = (Number(data.wins) || 0) + ' kemenangan';
     } else if (kind === 'memo') {
       row.meta.label = (Number(data.accP) || 0) + '% akurasi · ' + (Number(data.total) || 0) + ' ronde';
+    } else if (kind === 'refleks') {
+      row.meta.label = (Number(data.avg) || 0).toFixed(0) + ' ms rata-rata · ' + (Number(data.consistency) || 0).toFixed(1) + ' ms konsistensi';
+    } else if (kind === 'kata') {
+      row.meta.label = String(data.mode || 'Latihan') + ' · ' + (Number(data.percobaan) || 0) + ' percobaan';
+    } else if (kind === 'susun') {
+      row.meta.label = String(data.mode || 'Latihan') + ' · ' + (Number(data.kata) || 0) + ' kata';
     } else if (kind === 'ns') {
       var bucket = readPath(data, query && query.path) || {};
       var best = Math.max(0, Math.floor(Number(bucket.best) || 0));

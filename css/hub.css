@@ -237,6 +237,8 @@
   transition: transform var(--dur-3) var(--ease-out), border-color var(--dur-3), box-shadow var(--dur-3);
 }
 .game-card:nth-child(4), .game-card:nth-child(5) { grid-column: span 3; }
+.game-card:nth-child(n+6) { grid-column: span 3; min-height: 320px; }
+.game-card:nth-child(n+6) .game-card__body { max-width: 52ch; }
 .game-card:hover {
   transform: translateY(-5px);
   border-color: color-mix(in srgb, var(--card-accent) 45%, transparent);
@@ -319,6 +321,10 @@
 .game-card--advmath { --card-accent: var(--g3); }
 .game-card--memo { --card-accent: var(--g4); }
 .game-card--nusantara { --card-accent: var(--g5); }
+.game-card--refleks { --card-accent: var(--g6); }
+.game-card--kata { --card-accent: var(--g7); }
+.game-card--susun { --card-accent: var(--g8); }
+.game-card--piksel { --card-accent: var(--g9); }
 
 /* Card art · G1 */
 .game-card__art--multiply { display: flex; align-items: center; justify-content: center; }
@@ -535,6 +541,104 @@
 .batik-dot--b { bottom: 26px; right: 16%; background: var(--g5-2); }
 .batik-dot--c { top: 42px; right: 22%; width: 4px; height: 4px; background: var(--g5-2); }
 
+/* Card art · G6 */
+.game-card__art--refleks {
+  background:
+    radial-gradient(circle at 50% 115%, rgba(52, 229, 208, 0.30), transparent 62%),
+    linear-gradient(160deg, #0b1b25, #080f1c);
+}
+.refleks-target { position: relative; width: 104px; height: 104px; }
+.refleks-target__ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--g6) 55%, transparent);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--g6) 20%, transparent);
+}
+.refleks-target__ring--outer { inset: 0; }
+.refleks-target__ring--mid { inset: 18px; border-color: color-mix(in srgb, var(--g6-2) 55%, transparent); }
+.refleks-target__core {
+  position: absolute;
+  inset: 42px;
+  border-radius: 50%;
+  background: var(--g6-2);
+  box-shadow: 0 0 16px var(--g6-2);
+}
+.refleks-target__line { position: absolute; background: color-mix(in srgb, var(--g6) 45%, transparent); }
+.refleks-target__line--h { top: 50%; left: -14px; width: 132px; height: 1px; }
+.refleks-target__line--v { left: 50%; top: -14px; width: 1px; height: 132px; }
+.refleks-spark { position: absolute; font-size: 0.95rem; font-weight: 800; color: var(--g6-2); }
+.refleks-spark--a { top: 20px; left: 22%; }
+.refleks-spark--b { bottom: 18px; right: 22%; color: var(--g6); }
+
+/* Card art · G7 */
+.game-card__art--kata {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background:
+    radial-gradient(circle at 50% 120%, rgba(76, 214, 196, 0.28), transparent 62%),
+    linear-gradient(160deg, #071b24, #060f1a);
+}
+.kata-card-orbit {
+  position: absolute;
+  width: 186px;
+  height: 74px;
+  border: 1px solid rgba(76, 214, 196, 0.28);
+  border-radius: 50%;
+  transform: rotate(-13deg);
+}
+.kata-card-tile {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 44px;
+  border-radius: 9px;
+  border: 2px solid var(--line-strong);
+  background: rgba(9, 24, 36, 0.92);
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 800;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.28);
+}
+.kata-card-tile--hit { border-color: var(--g7); color: var(--g7); box-shadow: 0 0 16px rgba(76, 214, 196, 0.32); }
+.kata-card-tile--miss { border-color: var(--g7-2); color: var(--g7-2); transform: translateY(-9px) rotate(-5deg); }
+.kata-card-tile--empty { border-color: rgba(169, 187, 209, 0.55); color: var(--muted); transform: translateY(8px) rotate(4deg); }
+
+/* Card art · G8 */
+.game-card__art--susun {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 7px;
+  padding-bottom: 24px;
+  background:
+    radial-gradient(circle at 50% 130%, rgba(255, 202, 99, 0.26), transparent 62%),
+    repeating-linear-gradient(92deg, rgba(255,255,255,0.02) 0 2px, transparent 2px 9px),
+    linear-gradient(160deg, #5b3823, #2f1b11);
+}
+.susun-card-tile {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 46px;
+  border-radius: 9px;
+  border: 1px solid rgba(58, 36, 21, 0.5);
+  background: linear-gradient(155deg, #f4e3c1, #e7cd9c);
+  color: #3a2415;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 800;
+  box-shadow: 0 6px 0 rgba(0,0,0,0.26);
+}
+.susun-card-tile:nth-child(2) { transform: translateY(-9px) rotate(-5deg); }
+.susun-card-tile:nth-child(3) { transform: translateY(5px) rotate(4deg); }
+.susun-card-tile--gold { background: linear-gradient(155deg, #ffe7a8, #f5bf5a); box-shadow: 0 6px 0 rgba(0,0,0,0.26), 0 0 18px rgba(255,202,99,0.5); }
+.susun-card-tile--gold::after { content: "★"; position: absolute; top: 2px; right: 4px; font-size: 0.6rem; color: #7a4a10; }
+
 /* ---------- Lower hub ---------- */
 .hub-lower {
   max-width: var(--container);
@@ -663,7 +767,8 @@
   .hub-hero__stage { min-height: 340px; max-width: 560px; width: 100%; margin-inline: auto; }
   .hub-hero__lead { max-width: 62ch; }
   .game-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .game-card, .game-card:nth-child(4), .game-card:nth-child(5) { grid-column: span 1; }
+  .game-card, .game-card:nth-child(4), .game-card:nth-child(5), .game-card:nth-child(n+6) { grid-column: span 1; }
+  .game-card:nth-child(n+6) { min-height: 340px; }
   .hub-lower { grid-template-columns: 1fr; }
 }
 @media (max-width: 700px) {
@@ -675,7 +780,7 @@
   .floating-token { width: 42px; height: 42px; border-radius: 13px; }
   .hub-section-head { flex-direction: column; align-items: flex-start; }
   .game-grid { grid-template-columns: 1fr; }
-  .game-card { min-height: 310px; }
+  .game-card, .game-card:nth-child(n+6) { grid-column: span 1; min-height: 310px; }
   .game-card__art { height: 130px; }
   .hub-note { flex-wrap: wrap; }
   .hub-note .text-btn { margin-left: 0; }

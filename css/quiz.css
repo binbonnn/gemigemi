@@ -21,6 +21,7 @@ body[data-route="knowledge"] { --theme: var(--g2); --theme-2: var(--g2-2); --the
 body[data-route="advmath"] { --theme: var(--g3); --theme-2: var(--g3-2); --theme-soft: var(--g3-soft); }
 body[data-route="memo"] { --theme: var(--g4); --theme-2: var(--g4-2); --theme-soft: var(--g4-soft); }
 body[data-route="nusantara"] { --theme: var(--g5); --theme-2: var(--g5-2); --theme-soft: var(--g5-soft); }
+body[data-route="refleks"] { --theme: var(--g6); --theme-2: var(--g6-2); --theme-soft: var(--g6-soft); }
 
 /* Game top bar */
 .game-head {

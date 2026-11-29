@@ -4,18 +4,22 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#070b17">
-  <meta name="description" content="Game Hub — lima game edukasi dan hiburan dalam satu ruang main. Perkalian, pengetahuan dasar, memori kosmik, dan strategi Nusantara.">
-  <title>Game Hub — Lima Dunia, Satu Ruang Main</title>
+  <meta name="description" content="Game Hub — sembilan game edukasi dan hiburan dalam satu ruang main. Perkalian, pengetahuan dasar, memori kosmik, duel refleks, tebak kata, susun kata, balapan piksel, dan strategi Nusantara.">
+  <title>Game Hub — Sembilan Dunia, Satu Ruang Main</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/tokens.css?v=stub-1795632000002">
-  <link rel="stylesheet" href="css/base.css?v=stub-1795632000002">
-  <link rel="stylesheet" href="css/components.css?v=stub-1795632000002">
-  <link rel="stylesheet" href="css/hub.css?v=stub-1795632000002">
-  <link rel="stylesheet" href="css/quiz.css?v=stub-1795632000002">
-  <link rel="stylesheet" href="css/memo.css?v=stub-1795632000002">
-  <link rel="stylesheet" href="css/nusantara.css?v=stub-1795632000002">
+  <link rel="stylesheet" href="css/tokens.css?v=stub-1796047600000">
+  <link rel="stylesheet" href="css/base.css?v=stub-1796047600000">
+  <link rel="stylesheet" href="css/components.css?v=stub-1796047600000">
+  <link rel="stylesheet" href="css/hub.css?v=stub-1796047600000">
+  <link rel="stylesheet" href="css/quiz.css?v=stub-1796047600000">
+  <link rel="stylesheet" href="css/memo.css?v=stub-1796047600000">
+  <link rel="stylesheet" href="css/nusantara.css?v=stub-1796047600000">
+  <link rel="stylesheet" href="css/refleks.css?v=stub-1796047600000">
+  <link rel="stylesheet" href="css/kata.css?v=stub-1796047600000">
+  <link rel="stylesheet" href="css/susun.css?v=stub-1796047600000">
+  <link rel="stylesheet" href="css/piksel.css?v=stub-1796047600003">
 </head>
 <body>
   <a class="skip-link" href="#main">Lewati ke konten utama</a>
@@ -29,7 +33,7 @@
 
   <header class="site-head" id="siteHead">
     <div class="site-head__inner">
-      <a class="brand" href="#/" data-nav="hub" aria-label="Game Hub Lima dunia, satu ruang main, kembali ke beranda">
+      <a class="brand" href="#/" data-nav="hub" aria-label="Game Hub Sembilan dunia, satu ruang main, kembali ke beranda">
         <span class="brand__mark" aria-hidden="true">
           <svg viewBox="0 0 48 48" role="img" aria-hidden="true">
             <defs>
@@ -45,7 +49,7 @@
         </span>
         <span class="brand__type">
           <strong>Game Hub</strong>
-          <small>Lima dunia, satu ruang main</small>
+          <small>Sembilan dunia, satu ruang main</small>
         </span>
       </a>
       <nav class="site-nav" aria-label="Navigasi utama">
@@ -76,9 +80,9 @@
     <section class="view view--hub" id="view-hub" data-view="hub" aria-labelledby="hubTitle">
       <div class="hub-hero">
         <div class="hub-hero__copy">
-          <div class="eyebrow"><span class="eyebrow__pulse"></span> Ruang main pribadi · 5 game</div>
-          <h1 id="hubTitle">Lima dunia.<br><span class="text-gradient">Satu ruang main.</span></h1>
-          <p class="hub-hero__lead">Latih perkalian, uji pengetahuan, asah memori kosmik, lalu pimpin pertahanan Nusantara. Semua dalam satu tempat — tanpa unduh, tanpa iklan.</p>
+          <div class="eyebrow"><span class="eyebrow__pulse"></span> Ruang main pribadi · 9 game</div>
+          <h1 id="hubTitle">Sembilan dunia.<br><span class="text-gradient">Satu ruang main.</span></h1>
+          <p class="hub-hero__lead">Latih perkalian, uji pengetahuan, asah memori kosmik, adu refleks, tebak kata angkasa, lalu pimpin pertahanan Nusantara. Semua dalam satu tempat — tanpa unduh, tanpa iklan.</p>
           <div class="hub-hero__actions">
             <button class="btn btn--primary btn--lg" type="button" data-resume>
               <span class="btn__icon" aria-hidden="true">▶</span>
@@ -88,7 +92,7 @@
           </div>
           <dl class="hero-stats" id="heroStats">
             <div><dt>Total sesi</dt><dd>0</dd></div>
-            <div><dt>Game dimainkan</dt><dd>0 / 5</dd></div>
+            <div><dt>Game dimainkan</dt><dd>0 / 7</dd></div>
             <div><dt>Streak harian</dt><dd>0 hari</dd></div>
           </dl>
         </div>
@@ -144,6 +148,10 @@
           <button class="chip" type="button" data-filter="kuis" aria-pressed="false">Kuis</button>
           <button class="chip" type="button" data-filter="memori" aria-pressed="false">Memori</button>
           <button class="chip" type="button" data-filter="strategi" aria-pressed="false">Strategi</button>
+          <button class="chip" type="button" data-filter="refleks" aria-pressed="false">Refleks</button>
+          <button class="chip" type="button" data-filter="kata" aria-pressed="false">Kata</button>
+          <button class="chip" type="button" data-filter="susun" aria-pressed="false">Susun</button>
+          <button class="chip" type="button" data-filter="balapan" aria-pressed="false">Balapan</button>
         </div>
       </div>
 
@@ -273,6 +281,99 @@
             </span>
           </span>
         </button>
+
+        <button class="game-card game-card--refleks" type="button" data-game="refleks" data-category="refleks">
+          <span class="game-card__glow" aria-hidden="true"></span>
+          <span class="game-card__top">
+            <span class="game-card__index">06</span>
+            <span class="badge">Adu refleks</span>
+          </span>
+          <span class="game-card__art game-card__art--refleks" aria-hidden="true">
+            <span class="refleks-target">
+              <span class="refleks-target__line refleks-target__line--h"></span>
+              <span class="refleks-target__line refleks-target__line--v"></span>
+              <span class="refleks-target__ring refleks-target__ring--outer"></span>
+              <span class="refleks-target__ring refleks-target__ring--mid"></span>
+              <span class="refleks-target__core"></span>
+            </span>
+            <span class="refleks-spark refleks-spark--a">⚡</span>
+            <span class="refleks-spark refleks-spark--b">+</span>
+          </span>
+          <span class="game-card__body">
+            <span class="game-card__title">Duel Refleks</span>
+            <span class="game-card__desc">Empat tantangan reaksi, maraton 60 detik, dan duel online dengan kartu taktik.</span>
+            <span class="game-card__meta">
+              <span class="game-card__stat" data-stat="refleks">Belum dimainkan</span>
+              <span class="game-card__cta">Mainkan <span aria-hidden="true">→</span></span>
+            </span>
+          </span>
+        </button>
+
+        <button class="game-card game-card--kata" type="button" data-game="kata" data-category="kata">
+          <span class="game-card__glow" aria-hidden="true"></span>
+          <span class="game-card__top">
+            <span class="game-card__index">07</span>
+            <span class="badge">Tebak kata</span>
+          </span>
+          <span class="game-card__art game-card__art--kata" aria-hidden="true">
+            <span class="kata-card-orbit"></span>
+            <span class="kata-card-tile kata-card-tile--hit">K</span>
+            <span class="kata-card-tile kata-card-tile--miss">A</span>
+            <span class="kata-card-tile kata-card-tile--empty">?</span>
+            <span class="kata-card-tile kata-card-tile--hit">H</span>
+          </span>
+          <span class="game-card__body">
+            <span class="game-card__title">Tebak Kata Angkasa</span>
+            <span class="game-card__desc">Wordle luar angkasa: harian, ekspedisi, Balapan Sandi, dan Co-op Bergantian.</span>
+            <span class="game-card__meta">
+              <span class="game-card__stat" data-stat="kata">Belum dimainkan</span>
+              <span class="game-card__cta">Mainkan <span aria-hidden="true">→</span></span>
+            </span>
+          </span>
+        </button>
+
+        <button class="game-card game-card--susun" type="button" data-game="susun" data-category="susun">
+          <span class="game-card__glow" aria-hidden="true"></span>
+          <span class="game-card__top">
+            <span class="game-card__index">08</span>
+            <span class="badge">Anagram race</span>
+          </span>
+          <span class="game-card__art game-card__art--susun" aria-hidden="true">
+            <span class="susun-card-tile">K</span>
+            <span class="susun-card-tile susun-card-tile--gold">A</span>
+            <span class="susun-card-tile">T</span>
+            <span class="susun-card-tile">A</span>
+          </span>
+          <span class="game-card__body">
+            <span class="game-card__title">Susun Kata</span>
+            <span class="game-card__desc">Tujuh ubin, nilai huruf, Huruf Emas, kata kunci, dan kombo kecepatan.</span>
+            <span class="game-card__meta">
+              <span class="game-card__stat" data-stat="susun">Belum dimainkan</span>
+              <span class="game-card__cta">Mainkan <span aria-hidden="true">→</span></span>
+            </span>
+          </span>
+        </button>
+
+        <button class="game-card game-card--piksel" type="button" data-game="piksel" data-category="balapan">
+          <span class="game-card__glow" aria-hidden="true"></span>
+          <span class="game-card__top">
+            <span class="game-card__index">09</span>
+            <span class="badge">Pixel racing</span>
+          </span>
+          <span class="game-card__art game-card__art--piksel" aria-hidden="true">
+            <span class="pk-card-road"></span>
+            <span class="pk-card-car"></span>
+            <span class="pk-card-lamp"></span>
+          </span>
+          <span class="game-card__body">
+            <span class="game-card__title">Piksel Prix</span>
+            <span class="game-card__desc">Balapan top-down 2.5D: drift, nitro, trek harian, dan ghost.</span>
+            <span class="game-card__meta">
+              <span class="game-card__stat" data-stat="piksel">Belum ada rekor</span>
+              <span class="game-card__cta">Mainkan <span aria-hidden="true">→</span></span>
+            </span>
+          </span>
+        </button>
       </div>
 
       <div class="hub-lower">
@@ -344,6 +445,10 @@
     <section class="view view--game" id="view-advmath" data-view="advmath" aria-label="Perkalian 1–10 Lanjutan" hidden></section>
     <section class="view view--game" id="view-memo" data-view="memo" aria-label="Memo Mayhem: Cosmic Recall" hidden></section>
     <section class="view view--game view--nusantara" id="view-nusantara" data-view="nusantara" aria-label="Nusantara Sirna" hidden></section>
+    <section class="view view--game view--kata" id="view-kata" data-view="kata" aria-label="Tebak Kata Angkasa" hidden></section>
+    <section class="view view--game view--susun" id="view-susun" data-view="susun" aria-label="Susun Kata" hidden></section>
+    <section class="view view--game view--piksel" id="view-piksel" data-view="piksel" aria-label="Piksel Prix" hidden></section>
+    <section class="view view--game" id="view-refleks" data-view="refleks" aria-label="Duel Refleks" hidden></section>
   </main>
 
   <footer class="site-foot">
@@ -364,9 +469,9 @@
   <div class="toast-stack" id="toastStack" role="status" aria-live="polite"></div>
   <div id="modalRoot"></div>
 
-  <script src="js/core/util.js?v=stub-1795632000002"></script>
-  <script src="js/core/audio.js?v=stub-1795632000002"></script>
-  <script src="js/core/firebase-config.js?v=stub-1795632000002"></script>
+  <script src="js/core/util.js?v=stub-1796047600000"></script>
+  <script src="js/core/audio.js?v=stub-1796047600000"></script>
+  <script src="js/core/firebase-config.js?v=stub-1796047600000"></script>
   <!-- Stub harus dipasang sebelum cloud agar adapter memakai window.firebase buatan uji. -->
   <script src="tools/stub-cloud.js"></script>
   <script>
@@ -385,31 +490,44 @@
     };
   })();
   </script>
-  <script src="js/core/cloud.js?v=stub-1795632000002"></script>
-  <script src="js/core/store.js?v=stub-1795632000002"></script>
-  <script src="js/core/identity.js?v=stub-1795632000002"></script>
-  <script src="js/core/ui.js?v=stub-1795632000002"></script>
+  <script src="js/core/cloud.js?v=stub-1796047600000"></script>
+  <script src="js/core/store.js?v=stub-1796047600000"></script>
+  <script src="js/core/identity.js?v=stub-1796047600000"></script>
+  <script src="js/core/ui.js?v=stub-1796047600000"></script>
   <script>window.GH.ui.countdown=function(){return Promise.resolve();};window.GH.ui.confetti=function(){};</script>
-  <script src="js/core/profile-ui.js?v=stub-1795632000002"></script>
-  <script src="js/core/room.js?v=stub-1795632000002"></script>
-  <script src="js/core/router.js?v=stub-1795632000002"></script>
-  <script src="js/data/knowledge.js?v=stub-1795632000002"></script>
-  <script src="js/data/advmath.js?v=stub-1795632000002"></script>
-  <script src="js/data/nusantara-data.js?v=stub-1795632000002"></script>
-  <script src="js/data/ns-schema.js?v=stub-1795632000002"></script>
-  <script src="js/data/ns-data.js?v=stub-1795632000002"></script>
-  <script src="js/data/ns-rng.js?v=stub-1795632000002"></script>
-  <script src="js/data/ns-core.js?v=stub-1795632000002"></script>
-  <script src="js/data/ns-battle.js?v=stub-1795632000002"></script>
-  <script src="js/data/ns-synergy.js?v=stub-1795632000002"></script>
-  <script src="js/data/ns-match.js?v=stub-1795632000002"></script>
-  <script src="js/data/ns-id.js?v=stub-1795632000002"></script>
-  <script src="js/data/ns-view.js?v=stub-1795632000002"></script>
-  <script src="js/game-quiz.js?v=stub-1795632000002"></script>
-  <script src="js/data/memo-core.js?v=stub-1795632000002"></script>
-  <script src="js/data/memo-data.js?v=stub-1795632000002"></script>
-  <script src="js/game-memo.js?v=stub-1795632000002"></script>
-  <script src="js/game-nusantara.js?v=stub-1795632000002"></script>
-  <script src="js/app.js?v=stub-1795632000002"></script>
+  <script src="js/core/profile-ui.js?v=stub-1796047600000"></script>
+  <script src="js/core/room.js?v=stub-1796047600000"></script>
+  <script src="js/core/net.js?v=stub-1796047600000"></script>
+  <script src="js/core/router.js?v=stub-1796047600000"></script>
+  <script src="js/data/refleks-core.js?v=stub-1796047600000"></script>
+  <script src="js/data/kata-core.js?v=stub-1796047600000"></script>
+  <script src="js/data/words.js?v=stub-1796047600000"></script>
+  <script src="js/data/susun-words.js?v=stub-1796047600000"></script>
+  <script src="js/data/susun-core.js?v=stub-1796047600000"></script>
+  <script src="js/data/knowledge.js?v=stub-1796047600000"></script>
+  <script src="js/data/advmath.js?v=stub-1796047600000"></script>
+  <script src="js/data/nusantara-data.js?v=stub-1796047600000"></script>
+  <script src="js/data/ns-schema.js?v=stub-1796047600000"></script>
+  <script src="js/data/ns-data.js?v=stub-1796047600000"></script>
+  <script src="js/data/ns-rng.js?v=stub-1796047600000"></script>
+  <script src="js/data/ns-core.js?v=stub-1796047600000"></script>
+  <script src="js/data/ns-battle.js?v=stub-1796047600000"></script>
+  <script src="js/data/ns-synergy.js?v=stub-1796047600000"></script>
+  <script src="js/data/ns-match.js?v=stub-1796047600000"></script>
+  <script src="js/data/ns-id.js?v=stub-1796047600000"></script>
+  <script src="js/data/ns-view.js?v=stub-1796047600000"></script>
+  <script src="js/game-quiz.js?v=stub-1796047600000"></script>
+  <script src="js/data/memo-core.js?v=stub-1796047600000"></script>
+  <script src="js/data/memo-data.js?v=stub-1796047600000"></script>
+  <script src="js/game-memo.js?v=stub-1796047600000"></script>
+  <script src="js/game-nusantara.js?v=stub-1796047600000"></script>
+  <script src="js/game-refleks.js?v=stub-1796047600000"></script>
+  <script src="js/game-kata.js?v=stub-1796047600000"></script>
+  <script src="js/game-susun.js?v=stub-1796047600000"></script>
+  <script src="js/data/piksel-config.js?v=stub-1796047600003"></script>
+  <script src="js/data/piksel-core.js?v=stub-1796047600003"></script>
+  <script src="js/data/piksel-tracks.js?v=stub-1796047600003"></script>
+  <script src="js/game-piksel.js?v=stub-1796047600004"></script>
+  <script src="js/app.js?v=stub-1796047600004"></script>
 </body>
 </html>

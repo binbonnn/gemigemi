@@ -1,14 +1,20 @@
 # Game Hub
 
-Lima game edukasi dan hiburan dalam satu halaman statis:
+Sembilan game edukasi dan hiburan dalam satu halaman statis:
 
 - **Perkalian 1–10** (10/20/30 soal, timed & 60 detik)
 - **Pengetahuan Dasar** (60 detik)
 - **Perkalian Lanjutan** (10/20/30 soal)
 - **Memo Mayhem** (6 mode, tantangan harian, papan global)
 - **Nusantara Sirna** (solo, arena & senapati, papan mingguan)
+- **Duel Refleks** (uji, harian, dan duel online dengan kartu taktis)
+- **Tebak Kata Angkasa** (latihan, harian, ekspedisi, Balapan Sandi, dan Co-op Bergantian)
+- **Susun Kata** (latihan bebas, harian, 30 level, kata panjang, Race Unik, dan Co-op daftar bersama)
+- **Piksel Prix** (10 sirkuit panjang 2.400–3.400 px + pemilih sirkuit, arena latihan A1, fisika penuh, keyboard/sentuh, panel F2)
 
-Duel tersedia lewat **room online** (kode 5 karakter) untuk G1–G4. Duel lokal sudah dihapus.
+Duel tersedia lewat **room online** (kode 5 karakter) untuk G1–G4, Duel
+Refleks, Balapan Sandi, dan Co-op Bergantian. Duel lokal sudah dihapus. Duel
+online mewajibkan profil terdaftar; mode solo tetap bisa dimainkan tamu.
 
 ## Penyimpanan
 
@@ -21,9 +27,13 @@ Data tersimpan di:
 
 - `players/{uid}` — profil & statistik game
 - `user_data/{uid}` — preferensi, riwayat sesi, penanda harian, papan pribadi
-- `records_*`, `knowledge_records`, `advmath_records_*` — rekor solo
-- `multiply_duel_wins`, `knowledge_duel_wins`, `advmath_duel_wins` — kemenangan duel online
-- `duels`, `knowledge_duels`, `advmath_duels`, `memo_duels` — room duel online
+- `records_*`, `knowledge_records`, `advmath_records_*`, `refleks_records`,
+  `refleks_daily`, `kata_records`, `kata_daily`, `susun_records`,
+  `susun_daily` — rekor solo
+- `multiply_duel_wins`, `knowledge_duel_wins`, `advmath_duel_wins`,
+  `refleks_duel_wins`, `kata_duel_wins`, `susun_duel_wins` — kemenangan duel online
+- `duels`, `knowledge_duels`, `advmath_duels`, `memo_duels`, `refleks_duels`,
+  `kata_rooms`, `susun_rooms` — room duel online
 - `memo_*`, `ns_*` — data Memo Mayhem & Nusantara Sirna
 
 Aturan keamanan ada di [`firestore.rules`](firestore.rules). File tersebut
@@ -48,7 +58,77 @@ ada di `js/core/firebase-config.js`.
 node tools/validate-rules.js
 node tools/test-memo-core.js
 node tools/test-ns-core.js
+node tools/test-refleks-core.js
+node tools/test-kata-core.js
+node tools/validate-words.js
+node tools/test-susun-core.js
+node tools/simulate-racks.js
+node tools/validate-susun-words.js
+node tools/test-piksel-core.js
 ```
 
+`tools/test-kata-core.js` menjalankan tabel Lampiran L1.3 lewat `GH.kata.runTests()`.
+`tools/validate-words.js` memeriksa bentuk, duplikat, dan kata terblokir, lalu
+menulis sampel 50 kata per panjang ke [`docs/laporan-kata.md`](docs/laporan-kata.md).
+
+`tools/test-susun-core.js` menjalankan enam baris tabel Lampiran L3.1 plus uji
+generator, kombo, dan verifikasi Unik/Bersama. `tools/simulate-racks.js` menguji
+1.000 rak terhadap target L3.2. `tools/validate-susun-words.js` menulis
+[`docs/laporan-susun-kata.md`](docs/laporan-susun-kata.md) berisi jumlah kata,
+hasil simulasi, dan 50 sampel kata per panjang.
+
+`tools/test-piksel-core.js` menjalankan 13 uji fisika A1 (akselerasi 90% ≈1,8 s,
+rem ≈0,8 s, rumus tuning L4.2, lengkung belok, redaman selip, dinding, nitro,
+dan RNG). Rencana dan asumsinya ada di
+[`docs/piksel-prix-rencana.md`](docs/piksel-prix-rencana.md).
+
 `harness-g1g3.html` memakai stub Firestore/Auth di browser (tanpa menulis data
-produksi) untuk uji alur terdaftar/tamu.
+produksi) untuk uji alur terdaftar/tamu. Tambahkan `?registered=1&shared=1`
+untuk menguji Balapan Sandi dan Co-op Bergantian dari dua tab.
+
+## Daftar kata
+
+Daftar jawaban dan tebakan ada di `js/data/words.js` untuk kata 4, 5, dan 6
+huruf. **Daftar ini masih perlu diverifikasi manusia** untuk ejaan, kelayakan
+sebagai kata Indonesia, dan pengucapan sebelum dipakai produksi. Jumlah kata
+saat ini juga masih di bawah target PRD; detailnya ada di `docs/laporan-kata.md`.
+
+Kamus Susun Kata ada di `js/data/susun-words.js` (43.966 kata, 405 kata kunci).
+**Seluruh daftar ini wajib diverifikasi manusia** untuk ejaan KBBI, kelayakan
+kata, dan kata yang tidak pantas. Daftar sampel dan asal datanya ada di
+`docs/laporan-susun-kata.md`.
+
+## Perubahan integrasi game baru
+
+- Duel Refleks: `js/game-refleks.js`, `js/data/refleks-core.js`,
+  `css/refleks.css`, `js/core/net.js`, koleksi `refleks_*`, kartu/view `refleks`,
+  dan entri papan skor/filter/panduan. Toggle “bonus adik” sudah dihapus total.
+- Tebak Kata Angkasa: `js/game-kata.js`, `js/data/kata-core.js`,
+  `js/data/words.js`, `css/kata.css`, token `--g7`, adapter `GH.kataNet`
+  (`kata_rooms`), koleksi `kata_*`, kartu/view `kata`, filter “Kata”,
+  papan skor, statistik kartu, dan panduan.
+- `js/core/store.js`: board `kata:solo`, `kata:daily`, `kata:ekspedisi`,
+  `kata:duel`; preferensi dan statistik kata ikut `user_data` tamu/terdaftar.
+- `js/core/cloud.js`: payload dan normalisasi rekor `kind: 'kata'`.
+- `firestore.rules`: validasi rekor, kemenangan, dan room kata. **Belum dipublish.**
+- Susun Kata: `js/game-susun.js`, `js/data/susun-words.js`,
+  `js/data/susun-core.js`, `css/susun.css`, token `--g8`, adapter `GH.susunNet`
+  (`susun_rooms`), koleksi `susun_*`, kartu/view `susun`, filter “Susun”,
+  papan skor, dan panduan. Tahap A (Latihan Bebas) dan Tahap B (Harian WIB
+  sekali per hari, 30 Level dengan Joker mulai level 10, Kata Panjang,
+  statistik, dan lencana) sudah aktif; Race Unik dan Co-op Bersama juga sudah
+  tersedia dengan profil terdaftar.
+- `js/core/store.js`: board `susun:*` dan preferensi/statistik `susun` di
+  `user_data` (tetap tanpa `localStorage`).
+- `js/core/cloud.js`: payload dan normalisasi rekor `kind: 'susun'`.
+- `firestore.rules`: validasi rekor, kemenangan, dan room susun. **Belum dipublish.**
+- `index.html` dan `harness-g1g3.html`: stylesheet, kartu, view, dan script baru;
+  versi cache dinaikkan (`?v=37` dan `?v=stub-1796047600004`).
+- Piksel Prix A1 + 10 sirkuit: `js/data/piksel-config.js`,
+  `js/data/piksel-core.js`, `js/data/piksel-tracks.js`, `js/game-piksel.js`,
+  `css/piksel.css`, token `--g9`, kartu/view `piksel`, filter “Balapan”, board
+  `piksel:*`, dan preferensi F2 di `user_data`. Uji: `node tools/test-piksel-core.js`
+  dan `node tools/test-piksel-tracks.js`. Rekor sirkuit ditampilkan pada kartu
+  hub dari preferensi profil; papan global `piksel:*` sengaja belum tersedia
+  sampai Fase C. Fase A1 **tetap berhenti untuk penilaian rasa kemudi** sebelum
+  A2 penuh dikerjakan.

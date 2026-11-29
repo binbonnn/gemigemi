@@ -83,7 +83,25 @@
     'nusantara:week': { sort: 'score', max: 20, label: 'Nusantara Sirna · Minggu ini' },
     'multiply:duel': { sort: 'score', max: 10, label: 'Perkalian 1–10 · Kemenangan duel' },
     'knowledge:duel': { sort: 'score', max: 10, label: 'Pengetahuan Dasar · Kemenangan duel' },
-    'advmath:duel': { sort: 'score', max: 10, label: 'Perkalian Lanjutan · Kemenangan duel' }
+    'advmath:duel': { sort: 'score', max: 10, label: 'Perkalian Lanjutan · Kemenangan duel' },
+    'refleks:solo': { sort: 'score', max: 10, label: 'Duel Refleks · Solo' },
+    'refleks:daily': { sort: 'score', max: 10, label: 'Duel Refleks · Harian' },
+    'refleks:duel': { sort: 'score', max: 10, label: 'Duel Refleks · Kemenangan duel' },
+    'kata:solo': { sort: 'score', max: 10, label: 'Tebak Kata Angkasa · Latihan Bebas' },
+    'kata:daily': { sort: 'score', max: 10, label: 'Tebak Kata Angkasa · Misi Harian' },
+    'kata:ekspedisi': { sort: 'score', max: 10, label: 'Tebak Kata Angkasa · Ekspedisi' },
+    'kata:duel': { sort: 'score', max: 10, label: 'Tebak Kata Angkasa · Kemenangan Balapan Sandi' },
+    'susun:bebas': { sort: 'score', max: 10, label: 'Susun Kata · Latihan Bebas' },
+    'susun:harian': { sort: 'score', max: 10, label: 'Susun Kata · Tantangan Harian' },
+    'susun:level': { sort: 'score', max: 10, label: 'Susun Kata · Kampanye' },
+    'susun:panjang': { sort: 'score', max: 10, label: 'Susun Kata · Kata Panjang' },
+    'susun:race': { sort: 'score', max: 10, label: 'Susun Kata · Kemenangan Race' },
+    'susun:coop': { sort: 'score', max: 10, label: 'Susun Kata · Co-op Bersama' },
+    'piksel:trial': { sort: 'time', compare: 'speed', max: 7, label: 'Piksel Prix · Time Trial' },
+    'piksel:grandprix': { sort: 'score', max: 10, label: 'Piksel Prix · Grand Prix' },
+    'piksel:quick': { sort: 'time', compare: 'speed', max: 7, label: 'Piksel Prix · Balap Cepat' },
+    'piksel:daily': { sort: 'time', compare: 'speed', max: 7, label: 'Piksel Prix · Trek Harian' },
+    'piksel:race': { sort: 'score', max: 10, label: 'Piksel Prix · Kemenangan Balapan' }
   };
 
   function defaults() {
@@ -100,6 +118,22 @@
       duelWins: {},
       introSeen: false,
       memo: { lastMode: 'snapshot', lastStyle: 'practice', lastDifficulty: 'normal' },
+      refleks: { haptics: true, colorBlind: false, calibration: 0, lastMode: 'uji', debug: false },
+      kata: {
+        panjang: 5, hard: false, colorBlind: false, keyboardFixed: false, haptics: true, diam: false,
+        stats: { played: 0, wins: 0, xp: 0, hist: {}, dates: [], dailyDates: [], badges: [] }
+      },
+      susun: {
+        ukuran: 7, haptics: true, colorBlind: false, diam: false, joker: false,
+        stats: { bebasPlayed: 0, bebasBest: 0, played: 0, wins: 0, xp: 0, longest: '', dates: [], harian: {}, level: {}, badges: [], totalKata: 0, keywordCount: 0, levelPlayed: 0, levelCleared: 0, panjangPlayed: 0, panjangBest: 0, harianBest: 0 }
+      },
+      piksel: {
+        mobil: 'seimbang', tuning: { mesin: 3, ban: 3, rem: 3, turbo: 3 },
+        warna: '#e2573a', gasManual: false, bantuanKemudi: false, garisBalap: false,
+        radial: true, reducedMotion: false, config: null,
+        trackId: 'sawah', rekor: {},
+        stats: { sesiA1: 0, jarakA1: 0, balapan: 0, jarakBalapan: 0 }
+      },
       nusantara: { lastArena: 'wirasana', lastSenapati: 'sen', identity: null }
     };
   }
@@ -129,6 +163,10 @@
     if (k.indexOf('advmath') === 0) return 'advmath';
     if (k.indexOf('memo') === 0) return 'memo';
     if (k.indexOf('nusantara') === 0) return 'nusantara';
+    if (k.indexOf('refleks') === 0) return 'refleks';
+    if (k.indexOf('kata') === 0) return 'kata';
+    if (k.indexOf('susun') === 0) return 'susun';
+    if (k.indexOf('piksel') === 0) return 'piksel';
     return k.split(':')[0] || 'hub';
   }
 
@@ -144,6 +182,10 @@
       daily: Object.assign({}, state.daily),
       duelWins: Object.assign({}, state.duelWins),
       memo: Object.assign({}, state.memo),
+      refleks: Object.assign({}, state.refleks),
+      kata: Object.assign({}, state.kata, { stats: Object.assign({}, state.kata.stats) }),
+      susun: Object.assign({}, state.susun, { stats: Object.assign({}, state.susun.stats) }),
+      piksel: Object.assign({}, state.piksel, { stats: Object.assign({}, state.piksel.stats) }),
       nusantara: Object.assign({}, state.nusantara)
     };
   }
@@ -157,6 +199,45 @@
     if (isFinite(Number(data.sessions))) state.sessions = Math.max(0, Math.floor(Number(data.sessions)));
     if (isMap(data.memo)) {
       state.memo = Object.assign({ lastMode: 'snapshot', lastStyle: 'practice', lastDifficulty: 'normal' }, data.memo);
+    }
+    if (isMap(data.refleks)) {
+      state.refleks = Object.assign({ haptics: true, colorBlind: false, calibration: 0, lastMode: 'uji', debug: false }, data.refleks);
+    }
+    if (isMap(data.kata)) {
+      var kataDefaults = {
+        panjang: 5, hard: false, colorBlind: false, keyboardFixed: false, haptics: true, diam: false,
+        stats: { played: 0, wins: 0, xp: 0, hist: {}, dates: [], dailyDates: [], badges: [] }
+      };
+      var kataStats = isMap(data.kata.stats)
+        ? Object.assign({}, kataDefaults.stats, data.kata.stats)
+        : kataDefaults.stats;
+      state.kata = Object.assign({}, kataDefaults, data.kata, { stats: kataStats });
+    }
+    if (isMap(data.susun)) {
+      var susunDefaults = {
+        ukuran: 7, haptics: true, colorBlind: false, diam: false, joker: false,
+        stats: { bebasPlayed: 0, bebasBest: 0, played: 0, wins: 0, xp: 0, longest: '', dates: [], harian: {}, level: {}, badges: [], totalKata: 0, keywordCount: 0, levelPlayed: 0, levelCleared: 0, panjangPlayed: 0, panjangBest: 0, harianBest: 0 }
+      };
+      var susunStats = isMap(data.susun.stats)
+        ? Object.assign({}, susunDefaults.stats, data.susun.stats)
+        : susunDefaults.stats;
+      state.susun = Object.assign({}, susunDefaults, data.susun, { stats: susunStats });
+    }
+    if (isMap(data.piksel)) {
+      var pikselDefaults = {
+        mobil: 'seimbang', tuning: { mesin: 3, ban: 3, rem: 3, turbo: 3 },
+        warna: '#e2573a', gasManual: false, bantuanKemudi: false, garisBalap: false,
+        radial: true, reducedMotion: false, config: null,
+        trackId: 'sawah', rekor: {},
+        stats: { sesiA1: 0, jarakA1: 0, balapan: 0, jarakBalapan: 0 }
+      };
+      var pikselStats = isMap(data.piksel.stats)
+        ? Object.assign({}, pikselDefaults.stats, data.piksel.stats)
+        : pikselDefaults.stats;
+      var pikselRekor = isMap(data.piksel.rekor) ? data.piksel.rekor : {};
+      state.piksel = Object.assign({}, pikselDefaults, data.piksel, {
+        stats: pikselStats, rekor: pikselRekor
+      });
     }
     if (isMap(data.nusantara)) {
       state.nusantara = Object.assign({ lastArena: 'wirasana', lastSenapati: 'sen', identity: null }, data.nusantara);
@@ -430,6 +511,53 @@
     scheduleSave();
   };
   S.getMemoPrefs = function () { return state.memo; };
+
+  S.setRefleksPrefs = function (patch) {
+    state.refleks = Object.assign({}, state.refleks, patch || {});
+    scheduleSave();
+  };
+  S.getRefleksPrefs = function () { return state.refleks; };
+
+  S.setKataPrefs = function (patch) {
+    state.kata = Object.assign({}, S.getKataPrefs(), patch || {});
+    scheduleSave();
+  };
+  S.getKataPrefs = function () {
+    if (!state.kata || typeof state.kata !== 'object') state.kata = {};
+    if (!state.kata.stats || typeof state.kata.stats !== 'object') {
+      state.kata.stats = { played: 0, wins: 0, xp: 0, hist: {}, dates: [], dailyDates: [], badges: [] };
+    }
+    return state.kata;
+  };
+
+  S.setSusunPrefs = function (patch) {
+    state.susun = Object.assign({}, S.getSusunPrefs(), patch || {});
+    scheduleSave();
+  };
+  S.getSusunPrefs = function () {
+    if (!state.susun || typeof state.susun !== 'object') state.susun = {};
+    if (!state.susun.stats || typeof state.susun.stats !== 'object') {
+      state.susun.stats = {
+        bebasPlayed: 0, bebasBest: 0, played: 0, wins: 0, xp: 0, longest: '',
+        dates: [], harian: {}, level: {}, badges: [], totalKata: 0, keywordCount: 0,
+        levelPlayed: 0, levelCleared: 0, panjangPlayed: 0, panjangBest: 0, harianBest: 0
+      };
+    }
+    return state.susun;
+  };
+
+  S.getPikselPrefs = function () {
+    var bawaan = defaults().piksel;
+    if (!isMap(state.piksel)) state.piksel = bawaan;
+    if (!isMap(state.piksel.stats)) state.piksel.stats = Object.assign({}, bawaan.stats);
+    if (!isMap(state.piksel.rekor)) state.piksel.rekor = {};
+    return state.piksel;
+  };
+  S.setPikselPrefs = function (patch) {
+    state.piksel = Object.assign({}, S.getPikselPrefs(), patch || {});
+    scheduleSave();
+    return state.piksel;
+  };
 
   /* ---------------- Kemenangan duel online ---------------- */
   S.addDuelWin = function (game, name, avatar, opts) {
