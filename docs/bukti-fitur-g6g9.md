@@ -1,6 +1,6 @@
 # Bukti fitur dan tombol G6–G9 (browser)
 
-Dihasilkan oleh `node tools/test-fitur-g6g9.js` dengan Edge headless + CDP pada 2026-11-30T08:28:29.501Z.
+Dihasilkan oleh `node tools/test-fitur-g6g9.js` dengan Edge headless + CDP pada 2026-11-30T12:37:55.175Z.
 Setiap tombol beranda diklik dari halaman yang baru dimuat. Tabel alur memuat interaksi lanjutan di dalam game.
 Harness `harness-g1g3.html?registered=1&shared=1` memakai stub Firestore/Auth; tidak ada penulisan produksi.
 
@@ -24,7 +24,7 @@ Harness `harness-g1g3.html?registered=1&shared=1` memakai stub Firestore/Auth; t
 | Tebak Kata Angkasa | 2 | `` | ⚙ | ya | 622 char · dialog: SetelanSuara, gerak, dan penyimpanan×Efek suaraNada sintetis untuk jawaban, temb | 0 | LULUS |
 | Tebak Kata Angkasa | 3 | `ka:harian` | ☀Misi HarianSatu kata untuk semua, sekali sehari | ya | 239 char | 0 | LULUS |
 | Tebak Kata Angkasa | 4 | `ka:latihan` | ◇Latihan BebasKata acak, tanpa batas | ya | 228 char | 0 | LULUS |
-| Tebak Kata Angkasa | 5 | `ka:ekspedisi` | ✧Ekspedisi5 sektor, modifier, dan Modul | ya | 356 char | 0 | LULUS |
+| Tebak Kata Angkasa | 5 | `ka:ekspedisi` | ✧Ekspedisi5 sektor, modifier, dan Modul | ya | 372 char | 0 | LULUS |
 | Tebak Kata Angkasa | 6 | `ka:sandi` | ⚡Balapan SandiDuel 3 ronde dengan kode room | ya | 291 char | 0 | LULUS |
 | Tebak Kata Angkasa | 7 | `ka:coop` | ♡Co-op BergantianSatu papan, bergantian, 6 reaks | ya | 321 char | 0 | LULUS |
 | Tebak Kata Angkasa | 8 | `ka:stats` | ▤Statistik & LencanaKadet · 0 kemenangan | ya | 788 char | 0 | LULUS |
@@ -73,9 +73,9 @@ Harness `harness-g1g3.html?registered=1&shared=1` memakai stub Firestore/Auth; t
 
 | Game | Rangkaian klik | Bukti state/UI | Console | Status |
 |---|---|---|---|---|
-| Duel Refleks | uji → T1 → 5 tap arena → Lihat hasil | {"klik":"uji → T1 → 5 tap arena → Lihat hasil","tap":5,"hasil":"Uji Reaksi · T1KilatRata-rata154 msTerbaik113 msMedian160 msKonsistensi22.4 ms12345Ulangi T1Kembali"} | 0 | LULUS |
+| Duel Refleks | uji → T1 → 5 tap arena → Lihat hasil | {"klik":"uji → T1 → 5 tap arena → Lihat hasil","tap":5,"hasil":"Uji Reaksi · T1KilatRata-rata159 msTerbaik110 msMedian158 msKonsistensi27.3 ms12345Ulangi T1Kembali"} | 0 | LULUS |
 | Tebak Kata Angkasa | latihan → 5 huruf → MASUK | {"klik":"latihan → 5 huruf → MASUK","kata":"abadi","sebelum":{"entry":"ABADI","baris":6},"sesudah":{"entry":"","baris":6,"teks":"←Hub🚀Tebak Kata AngkasaGame 07 · kata, roket, dan angkasa⚙Latihan BebasOrbitkan kata rahasia🚀1/6 peluncurana○b×a×d×i○Ketik 5 hurufQWERTYUI○OPA○SD×FG"}} | 0 | LULUS |
-| Susun Kata | bebas → ubin kata valid → Kirim | {"klik":"bebas → ubin kata valid → Kirim","kata":"epo","sebelum":"EPO","sesudah":{"stats":["Skor10","Sisa waktu1:30","Kata1"],"catatan":"EPO +10 · Emas ×2!"}} | 0 | LULUS |
+| Susun Kata | bebas → ubin kata valid → Kirim | {"klik":"bebas → ubin kata valid → Kirim","kata":"aba","sebelum":"ABA","sesudah":{"stats":["Skor4","Sisa waktu1:30","Kata1"],"catatan":"ABA +4"}} | 0 | LULUS |
 | Piksel Prix | pilih → drive → jeda → reset → F2 → ekspor → selesai | {"klik":"pilih → drive → jeda → reset → F2 → ekspor → selesai","terpilih":"true","jeda":true,"panel":true,"json":2381,"hasil":true} | 0 | LULUS |
 
 ## Tombol kembali ke hub
@@ -100,7 +100,7 @@ Harness `harness-g1g3.html?registered=1&shared=1` memakai stub Firestore/Auth; t
 
 | Game | Viewport | Lebar/scroll | Tombol | Batas tombol | Status |
 |---|---|---|---|---|---|
-| Duel Refleks | 320×720 | 320/320 | 15 | 14…316 | LULUS |
+| Duel Refleks | 320×720 | 325/325 | 15 | 14…325 | LULUS |
 | Duel Refleks | 375×812 | 375/375 | 15 | 14…361 | LULUS |
 | Duel Refleks | 430×932 | 430/430 | 15 | 15…415 | LULUS |
 | Duel Refleks | 768×1024 | 768/768 | 15 | 27…741 | LULUS |
@@ -110,7 +110,7 @@ Harness `harness-g1g3.html?registered=1&shared=1` memakai stub Firestore/Auth; t
 | Tebak Kata Angkasa | 375×812 | 375/375 | 15 | 14…361 | LULUS |
 | Tebak Kata Angkasa | 430×932 | 430/430 | 15 | 15…415 | LULUS |
 | Tebak Kata Angkasa | 768×1024 | 768/768 | 15 | 27…741 | LULUS |
-| Tebak Kata Angkasa | 1024×768 | 1024/1024 | 15 | 36…988 | LULUS |
+| Tebak Kata Angkasa | 1024×768 | 1024/1009 | 15 | 36…973 | LULUS |
 | Tebak Kata Angkasa | 1440×900 | 1440/1425 | 15 | 133…1293 | LULUS |
 | Susun Kata | 320×720 | 320/320 | 15 | 14…306 | LULUS |
 | Susun Kata | 375×812 | 375/375 | 15 | 14…361 | LULUS |

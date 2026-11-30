@@ -357,7 +357,7 @@
           : 'Identitas terpusat dipakai di semua game.') + '</p>' +
       '</div>' +
       '<div class="identity-card__action">' +
-        '<button class="btn btn--primary btn--sm" type="button" data-open="create-profile" data-gh-create-profile' + (guest ? '' : ' hidden') + '>Create Profile</button>' +
+        '<button class="btn btn--primary btn--sm" type="button" data-open="create-profile" data-gh-create-profile' + (guest ? '' : ' hidden') + '>Buat Profil</button>' +
         '<button class="btn btn--ghost btn--sm" type="button" data-open="profile" data-gh-profile' + (guest ? ' hidden' : '') + '>Kelola profil</button>' +
       '</div>' +
     '</div>';
@@ -2299,7 +2299,7 @@
       '</div>' +
       '<div class="room-join-pane" hidden>' +
         '<label class="label" for="roomCodeInput">Kode room</label>' +
-        '<input class="input input--code" id="roomCodeInput" maxlength="6" autocomplete="off" spellcheck="false" placeholder="AB12C" aria-describedby="roomError">' +
+        '<input class="input input--code" id="roomCodeInput" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="text" enterkeyhint="go" placeholder="AB12C" aria-describedby="roomError">' +
         '<p class="input-error" id="roomError" role="alert"></p>' +
         '<p class="tiny muted">Masukkan kode dari tuan room. Keduanya harus memakai profil terdaftar.</p>' +
       '</div>' +

@@ -114,7 +114,7 @@
   function player() { return S.getProfile(); }
 
   /* Identitas cloud: aturan main tetap dari modul ZIP, jembatan memakai UID rebuild. */
-  var GUEST_NOTICE = "You're currently playing as a guest. Create a player profile to save your progress, scores, and achievements across all games.";
+  var GUEST_NOTICE = 'Kamu sedang bermain sebagai tamu. Buat profil pemain untuk menyimpan progres, skor, dan pencapaian di semua game.';
   var NS_BOARD_KEYS = ['nusantara:solo', 'nusantara:week'];
 
   function hashText(text) {
@@ -496,8 +496,8 @@
         '<button class="btn btn--ghost btn--block btn--sm" type="button" data-ns-id-action="clear">Keluar dari nama Nusantara</button>';
     } else {
       body = '<div class="ns-id-fields">' +
-          '<label class="field"><span class="label">Nama Nusantara</span><input class="input" data-ns-id-name maxlength="16" placeholder="Nama panggilan"></label>' +
-          '<label class="field"><span class="label">PIN 4 digit</span><input class="input" data-ns-id-pin inputmode="numeric" maxlength="4" placeholder="1234"></label>' +
+          '<label class="field"><span class="label">Nama Nusantara</span><input class="input" data-ns-id-name maxlength="16" autocomplete="nickname" autocapitalize="words" spellcheck="false" inputmode="text" enterkeyhint="done" placeholder="Nama panggilan"></label>' +
+          '<label class="field"><span class="label">PIN 4 digit</span><input class="input" data-ns-id-pin inputmode="numeric" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" maxlength="4" placeholder="1234"></label>' +
         '</div>' +
         '<div class="row"><button class="btn btn--primary btn--sm" type="button" data-ns-id-action="register">Daftar</button>' +
         '<button class="btn btn--ghost btn--sm" type="button" data-ns-id-action="login">Masuk</button></div>' +
@@ -1212,14 +1212,14 @@
             glassRightHtml(run) +
             glassBottomHtml(run) +
           '</div>' +
-        // Overlay di luar stage yang diskalakan supaya teks tetap terbaca di portrait.
+        // Overlay di luar stage yang diskalakan supaya teks tetap terbaca di ponsel.
         '<div class="ns-glass-rotate' + (rotateDismissed ? ' is-dismissed' : '') + '" data-ns-rotate>' +
           '<div class="ns-glass-rotate__card" role="alertdialog" aria-modal="false" aria-labelledby="nsRotateTitle" aria-describedby="nsRotateDesc">' +
             '<span class="ns-glass-rotate__icon" aria-hidden="true">▭↻</span>' +
-            '<strong id="nsRotateTitle">Gunakan landscape</strong>' +
-            '<p id="nsRotateDesc">Putar perangkat secara melintang agar Sasana, bangku, dan toko tampil maksimal.</p>' +
+            '<strong id="nsRotateTitle">Layar terlalu kecil untuk G5</strong>' +
+            '<p id="nsRotateDesc">Panggung G5 berukuran 1280×720. Di ponsel, tombol dan tulisannya menyusut. Kembali ke hub atau lanjutkan dengan risiko tombol kecil.</p>' +
             '<div class="ns-glass-rotate__actions">' +
-              '<button class="ns-glass-pill ns-glass-pill--primary btn" type="button" data-ns-orient>↻ Aktifkan landscape</button>' +
+              '<button class="ns-glass-pill ns-glass-pill--primary btn" type="button" data-ns-gate-back>← Kembali ke hub</button>' +
               '<button class="ns-glass-pill btn" type="button" data-ns-rotate-dismiss>Tetap lanjutkan</button>' +
             '</div>' +
           '</div>' +
@@ -1419,14 +1419,17 @@
 
   function bindPlay(host) {
     var run = state.run;
-    var back = $('[data-game-back]', host);
-    if (back) back.addEventListener('click', function () {
+    function keluarDariPlay() {
       if (run.phase === 'prep' || run.phase === 'battle' || run.phase === 'reward') {
         R.confirmGuard().then(function (ok) { if (ok) { /* onAbort sudah merender */ } });
       } else {
         R.go('hub');
       }
-    });
+    }
+    var back = $('[data-game-back]', host);
+    if (back) back.addEventListener('click', keluarDariPlay);
+    var gateBack = $('[data-ns-gate-back]', host);
+    if (gateBack) gateBack.addEventListener('click', keluarDariPlay);
     var ready = $('[data-ns-ready]', host);
     if (ready) ready.addEventListener('click', function () { if (run.phase === 'prep') startBattle(); });
     $$('[data-buy]', host).forEach(function (btn) {
@@ -1489,8 +1492,6 @@
       var card = rotate.closest('.ns-glass-rotate');
       if (card) card.classList.add('is-dismissed');
     });
-    var orient = $('[data-ns-orient]', host);
-    if (orient) orient.addEventListener('click', requestLandscape);
   }
 
   /* ---------------- Round flow ---------------- */

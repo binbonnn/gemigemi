@@ -43,7 +43,7 @@
     var profile = S.getProfile() || {};
     var chosen = profile.avatar || '🦊';
     var isEdit = mode === 'edit';
-    var submitLabel = mode === 'activate' ? 'Aktifkan profil' : (isEdit ? 'Simpan perubahan' : 'Create Profile');
+    var submitLabel = mode === 'activate' ? 'Aktifkan profil' : (isEdit ? 'Simpan perubahan' : 'Buat Profil');
 
     var body = document.createElement('div');
     body.className = 'profile-form profile-form--' + mode;
@@ -52,7 +52,7 @@
         ? '<div class="notice notice--success"><strong>Profil aktif.</strong> Nama dan avatar ini dipakai di beranda, papan skor, dan semua game.</div>'
         : '<div class="notice notice--warning"><strong>Belum punya profil.</strong> ' + U.esc(GUEST_MESSAGE) + '</div>') +
       '<label class="field"><span class="label">Nama pemain</span>' +
-        '<input class="input" id="ghProfileName" data-profile-name maxlength="16" autocomplete="nickname" value="' + U.esc(profile.name || 'Pemain') + '">' +
+        '<input class="input" id="ghProfileName" data-profile-name maxlength="16" autocomplete="nickname" autocapitalize="words" spellcheck="false" inputmode="text" enterkeyhint="done" value="' + U.esc(profile.name || 'Pemain') + '">' +
       '</label>' +
       '<p class="input-error" data-profile-error role="alert"></p>' +
       '<div class="field"><span class="label">Avatar</span><div data-profile-avatars></div></div>' +

@@ -48,19 +48,20 @@ Uji browser (butuh server di `http://127.0.0.1:4173/` dan Edge/Chrome):
 node tools/test-lazy-routes.js
 node tools/test-regresi-g1g5.js
 node tools/test-fitur-g6g9.js
+node tools/test-mobile-usability.js
 node tools/test-memo-browser.js
 ```
 
-Ketika dijalankan pada 2026-11-30: tiga runner pertama lulus; `test-memo-browser.js` tidak selesai dalam 90 detik dan dihentikan (bagian 10). Keempat skrip menulis jalur Edge secara keras ke `C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe`, jadi belum lintas platform.
+Ketika dijalankan pada 2026-11-30: empat runner pertama lulus; `test-memo-browser.js` tidak selesai dalam 90 detik dan dihentikan (bagian 10). Kelima skrip menulis jalur Edge secara keras ke `C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe`, jadi belum lintas platform. `test-mobile-usability.js` memeriksa enam viewport potret dan dua landscape dengan DPR 2 serta emulasi sentuh; buktinya di `docs/bukti-mobile-usability.md`.
 
-Hasil `node tools/measure-initial-js.js`: 28 skrip awal, 776.969 byte (0,74 MiB), batas 1.258.291 byte.
+Hasil `node tools/measure-initial-js.js`: 28 skrip awal, 777.519 byte (0,74 MiB), batas 1.258.291 byte.
 
 ## 3. Peta repo
 
 | Jalur | Fungsi |
 |---|---|
-| `index.html` | Kartu, view, filter, stylesheet, skrip awal, `?v=41` |
-| `harness-g1g3.html` | Stub Firestore/Auth untuk uji browser |
+| `index.html` | Kartu, view, filter, stylesheet, skrip awal, `?v=43` |
+| `harness-g1g3.html` | Stub Firestore/Auth untuk uji browser, `?v=stub-1796051000000` |
 | `js/app.js` | `ROUTE_SCRIPTS`, `MODULE_FOR_ROUTE`, `GAMES`, `ACTIVITY_ICONS`, hub, dialog global |
 | `js/core/` | `util`, `store`, `router`, `loader`, `cloud`, `identity`, `room`, `net`, UI |
 | `js/data/` | Logika murni `*-core.js` dan data besar; aman diuji dari Node |
@@ -82,12 +83,12 @@ Hasil `node tools/measure-initial-js.js`: 28 skrip awal, 776.969 byte (0,74 MiB)
 6. Jangan mengubah gameplay G1–G5 kecuali diminta; yang boleh berubah adalah loader. Uji regresi G1–G5 wajib lulus.
 7. Jangan melemahkan atau menghapus tes agar lulus. Perbaiki kode, atau laporkan kegagalan apa adanya.
 8. Jangan mengedit tangan berkas hasil generator (`js/data/words.js`, `js/data/susun-words.js`, dan sejenisnya). Ubah generator lalu jalankan validator.
-9. Naikkan `?v=` di `index.html` dan `GH_LOAD_VERSION` di `js/core/loader.js` bersamaan saat aset yang di-cache berubah.
+9. Naikkan `?v=` dan `window.GH_LOAD_VERSION` di `index.html`, `?v=stub-…` dan `window.GH_LOAD_VERSION` di `harness-g1g3.html`, serta fallback di `js/core/loader.js` bersamaan saat aset yang di-cache berubah.
 10. Jangan membangun item yang masih menunggu keputusan pemilik (bagian 9).
 
 ## 5. Menambah atau mengubah game
 
-1. Tambah kartu di `index.html`: `<button class="game-card ..." data-game="id" data-category="...">`, view `data-view="id"`, stylesheet `css/<id>.css?v=41`, dan filter kategori bila perlu. Pastikan jumlah kartu tetap sembilan.
+1. Tambah kartu di `index.html`: `<button class="game-card ..." data-game="id" data-category="...">`, view `data-view="id"`, stylesheet `css/<id>.css?v=43`, dan filter kategori bila perlu. Pastikan jumlah kartu tetap sembilan.
 2. Buat `css/<id>.css` memakai token dari `css/tokens.css`.
 3. Pisahkan logika murni di `js/data/<id>-core.js` (tanpa DOM/jaringan, bisa diuji Node) dari UI di `js/game-<id>.js`.
 4. Daftarkan skrip di `ROUTE_SCRIPTS` dan `MODULE_FOR_ROUTE` (`js/app.js:17-25`). G1, G4, G5 tetap eager.
@@ -106,6 +107,7 @@ Hasil `node tools/measure-initial-js.js`: 28 skrip awal, 776.969 byte (0,74 MiB)
 
 - Jalankan perintah di bagian 2 dari akar repo. Nyatakan "lulus" hanya bila exit code 0 dan ringkasan menunjukkan 0 gagal.
 - Uji browser memakai `harness-g1g3.html?registered=1&shared=1`, profil sementara, dan stub Firestore/Auth; jangan mengarahkan ke data produksi.
+- `tools/test-mobile-usability.js` mengukur target sentuh, teks kontrol, overflow, label/input, modal, gerbang G5, overlay G9, dan fokus panel F2 pada 8 viewport; buktinya `docs/bukti-mobile-usability.md`. Hasil otomatis tidak menggantikan uji sentuh fisik, keyboard virtual, atau perangkat ber-notch.
 - `tools/test-rules-boundaries.js` menerjemahkan subset sintaks Rules ke JavaScript; ini bukan Firebase Emulator.
 - Runner browser menimpa `docs/bukti-*.md` dengan timestamp. Periksa `git status --short`; kembalikan berkas bila perubahan hanya berupa cap waktu.
 - Setiap perubahan perilaku wajib memperbarui dokumen terkait: README, `docs/matriks-fungsi.md`, dan laporan yang bersangkutan di `docs/`.
@@ -129,8 +131,8 @@ Hasil `node tools/measure-initial-js.js`: 28 skrip awal, 776.969 byte (0,74 MiB)
 - `:focus-visible` ada di `css/base.css:33`; `prefers-reduced-motion` ada di `css/base.css:293` dan CSS game. Jangan hapus.
 - Dukung keyboard (`keydown`) dan sentuh/pointer (`touchstart`, `pointerdown`) mengikuti pola game yang ada.
 - Data besar (`knowledge.js`, `advmath.js`, `words.js`, `susun-words.js`) dimuat malas lewat `GH.loader.load`; jangan memindahkannya ke skrip awal.
-- Anggaran muat awal: 1,2 MB desimal = 1.258.291 byte. Hasil terakhir 776.969 byte.
-- `?v=41` di `index.html` dan `GH_LOAD_VERSION = '41'` di `js/core/loader.js` naik bersamaan.
+- Anggaran muat awal: 1,2 MB desimal = 1.258.291 byte. Hasil terakhir 777.519 byte.
+- `?v=43` di `index.html`, `GH_LOAD_VERSION = '43'` di `js/core/loader.js`, dan `?v=stub-1796051000000` di `harness-g1g3.html` naik bersamaan.
 
 ## 9. Batasan dan keputusan menunggu pemilik
 
@@ -144,7 +146,7 @@ Hasil `node tools/measure-initial-js.js`: 28 skrip awal, 776.969 byte (0,74 MiB)
 ## 10. Masalah yang diketahui
 
 - Penamaan belum diganti: repo `gemigemi`, tetapi `index.html:7-8`, `README.md:1`, dan komentar kode masih memakai "Game Hub".
-- `firestore.rules` sekarang 1.168 baris dan sudah ter-commit di `89903a6`; `git status --short` bersih.
+- `firestore.rules` sekarang 1.168 baris dan sudah ter-commit di `89903a6`; tidak diubah oleh audit ponsel ini.
 - Runner batas rules lulus 31/31 pada aturan yang sekarang ada di HEAD; pesan lama "Fungsi aturan tidak ditemukan: validRefleksMode" tidak muncul lagi.
 - Node yang dipakai saat verifikasi adalah v24.21.0 (`node --version`), bukan v22 seperti catatan audit lama.
 - `console.log` masih ada di dalam `runTests()` pada `js/data/kata-core.js`, `piksel-core.js`, `piksel-tracks.js`, `refleks-core.js`, dan `susun-core.js`; di luar fungsi uji tidak ditemukan.
@@ -157,3 +159,7 @@ Hasil `node tools/measure-initial-js.js`: 28 skrip awal, 776.969 byte (0,74 MiB)
 - Bukti audit: `docs/bukti-fitur-g6g9.md` (60 tombol, 4 alur, 4 navigasi hub, 4 toggle, 24 viewport, 2 orientasi; 0 error/warning), 22/22 runner Node exit 0, 3 runner browser lulus. `firestore.rules` tidak diubah, jadi tidak perlu pembaruan aturan manual.
 - Dokumen yang ikut diperbarui pada audit ini: `docs/matriks-fungsi.md` (ringkasan 88 entri unik §1–§5), `docs/laporan-perbaikan-game-6-9.md`, `docs/bukti-uji-node.md`, dan tiga bukti browser. Angka contoh di matriks mengikuti bukti browser terakhir (`154 ms`, `EPO +10`).
 - `node tools/test-fitur-g6g9.js` sekarang memuat ulang halaman untuk 24 viewport dan dapat memakan waktu lebih dari 5 menit; jangan dihentikan sebelum ringkasan muncul.
+- Audit kegunaan ponsel 2026-11-30: versi cache naik ke `?v=43` / `GH_LOAD_VERSION = '43'` / `stub-1796051000000`. Perbaikan mencakup header beranda ringkas di ≤430 px, target sentuh minimal 44 px, teks kontrol ≥12 px, `touch-action: manipulation`, atribut keyboard virtual pada input, modal yang bisa digulir, gerbang G5 untuk ponsel, overlay potret G9, dan pengembalian fokus panel F2.
+- Bukti audit ponsel: `docs/bukti-mobile-usability.md` — 80 route×viewport, 1.488 kontrol terlihat, 0 target <44 px, 0 teks <12 px, 0 overflow horizontal, 0 input tanpa label; modal, gerbang G5, overlay G9, dan fokus F2 lulus. `tools/test-mobile-usability.js` ditambahkan ke README dan matriks sebagai B8.
+- Sentuh fisik, iOS Safari/Android Chrome, notches/rounded corners nyata, keyboard virtual, dan alur dua klien tetap **belum terverifikasi**; bukti CDP hanya memakai Edge headless dengan emulasi sentuh.
+- `firestore.rules` tidak berubah pada audit ponsel ini; tidak ada aturan Firestore yang perlu di-update manual.

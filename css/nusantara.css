@@ -750,17 +750,17 @@ button.ns-bench-slot:hover { border-color: var(--line-strong); background: rgba(
 .lb-tabs { display: flex; gap: 0.3rem; overflow-x: auto; padding-bottom: 0.7rem; border-bottom: 1px solid var(--line); margin-bottom: 0.9rem; scrollbar-width: thin; }
 .lb-tab {
   flex: none;
-  min-height: 38px;
-  padding: 0.35rem 0.8rem;
+  min-height: 44px;
+  padding: 0.45rem 0.85rem;
   border-radius: 999px;
   border: 1px solid var(--line);
   background: rgba(255, 255, 255, 0.03);
   color: var(--muted);
-  font-size: 0.72rem;
+  font-size: 0.78rem;
   font-weight: 800;
   white-space: nowrap;
 }
-.lb-tab:hover { color: var(--text); border-color: var(--line-strong); }
+.lb-tab:hover, .lb-tab:active { color: var(--text); border-color: var(--line-strong); }
 .lb-tab.is-active { background: var(--brand); border-color: transparent; color: #1a1206; }
 .lb-modal__body { display: flex; flex-direction: column; gap: 1.1rem; }
 .lb-block__head { display: flex; align-items: baseline; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.35rem; }
@@ -777,7 +777,7 @@ button.ns-bench-slot:hover { border-color: var(--line-strong); background: rgba(
 .settings-row > div { min-width: 0; }
 .settings-row strong { display: block; font-size: 0.86rem; }
 .settings-row p { font-size: 0.72rem; color: var(--muted); line-height: 1.4; margin-top: 0.1rem; }
-.settings-toggle { flex: none; min-width: 76px; min-height: 40px; border: 1px solid var(--line); border-radius: 999px; background: rgba(255,255,255,0.04); color: var(--muted); font-size: 0.72rem; font-weight: 800; padding: 0.3rem 0.8rem; }
+.settings-toggle { flex: none; min-width: 76px; min-height: 44px; border: 1px solid var(--line); border-radius: 999px; background: rgba(255,255,255,0.04); color: var(--muted); font-size: 0.78rem; font-weight: 800; padding: 0.4rem 0.85rem; }
 .settings-toggle[aria-pressed="true"] { background: var(--success-soft); border-color: rgba(79,224,166,0.4); color: var(--success); }
 .about-copy { display: flex; flex-direction: column; gap: 0.8rem; }
 .about-copy p { font-size: 0.84rem; line-height: 1.6; color: var(--text-soft); }
@@ -921,7 +921,7 @@ html[data-reduced-motion="true"] .ns-side * {
 .ns-global-row { display: flex; flex-direction: column; gap: 0.22rem; margin-top: 0.55rem; padding-top: 0.55rem; border-top: 1px solid var(--line); }
 .ns-global-row > span { font-size: 0.72rem; color: var(--text-soft); line-height: 1.35; }
 .ns-global-row strong { color: var(--g5); }
-@media (max-width: 420px) {
+@media (max-width: 520px) {
   .ns-id-fields { grid-template-columns: minmax(0, 1fr); }
 }
 
@@ -1076,7 +1076,7 @@ body.ns-glass-active .site-head { display: none; }
 .ns-glass-timer.is-urgent { animation: nsGlassPulse 1s infinite; }
 @keyframes nsGlassPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.6; } }
 .ns-glass-timer b { font-size: 26px; line-height: 1; }
-.ns-glass-timer span { font-size: 7px; letter-spacing: 0.5px; margin-top: 2px; font-weight: 800; }
+.ns-glass-timer span { font-size: 12px; letter-spacing: 0.02em; margin-top: 2px; font-weight: 800; }
 .ns-glass-roundmeta { min-width: 0; }
 .ns-glass-roundmeta strong { display: block; font-size: 17px; font-weight: 800; }
 .ns-glass-roundmeta strong b { font-size: 18px; }
@@ -1091,7 +1091,7 @@ body.ns-glass-active .site-head { display: none; }
 }
 .ns-glass-topstat > span { grid-row: span 2; font-size: 16px; }
 .ns-glass-topstat b { font-size: 16px; font-variant-numeric: tabular-nums; }
-.ns-glass-topstat small { grid-column: 2; font-size: 10px; color: var(--muted); font-weight: 700; }
+.ns-glass-topstat small { grid-column: 2; font-size: 12px; color: var(--muted); font-weight: 700; }
 .ns-glass-statsmall,
 .ns-glass-interest { color: #7a5cff !important; }
 
@@ -1302,18 +1302,18 @@ body.ns-glass-active .site-head { display: none; }
 .ns-glass-stage .ns-shop-card--c3 .ns-shop-card__name { color: var(--c3); }
 .ns-glass-stage .ns-shop-card--c4 .ns-shop-card__name { color: var(--c4); }
 .ns-glass-stage .ns-shop-card--c5 .ns-shop-card__name { color: var(--c5); }
-.ns-glass-stage .ns-shop-card__trait { font-size: 9px; color: rgba(255, 255, 255, 0.9); }
-.ns-glass-stage .ns-shop-card__skill { font-size: 9px; color: #fff; text-shadow: 0 1px 2px rgba(20, 22, 60, 0.55); }
+.ns-glass-stage .ns-shop-card__trait { font-size: 12px; color: rgba(255, 255, 255, 0.9); }
+.ns-glass-stage .ns-shop-card__skill { font-size: 12px; color: #fff; text-shadow: 0 1px 2px rgba(20, 22, 60, 0.55); }
 .ns-glass-stage .ns-shop-card.is-sold { background: rgba(238, 241, 250, 0.84); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
-.ns-glass-shopfoot { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 11px; color: var(--muted); font-weight: 700; }
+.ns-glass-shopfoot { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--muted); font-weight: 700; }
 .ns-glass-mini {
-  min-height: 32px;
-  padding: 0 10px;
-  border-radius: 16px;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 22px;
   border: 1.5px solid rgba(255, 255, 255, 0.9);
   background: rgba(255, 255, 255, 0.6);
   color: var(--text);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 800;
   white-space: nowrap;
 }
@@ -1386,7 +1386,8 @@ body.ns-glass-active .site-head { display: none; }
 .ns-glass-trash small { font-size: 11px; font-weight: 800; }
 .ns-glass-trash:hover:not(:disabled) { background: rgba(255, 160, 168, 0.65); transform: scale(1.05); }
 
-/* Ajakan landscape: hanya muncul di ponsel portrait */
+/* Ajakan landscape: muncul pada ponsel portrait maupun landscape karena
+   stage glass 1280×720 tetap menyusut di bawah 1024 px. */
 .ns-glass-rotate {
   --text: #1f2236;
   --text-soft: #3d4260;
@@ -1421,7 +1422,7 @@ body.ns-glass-active .site-head { display: none; }
 .ns-glass-rotate__card p { font-size: 13px; line-height: 1.5; color: var(--muted); margin: 10px 0 18px; font-weight: 700; }
 .ns-glass-rotate__actions { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
 .ns-glass-rotate.is-dismissed { display: none !important; }
-@media (orientation: portrait) and (max-width: 900px) {
+@media (max-width: 1024px) and (hover: none) {
   .ns-glass-rotate:not(.is-dismissed) { display: grid; }
 }
 @media (prefers-reduced-motion: reduce) {

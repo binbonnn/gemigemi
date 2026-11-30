@@ -1,6 +1,6 @@
 ﻿# Bukti uji Node (logika murni, aturan, dan ukuran)
 
-Dihasilkan dengan menjalankan runner di bawah satu per satu pada 2026-11-29T21:33:17+07:00, lalu dijalankan ulang pada 2026-11-30 setelah audit UI G6–G9 dengan hasil yang sama.
+Dihasilkan dengan menjalankan runner di bawah satu per satu pada 2026-11-29T21:33:17+07:00, lalu dijalankan ulang pada 2026-11-30 setelah audit UI G6–G9 dan lagi setelah audit kegunaan ponsel. Hasil tetap 22/22 exit 0.
 Semua perintah dijalankan dari akar proyek. `test-memo-browser.js` sengaja dikecualikan karena dikenal menggantung.
 
 | Perintah | Exit | Ringkasan |
@@ -15,7 +15,7 @@ Semua perintah dijalankan dari akar proyek. `test-memo-browser.js` sengaja dikec
 | `node tools/test-susun-core.js` | 0 | Ringkasan akhir: 23 lulus, 0 gagal, 23 kasus |
 | `node tools/test-piksel-core.js` | 0 | Ringkasan: 13 lulus, 0 gagal, 13 kasus |
 | `node tools/test-piksel-tracks.js` | 0 | Ringkasan: 12 lulus, 0 gagal, 12 kasus |
-| `node tools/measure-initial-js.js` | 0 | LULUS — 28 skrip awal, 776.969 byte (0,74 MiB), batas 1.258.291 byte |
+| `node tools/measure-initial-js.js` | 0 | LULUS — 28 skrip awal, 777.519 byte (0,74 MiB), batas 1.258.291 byte |
 | `node tools/test-memo-core.js` | 0 | OK — generator dan skor semua kind |
 | `node tools/test-memo-cloud-stub.js` | 0 | OK — cloud adapter memakai UID rebuild, idempoten, dan tidak menyentuh produksi |
 | `node tools/test-ns-core.js` | 0 | RINGKASAN 102 lulus, 0 gagal |
@@ -30,5 +30,5 @@ Semua perintah dijalankan dari akar proyek. `test-memo-browser.js` sengaja dikec
 
 **Ringkasan:** 22/22 runner exit 0; tidak ada yang gagal.
 
-Catatan: `test-lazy-routes.js`, `test-regresi-g1g5.js`, dan `test-fitur-g6g9.js` memakai browser dan dibuktikan terpisah di
-`docs/bukti-t3-rute.md`, `docs/bukti-regresi-g1g5.md`, dan `docs/bukti-fitur-g6g9.md`.
+Catatan: `test-lazy-routes.js`, `test-regresi-g1g5.js`, `test-fitur-g6g9.js`, dan `test-mobile-usability.js` memakai browser dan dibuktikan terpisah di
+`docs/bukti-t3-rute.md`, `docs/bukti-regresi-g1g5.md`, `docs/bukti-fitur-g6g9.md`, dan `docs/bukti-mobile-usability.md`. Runner ponsel bukan runner Node dan tidak termasuk 22/22 di atas.

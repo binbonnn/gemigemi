@@ -1007,7 +1007,7 @@
       '</div>' +
       '<div class="room-join-pane" hidden>' +
         '<label class="label" for="roomCodeInput">Kode room</label>' +
-        '<input class="input input--code" id="roomCodeInput" maxlength="6" autocomplete="off" spellcheck="false" placeholder="AB12C" aria-describedby="roomError">' +
+        '<input class="input input--code" id="roomCodeInput" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="text" enterkeyhint="go" placeholder="AB12C" aria-describedby="roomError">' +
         '<p class="input-error" id="roomError" role="alert"></p>' +
         '<p class="tiny muted">Masukkan kode dari tuan room. Keduanya harus memakai profil terdaftar.</p>' +
       '</div>' +
@@ -1862,7 +1862,7 @@
     UI.modal({
       title: 'Nama profil Memo Mayhem',
       subtitle: '3–14 karakter · huruf, angka, spasi, _ . atau -',
-      body: '<div class="stack"><div class="field"><label for="memoRegName">Nama Memo</label><input class="input" id="memoRegName" maxlength="14" value="' + esc((identitySnapshot() || {}).name || '') + '"></div>' +
+      body: '<div class="stack"><div class="field"><label for="memoRegName">Nama Memo</label><input class="input" id="memoRegName" maxlength="14" autocomplete="nickname" autocapitalize="words" spellcheck="false" inputmode="text" enterkeyhint="done" value="' + esc((identitySnapshot() || {}).name || '') + '"></div>' +
         '<p class="input-error" data-memo-reg-error></p><p class="tiny muted">Nama ini dipakai di papan Memo. Identitas pemain utama tidak berubah.</p></div>',
       actions: [
         { label: 'Batal', value: false, variant: 'ghost' },

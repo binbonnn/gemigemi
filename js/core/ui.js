@@ -422,7 +422,7 @@
   };
 
   /* ---------------- Shared game chrome ---------------- */
-  var GUEST_MESSAGE = 'You\'re currently playing as a guest. Create a player profile to save your progress, scores, and achievements across all games.';
+  var GUEST_MESSAGE = 'Kamu sedang bermain sebagai tamu. Buat profil pemain untuk menyimpan progres, skor, dan pencapaian di semua game.';
 
   function isGuest() {
     return !!(GH.identity && typeof GH.identity.isGuestLike === 'function' && GH.identity.isGuestLike());
@@ -433,7 +433,7 @@
     return '<div class="guest-notice" data-gh-guest-notice role="status">' +
       '<span class="guest-notice__icon" aria-hidden="true">!</span>' +
       '<p>' + U.esc(GUEST_MESSAGE) + '</p>' +
-      '<button class="btn btn--primary btn--sm" type="button" data-open="create-profile" data-gh-create-profile>Create Profile</button>' +
+      '<button class="btn btn--primary btn--sm" type="button" data-open="create-profile" data-gh-create-profile>Buat Profil</button>' +
     '</div>';
   };
 
@@ -449,7 +449,7 @@
       '</div>' +
       '<div class="game-head__actions">' +
         (isGuest()
-          ? '<button class="btn btn--ghost btn--sm game-head__profile" type="button" data-open="create-profile" data-gh-create-profile aria-label="Create Profile">Create Profile</button>'
+          ? '<button class="btn btn--ghost btn--sm game-head__profile" type="button" data-open="create-profile" data-gh-create-profile aria-label="Buat Profil">Buat Profil</button>'
           : '') +
         (opts.actions || '') +
         '<button class="icon-btn" type="button" data-sound-toggle aria-label="Suara" title="Suara">' +

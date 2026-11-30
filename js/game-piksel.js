@@ -24,6 +24,7 @@
     var cleanups = [];
     var raf = 0;
     var state = null;
+    var debugOpener = null;
     var TEKS_PERMUKAAN = {
         aspal: 'Aspal', rumput: 'Rumput', kerb: 'Kerb', pasir: 'Pasir',
         genangan: 'Genangan', oli: 'Oli', booster: 'Booster', dinding: 'Dinding'
@@ -509,8 +510,18 @@
         var panel = $('[data-pk-debug]');
         if (!panel) return;
         var buka = paksa === undefined ? panel.hidden : !!paksa;
-        panel.hidden = !buka;
-        if (buka) isiDebug();
+        if (buka === !panel.hidden) return;
+        if (buka) {
+            debugOpener = document.activeElement;
+            panel.hidden = false;
+            isiDebug();
+            var tutup = panel.querySelector('[data-pk="debug-tutup"]');
+            if (tutup && typeof tutup.focus === 'function') tutup.focus();
+        } else {
+            panel.hidden = true;
+            if (debugOpener && typeof debugOpener.focus === 'function' && document.contains(debugOpener)) debugOpener.focus();
+            debugOpener = null;
+        }
     }
 
     function isiDebug() {

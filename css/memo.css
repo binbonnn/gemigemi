@@ -182,17 +182,17 @@
   display: inline-flex;
   align-items: center;
   gap: 0.32rem;
-  min-height: 36px;
-  padding: 0.3rem 0.6rem;
+  min-height: 44px;
+  padding: 0.4rem 0.7rem;
   border: 1px solid var(--line);
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.035);
   color: var(--muted);
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   font-weight: 800;
   transition: all var(--dur-2);
 }
-.memo-mod:hover { color: var(--text); border-color: var(--line-strong); }
+.memo-mod:hover, .memo-mod:active { color: var(--text); border-color: var(--line-strong); }
 .memo-mod[aria-pressed="true"] {
   color: #140e03;
   background: linear-gradient(135deg, #ffd479, #ff8a5b);
@@ -223,9 +223,9 @@
 .memo-combo, .memo-score { text-align: center; min-width: 62px; }
 .memo-combo span, .memo-score span {
   display: block;
-  font-size: 0.55rem;
+  font-size: 0.75rem;
   font-weight: 800;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--muted);
 }
@@ -250,7 +250,7 @@
 }
 .memo-ring__inner { position: relative; z-index: 1; text-align: center; line-height: 1.05; }
 .memo-ring__inner strong { display: block; font-family: var(--font-mono); font-size: 0.94rem; font-variant-numeric: tabular-nums; }
-.memo-ring__inner small { font-size: 0.48rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.memo-ring__inner small { font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
 .memo-ring.is-low { background: conic-gradient(var(--danger) var(--left), rgba(255, 255, 255, 0.08) 0); }
 .memo-ring.is-low .memo-ring__inner strong { color: var(--danger); }
 .memo-timebar { margin: 0.55rem 0 0.8rem; }
@@ -287,9 +287,9 @@
 }
 .memo-round-stats .label, .memo-mini-stat__label {
   display: block;
-  font-size: 0.54rem;
+  font-size: 0.75rem;
   font-weight: 800;
-  letter-spacing: 0.09em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--muted);
 }
@@ -336,7 +336,7 @@
   box-shadow: inset 0 0 26px color-mix(in srgb, var(--cell, #9d8cff) 12%, transparent);
 }
 .memo-cell > span { font-size: clamp(1.5rem, 4vw, 2.4rem); line-height: 1; color: var(--cell, #fff); text-shadow: 0 0 24px color-mix(in srgb, var(--cell, #fff) 45%, transparent); }
-.memo-cell > small { font-size: 0.55rem; font-weight: 700; color: var(--muted); }
+.memo-cell > small { font-size: 0.75rem; font-weight: 700; color: var(--muted); }
 .memo-grid--click .memo-cell {
   min-height: 72px;
   border-color: var(--line);
@@ -365,7 +365,7 @@
   50% { box-shadow: 0 0 0 5px rgba(255, 209, 102, 0.35); }
 }
 .memo-preview-meter { display: flex; align-items: center; gap: 0.7rem; margin-top: 1rem; }
-.memo-preview-meter > span { font-size: 0.66rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+.memo-preview-meter > span { font-size: 0.75rem; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); overflow-wrap: anywhere; }
 .memo-preview-meter .progress { flex: 1; }
 .memo-preview-bar { width: 0%; animation: memoPreviewBar linear forwards; }
 @keyframes memoPreviewBar { to { width: 100%; } }
@@ -442,10 +442,10 @@
   top: 6px;
   left: 50%;
   transform: translateX(-50%);
-  white-space: nowrap;
-  font-size: 0.56rem;
+  overflow-wrap: anywhere;
+  font-size: 0.75rem;
   font-weight: 800;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   color: #ffe9a8;
   opacity: 0.72;
@@ -495,7 +495,7 @@
 .memo-trap-card strong { font-family: var(--font-display); font-size: 1.1rem; }
 .memo-trap-card__color { font-size: 0.68rem; color: var(--muted); }
 .memo-trap-card b { font-family: var(--font-display); font-size: 1.4rem; color: var(--theme, var(--brand)); line-height: 1.1; margin-top: 0.3rem; }
-.memo-trap-card b small { font-family: var(--font-body); font-size: 0.58rem; color: var(--muted); font-weight: 700; }
+.memo-trap-card b small { font-family: var(--font-body); font-size: 0.75rem; color: var(--muted); font-weight: 700; }
 
 /* ---------- Recall ---------- */
 .memo-recall { width: 100%; max-width: 760px; margin-inline: auto; }
@@ -569,7 +569,7 @@
 .memo-symbol:hover { transform: translateY(-3px) scale(1.02); border-color: var(--sym, #9d8cff); }
 .memo-symbol:active { transform: scale(0.96); }
 .memo-symbol > span { font-size: 1.5rem; line-height: 1; color: var(--sym, #fff); text-shadow: 0 0 20px color-mix(in srgb, var(--sym, #fff) 40%, transparent); }
-.memo-symbol > small { font-size: 0.58rem; font-weight: 700; color: var(--muted); }
+.memo-symbol > small { font-size: 0.75rem; font-weight: 700; color: var(--muted); }
 .memo-seq-note { text-align: center; margin-top: 0.8rem; }
 .memo-found {
   display: flex;

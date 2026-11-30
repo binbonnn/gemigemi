@@ -39,7 +39,9 @@ Data tersimpan di:
 Aturan keamanan ada di [`firestore.rules`](firestore.rules). File tersebut
 **sudah dipublish ke Firebase** pada 2026-11-30 setelah sintaks `let` untuk
 `rules_version = '2'` diperbaiki. Uji batas lokal 31/31 lulus; Firebase
-Emulator masih belum tersedia di lingkungan ini.
+Emulator masih belum tersedia di lingkungan ini. Audit kegunaan ponsel
+2026-11-30 **tidak mengubah aturan**, jadi tidak ada rules yang perlu
+di-update secara manual.
 
 ## Menjalankan
 
@@ -81,18 +83,29 @@ node tools/test-ns-upgrade.js
 ```
 
 Uji browser (membutuhkan server statis di `http://127.0.0.1:4173/` dan Edge;
-ketiganya memakai profil sementara dan stub Firestore/Auth, bukan produksi):
+keempatnya memakai profil sementara dan stub Firestore/Auth, bukan produksi):
 
 ```bash
 node tools/test-lazy-routes.js      # direct link + refresh sembilan rute
 node tools/test-regresi-g1g5.js     # satu sesi penuh G1–G5
 node tools/test-fitur-g6g9.js       # tombol, hub, toggle, viewport, orientasi G6–G9
+node tools/test-mobile-usability.js # target sentuh, teks, input, modal, G5, G9, F2
 ```
 
 `tools/test-fitur-g6g9.js` juga menguji tombol kembali ke hub, toggle dua kali
 tanpa pergeseran posisi, 24 kombinasi viewport, dan portrait/landscape Piksel;
 bukti lengkapnya ada di `docs/bukti-fitur-g6g9.md`. Runner ini memakan waktu
 beberapa menit karena setiap viewport memuat ulang halaman.
+
+`tools/test-mobile-usability.js` membuka 10 rute pada 320×568, 360×640,
+375×667, 390×844, 412×915, 430×932, 667×375, dan 844×390 dengan DPR 2 serta
+emulasi sentuh. Runner mengukur 80 kombinasi route×viewport, 1.488 kontrol
+terlihat, 0 target di bawah 44×44 CSS px, 0 teks kontrol di bawah 12 px, 0
+overflow horizontal, dan 0 input tanpa label. Modal setelan, gerbang ponsel G5,
+overlay potret G9, dan pengembalian fokus panel F2 juga lulus. Bukti dan batas
+yang tidak diuji ada di [`docs/bukti-mobile-usability.md`](docs/bukti-mobile-usability.md):
+sentuh fisik, iOS Safari/Android Chrome, notches/rounded corners nyata, keyboard
+virtual, dan alur dua klien masih perlu uji manual.
 
 `tools/test-rules-boundaries.js` menjalankan 31 kasus batas rekor G6–G8 dengan
 menerjemahkan subset sintaks Rules; ini **bukan** Firebase Emulator (Java/CLI
@@ -159,10 +172,10 @@ kata, dan kata yang tidak pantas. Daftar sampel dan asal datanya ada di
 - `js/core/cloud.js`: payload dan normalisasi rekor `kind: 'susun'`.
 - `firestore.rules`: validasi rekor, kemenangan, dan room susun. **Sudah dipublish.**
 - `index.html` dan `harness-g1g3.html`: stylesheet, kartu, view, dan script baru;
-  versi cache dinaikkan (`?v=41` dan `?v=stub-1796047600006`).
+  versi cache dinaikkan (`?v=43`, `?v=stub-1796051000000`).
 - `js/core/loader.js`, `js/core/router.js`, dan `js/app.js`: G2/G3 malas memuat
   bank soal dan G6–G9 lengkap dengan core/data saat rute dibuka. `index.html`
-  hanya memuat 28 skrip / 776.969 byte (0,74 MiB) sebelum interaksi; gagal muat
+  hanya memuat 28 skrip / 777.519 byte (0,74 MiB) sebelum interaksi; gagal muat
   menampilkan pesan Indonesia dengan tombol `Coba lagi`.
 - Penanda harian G6–G8 memakai awalan `refleks-`, `kata-`, dan `susun-`.
   `S.getDaily()` masih menerima kunci lama G6 tanpa awalan. Batas rekor dan

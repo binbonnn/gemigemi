@@ -175,11 +175,11 @@ body[data-route="kata"] {
   border-radius: var(--r-pill);
   background: rgba(255, 200, 87, 0.10);
 }
-.ka-progress { display: flex; align-items: center; gap: 0.5rem; flex: 1 1 220px; min-width: 180px; }
+.ka-progress { display: flex; align-items: center; gap: 0.5rem; flex: 1 1 220px; min-width: 0; }
 .ka-progress__rocket { font-size: 1.05rem; }
 .ka-progress__track { position: relative; flex: 1; height: 7px; border-radius: var(--r-pill); background: rgba(255, 255, 255, 0.08); overflow: hidden; }
 .ka-progress__fill { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--g7), var(--g7-2)); transition: width var(--dur-3) var(--ease-out); }
-.ka-progress__label { font-size: 0.68rem; color: var(--muted); white-space: nowrap; }
+.ka-progress__label { font-size: 0.75rem; color: var(--muted); white-space: normal; overflow-wrap: anywhere; }
 
 .ka-modifier {
   display: flex;
@@ -371,8 +371,8 @@ body[data-route="kata"] {
 .ka-lobby__join label { display: block; width: 100%; font-size: 0.68rem; color: var(--muted); }
 .ka-lobby__join input {
   width: 110px;
-  min-height: 40px;
-  padding: 0.4rem 0.6rem;
+  min-height: 44px;
+  padding: 0.5rem 0.6rem;
   border: 1px solid var(--line-strong);
   border-radius: var(--r-xs);
   background: rgba(4, 12, 22, 0.8);
@@ -392,21 +392,21 @@ body[data-route="kata"] {
 .ka-opponent__typed strong { font-family: var(--font-mono); letter-spacing: 0.12em; color: var(--g7); }
 .ka-reactions { display: flex; gap: 0.3rem; flex-wrap: wrap; margin-top: 0.5rem; }
 .ka-react {
-  min-width: 36px;
-  min-height: 34px;
+  min-width: 44px;
+  min-height: 44px;
   border: 1px solid var(--line);
   border-radius: var(--r-pill);
   background: rgba(255, 255, 255, 0.05);
   font-size: 1rem;
   cursor: pointer;
 }
-.ka-react:hover { background: rgba(255, 255, 255, 0.12); }
+.ka-react:hover, .ka-react:active { background: rgba(255, 255, 255, 0.12); }
 .ka-suggest { display: flex; align-items: flex-end; gap: 0.4rem; flex-wrap: wrap; margin-top: 0.6rem; }
 .ka-suggest label { width: 100%; font-size: 0.68rem; color: var(--muted); }
 .ka-suggest input {
-  min-height: 36px;
+  min-height: 44px;
   width: 140px;
-  padding: 0.35rem 0.5rem;
+  padding: 0.5rem 0.6rem;
   border: 1px solid var(--line-strong);
   border-radius: var(--r-xs);
   background: rgba(4, 12, 22, 0.8);

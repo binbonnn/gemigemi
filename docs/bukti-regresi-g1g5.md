@@ -1,6 +1,6 @@
 # Bukti regresi browser G1–G5
 
-Dihasilkan oleh `node tools/test-regresi-g1g5.js` dengan Edge headless + CDP pada 2026-11-30T08:29:06.995Z.
+Dihasilkan oleh `node tools/test-regresi-g1g5.js` dengan Edge headless + CDP pada 2026-11-30T12:35:02.624Z.
 Setiap game dibuka dari tautan langsung `#/rute`, tombol mulai ditekan, satu sesi diselesaikan, lalu layar hasil diperiksa.
 Harness memakai stub Firestore/Auth dan countdown instan; tidak ada penulisan ke produksi.
 

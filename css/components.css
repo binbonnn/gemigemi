@@ -58,7 +58,7 @@
 .btn--quiet:hover { color: var(--text); background: rgba(255,255,255,0.055); }
 .btn--outline { background: transparent; color: var(--text); border-color: var(--line-strong); }
 .btn--lg { min-height: 52px; padding: 0.85rem 1.5rem; font-size: 1rem; }
-.btn--sm { min-height: 36px; padding: 0.4rem 0.8rem; font-size: 0.78rem; }
+.btn--sm { min-height: 44px; padding: 0.5rem 0.9rem; font-size: 0.8rem; }
 .btn--icon { width: 44px; padding: 0; border-radius: 50%; flex: none; }
 .btn--block { width: 100%; }
 .btn__icon { font-size: 0.9em; line-height: 1; }
@@ -68,10 +68,12 @@
   box-shadow: 0 10px 28px color-mix(in srgb, var(--theme, var(--brand)) 25%, transparent);
 }
 .text-btn {
+  min-width: 44px;
   min-height: 44px;
   display: inline-flex;
   align-items: center;
-  padding: 0.25rem 0.2rem;
+  justify-content: center;
+  padding: 0.25rem 0.35rem;
   color: var(--brand);
   font-weight: 800;
   font-size: 0.82rem;
@@ -111,9 +113,9 @@
   background: rgba(255, 255, 255, 0.07);
   border: 1px solid rgba(255, 255, 255, 0.09);
   color: var(--text-soft);
-  font-size: 0.64rem;
+  font-size: 0.75rem;
   font-weight: 800;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   white-space: nowrap;
 }
@@ -179,7 +181,7 @@
 /* ---------- Inputs ---------- */
 .field { display: flex; flex-direction: column; gap: 0.38rem; }
 .field > label, .label {
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: 0.07em;
   text-transform: uppercase;
@@ -216,7 +218,7 @@
 .profile-form .notice { margin-bottom: 0.15rem; }
 .profile-form .btn:disabled { opacity: 0.6; cursor: progress; }
 .profile-form--edit .identity-card__name { color: var(--success); }
-.input-hint { color: var(--muted); font-size: 0.74rem; }
+.input-hint { color: var(--muted); font-size: 0.75rem; }
 
 /* ---------- Segmented control ---------- */
 .segmented {
@@ -228,8 +230,8 @@
   background: rgba(4, 8, 18, 0.48);
 }
 .segmented__btn {
-  min-height: 38px;
-  padding: 0.4rem 0.9rem;
+  min-height: 44px;
+  padding: 0.45rem 0.85rem;
   border-radius: var(--r-pill);
   color: var(--muted);
   font-size: 0.8rem;
@@ -237,6 +239,7 @@
   transition: all var(--dur-2);
 }
 .segmented__btn:hover { color: var(--text); }
+.segmented__btn:active { filter: brightness(1.12); }
 .segmented__btn[aria-pressed="true"] {
   background: var(--theme, var(--brand));
   color: #140e03;
@@ -461,13 +464,13 @@
 .modal__close {
   margin-left: auto;
   flex: none;
-  width: 38px; height: 38px;
+  width: 46px; height: 46px;
   display: grid; place-items: center;
   border-radius: 50%;
   color: var(--muted);
   font-size: 1.2rem;
 }
-.modal__close:hover { background: rgba(255,255,255,0.07); color: var(--text); }
+.modal__close:hover, .modal__close:active { background: rgba(255,255,255,0.1); color: var(--text); }
 .modal__body { padding: var(--sp-5); overflow-y: auto; overscroll-behavior: contain; }
 .modal__foot {
   display: flex;
@@ -615,7 +618,7 @@
 @media (max-width: 640px) {
   .modal__foot { flex-direction: column-reverse; }
   .modal__foot .btn { width: 100%; }
-  .segmented__btn { padding: 0.4rem 0.65rem; font-size: 0.74rem; }
+  .segmented__btn { padding: 0.45rem 0.6rem; font-size: 0.78rem; }
 }
 
 /* Layar landscape pendek: modal tetap bisa digulir tanpa memotong aksi. */

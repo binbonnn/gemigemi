@@ -826,7 +826,7 @@
           : '') +
         '<div class="ka-lobby__actions">' +
           '<button class="btn btn--primary" type="button" data-ka="buat-room">Buat room</button>' +
-          '<div class="ka-lobby__join"><label for="kaKode">Kode room</label><input id="kaKode" maxlength="5" autocomplete="off" placeholder="AB12C"><button class="btn btn--ghost" type="button" data-ka="gabung-room">Gabung</button></div>' +
+          '<div class="ka-lobby__join"><label for="kaKode">Kode room</label><input id="kaKode" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="text" enterkeyhint="go" placeholder="AB12C"><button class="btn btn--ghost" type="button" data-ka="gabung-room">Gabung</button></div>' +
         '</div>' +
         '<p class="tiny muted">Progres duel online tersimpan sementara di Firestore; kode room terdiri dari 5 karakter.</p>' +
       '</div>'
@@ -1212,7 +1212,7 @@
         return '<button class="ka-react" type="button" data-ka="reaksi" data-v="' + e + '">' + e + '</button>';
       }).join('') + '</div>';
       if (state.net.seat !== self.giliran && !self.diam) {
-        html += '<div class="ka-suggest"><label for="kaUsul">Usul kata (maksimal 2)</label><input id="kaUsul" maxlength="' + state.panjang + '">' +
+        html += '<div class="ka-suggest"><label for="kaUsul">Usul kata (maksimal 2)</label><input id="kaUsul" maxlength="' + state.panjang + '" autocomplete="off" autocapitalize="none" spellcheck="false" inputmode="text" enterkeyhint="done">' +
           '<button class="btn btn--ghost btn--sm" type="button" data-ka="usul">Kirim usul</button></div>';
       }
       if (self.usul && self.usul.length && self.giliran === state.net.seat) {

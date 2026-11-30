@@ -827,7 +827,7 @@
     if (!isRegistered()) {
       paint('<div class="rf-result"><span class="eyebrow">Duel online</span><h2>Profil diperlukan</h2>' +
         '<p class="rf-reason">Buat profil pemain dulu. Mode solo tetap bisa dimainkan sebagai tamu.</p>' +
-        '<button class="btn btn--primary" type="button" data-open="create-profile" data-gh-create-profile>Create Profile</button>' +
+        '<button class="btn btn--primary" type="button" data-open="create-profile" data-gh-create-profile>Buat Profil</button>' +
         '<div class="rf-actions"><button class="btn btn--ghost" type="button" data-rf-home>Kembali</button></div></div>');
       return;
     }
@@ -849,7 +849,7 @@
           '<button class="rf-format" type="button" data-rf-create="taktis"><strong>Taktis</strong><small>Campur + 4 kartu rahasia</small></button>' +
         '</div>' +
         '<div class="rf-join"><label for="rfCode">Kode room</label>' +
-          '<input id="rfCode" data-rf-code maxlength="5" autocomplete="off" spellcheck="false" placeholder="ABCDE">' +
+          '<input id="rfCode" data-rf-code maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="text" enterkeyhint="go" placeholder="ABCDE">' +
           '<button class="btn btn--primary" type="button" data-rf-join>Gabung</button></div>' +
         '<div class="rf-actions"><button class="btn btn--ghost" type="button" data-rf-home>Kembali</button></div>' +
       '</div>'

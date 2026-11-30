@@ -1,15 +1,15 @@
 # Bukti T3 — tautan langsung dan refresh semua rute
 
 Dihasilkan oleh `node tools/test-lazy-routes.js` memakai Edge headless + CDP
-terhadap `harness-g1g3.html` pada `http://127.0.0.1:4173/` pada 2026-11-30T08:28:50.081Z.
+terhadap `harness-g1g3.html` pada `http://127.0.0.1:4173/` pada 2026-11-30T12:34:44.597Z.
 Log console tipe `error`/`warning` dan exception dikumpulkan per rute.
 
 | Rute | Label | Tautan langsung | Panjang teks | # skrip di DOM | Skrip malas termuat | Error/warning console |
 |---|---|---:|---:|---:|---|---|
 | `#/hub` | Beranda | LULUS | 2669 | 32 | — | 0 |
-| `#/multiply` | Perkalian 1–10 | LULUS | 1410 | 32 | — | 0 |
-| `#/knowledge` | Pengetahuan Dasar | LULUS | 1652 | 33 | — | 0 |
-| `#/advmath` | Perkalian Lanjutan | LULUS | 1557 | 34 | — | 0 |
+| `#/multiply` | Perkalian 1–10 | LULUS | 1407 | 32 | — | 0 |
+| `#/knowledge` | Pengetahuan Dasar | LULUS | 1649 | 33 | — | 0 |
+| `#/advmath` | Perkalian Lanjutan | LULUS | 1554 | 34 | — | 0 |
 | `#/memo` | Memo Mayhem | LULUS | 1536 | 34 | — | 0 |
 | `#/nusantara` | Nusantara Sirna | LULUS | 2113 | 34 | — | 0 |
 | `#/refleks` | Duel Refleks | LULUS | 717 | 36 | — | 0 |
@@ -29,4 +29,4 @@ Log console tipe `error`/`warning` dan exception dikumpulkan per rute.
 
 **Ringkasan:** LULUS — 15 pemeriksaan bersih.
 
-Versi pemuat: `stub-1796047600006`.
+Versi pemuat: `stub-1796051000000`.

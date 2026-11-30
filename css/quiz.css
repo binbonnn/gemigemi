@@ -45,7 +45,9 @@ body[data-route="refleks"] { --theme: var(--g6); --theme-2: var(--g6-2); --theme
 .back-btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.4rem;
+  min-width: 44px;
   min-height: 44px;
   padding: 0.4rem 0.85rem 0.4rem 0.7rem;
   border: 1px solid var(--line);
@@ -169,8 +171,9 @@ body[data-route="refleks"] { --theme: var(--g6); --theme-2: var(--g6-2); --theme
 .best-card__value { font-family: var(--font-display); font-size: 2.2rem; line-height: 1; color: var(--theme, var(--brand)); font-variant-numeric: tabular-nums; }
 .best-card__meta { color: var(--muted); font-size: 0.74rem; font-weight: 600; }
 .mini-tabs { display: flex; gap: 0.2rem; padding: 3px; margin-bottom: 0.75rem; border-radius: var(--r-pill); background: rgba(4,8,18,0.42); border: 1px solid var(--line); }
-.mini-tab { flex: 1; min-height: 34px; border-radius: var(--r-pill); color: var(--muted); font-size: 0.72rem; font-weight: 800; }
+.mini-tab { flex: 1; min-height: 44px; border-radius: var(--r-pill); color: var(--muted); font-size: 0.78rem; font-weight: 800; }
 .mini-tab[aria-pressed="true"] { background: var(--theme-soft, var(--brand-soft)); color: var(--theme, var(--brand)); }
+.mini-tab:active { filter: brightness(1.12); }
 .lb-card .panel__body { padding-top: 0.5rem; }
 .rules-details {
   border: 1px solid var(--line);
@@ -178,7 +181,7 @@ body[data-route="refleks"] { --theme: var(--g6); --theme-2: var(--g6-2); --theme
   background: rgba(255,255,255,0.025);
   padding: 0.75rem 0.9rem;
 }
-.rules-details summary { cursor: pointer; font-size: 0.8rem; font-weight: 800; color: var(--text-soft); min-height: 28px; }
+.rules-details summary { display: flex; align-items: center; cursor: pointer; font-size: 0.8rem; font-weight: 800; color: var(--text-soft); min-height: 44px; }
 .rules-details ul { margin-top: 0.65rem; display: grid; gap: 0.45rem; }
 .rules-details li { position: relative; padding-left: 1rem; color: var(--muted); font-size: 0.76rem; line-height: 1.5; }
 .rules-details li::before { content: "•"; position: absolute; left: 0; color: var(--theme, var(--brand)); }
@@ -339,7 +342,7 @@ body[data-route="refleks"] { --theme: var(--g6); --theme-2: var(--g6-2); --theme
   border-radius: 12px;
   background: rgba(255,255,255,0.035);
 }
-.live-stat__label { display: block; font-size: 0.58rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.live-stat__label { display: block; font-size: 0.75rem; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
 .live-stat strong { display: block; font-family: var(--font-display); font-size: 1.08rem; font-variant-numeric: tabular-nums; line-height: 1.2; }
 .text-success { color: var(--success) !important; }
 .text-danger { color: var(--danger) !important; }
@@ -424,10 +427,10 @@ body[data-route="refleks"] { --theme: var(--g6); --theme-2: var(--g6-2); --theme
   line-height: 1.5;
 }
 .hint-box.is-open { display: flex; animation: viewIn var(--dur-3) var(--ease-out) both; }
-.hint-box strong { color: var(--theme, var(--brand)); font-size: 0.65rem; letter-spacing: 0.08em; text-transform: uppercase; }
+.hint-box strong { color: var(--theme, var(--brand)); font-size: 0.75rem; letter-spacing: 0.05em; text-transform: uppercase; }
 .hint-actions { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.65rem; }
-.hint-actions .btn { min-height: 38px; font-size: 0.72rem; padding-inline: 0.65rem; }
-.hint-cost { font-size: 0.62rem; color: var(--warning); font-weight: 700; }
+.hint-actions .btn { min-height: 44px; font-size: 0.78rem; padding-inline: 0.7rem; }
+.hint-cost { font-size: 0.75rem; color: var(--warning); font-weight: 700; }
 .hint-note { margin-top: 0.4rem; }
 .keypad-panel {
   display: flex;
@@ -981,7 +984,7 @@ body[data-route="refleks"] { --theme: var(--g6); --theme-2: var(--g6-2); --theme
 }
 @media (max-width: 380px) {
   .quiz-live-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .avatar-option { width: 38px; height: 38px; }
+  .avatar-option { width: 44px; height: 44px; }
   .quiz-mini-side { grid-template-columns: minmax(0, 1fr); }
   .quiz-mini-side > div { display: flex; justify-content: space-between; align-items: center; }
 }

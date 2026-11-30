@@ -206,7 +206,7 @@
       title: 'Usul kata',
       subtitle: 'Usulan kata Indonesia yang menurutmu layak masuk kamus.',
       body: '<label class="su-formlabel">Kata (3–8 huruf a–z)' +
-        '<input id="suUsulInput" maxlength="8" autocomplete="off" spellcheck="false" placeholder="misalnya nusa"></label>' +
+        '<input id="suUsulInput" maxlength="8" autocomplete="off" autocapitalize="none" spellcheck="false" inputmode="text" enterkeyhint="done" placeholder="misalnya nusa"></label>' +
         '<p class="su-note" id="suUsulError" aria-live="polite">Disimpan di daftar tinjauan tab ini, bukan di localStorage.</p>',
       actions: [
         { label: 'Batal', value: null },
@@ -1185,7 +1185,7 @@
         (registered()
           ? '<div class="su-lobby__actions">' +
               '<button class="su-primary" type="button" data-su="net-buat">Buat room</button>' +
-              '<label class="su-kode">Kode room <input id="suKode" maxlength="5" autocomplete="off" spellcheck="false" placeholder="ABCDE"></label>' +
+              '<label class="su-kode">Kode room <input id="suKode" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="text" enterkeyhint="go" placeholder="ABCDE"></label>' +
               '<button type="button" data-su="net-gabung">Gabung</button>' +
             '</div>'
           : '<p class="su-note su-note--bad">Mode online memerlukan profil terdaftar. Buat profil di beranda Game Hub dulu; semua mode solo tetap bisa dimainkan sebagai tamu.</p>') +
@@ -1208,7 +1208,7 @@
         (registered()
           ? '<div class="su-lobby__actions">' +
               '<button class="su-primary" type="button" data-su="net-buat">Buat room</button>' +
-              '<label class="su-kode">Kode room <input id="suKode" maxlength="5" autocomplete="off" spellcheck="false" placeholder="ABCDE"></label>' +
+              '<label class="su-kode">Kode room <input id="suKode" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="text" enterkeyhint="go" placeholder="ABCDE"></label>' +
               '<button type="button" data-su="net-gabung">Gabung</button>' +
             '</div>'
           : '<p class="su-note su-note--bad">Mode online memerlukan profil terdaftar. Buat profil di beranda Game Hub dulu; semua mode solo tetap bisa dimainkan sebagai tamu.</p>') +

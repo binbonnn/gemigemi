@@ -11,12 +11,13 @@ Inventaris ini dibuat dengan menelusuri `js/game-*.js`, `index.html`, `js/app.js
 - `B4` = [`docs/bukti-uji-node.md`](bukti-uji-node.md): 22 runner Node exit 0.
 - `B5` = [`docs/laporan-kata.md`](laporan-kata.md), `B6` = [`docs/laporan-susun-kata.md`](laporan-susun-kata.md).
 - `B7` = [`docs/firebase-security-rules.md`](firebase-security-rules.md): peta koleksi, batas G6–G8, status emulator.
+- `B8` = [`docs/bukti-mobile-usability.md`](bukti-mobile-usability.md): 80 route×viewport pada 6 potret + 2 landscape, 1.488 kontrol, 0 target <44 px, 0 teks <12 px, 0 overflow, 0 input tanpa label; modal, gerbang G5, overlay G9, dan fokus F2 lulus.
 - Nomor setelah `B1` adalah nomor baris tabel "Tombol beranda" di `B1` (# diambil dari `data-view`, bukan urutan absolut).
 - Browser otomatis memakai `harness-g1g3.html?registered=1&shared=1` dengan stub Firestore/Auth. Untuk Duel Refleks, fokus tab diemulasi lewat CDP `Emulation.setFocusEmulationEnabled` agar `requestAnimationFrame` berjalan; tanpa itu tab headless ditandai `hidden` dan tidak ada frame. Baris yang bergantung pada dua klien/waktu nyata tetap ditandai belum terverifikasi.
 
 ---
 
-## 1. Hub (lintas game)
+## 1. Hub dan kegunaan lintas game
 
 | Game | Layar | Elemen atau fitur | Lokasi kode | Langkah uji | Cara uji | Hasil | Bukti |
 |---|---|---|---|---|---|---|---|
@@ -31,8 +32,14 @@ Inventaris ini dibuat dengan menelusuri `js/game-*.js`, `index.html`, `js/app.js
 | Hub | Beranda | Panduan/cara main tiap game | `js/app.js:777`, `js/app.js:829` | Buka dialog panduan hub | Manual | **Belum terverifikasi (dengan alasan dan langkah uji manual)** | Manual: klik tombol panduan di beranda, pastikan teks G6–G9 terbaca dan tombol tutup bekerja |
 | Hub | Semua game | Tombol kembali ke hub | `UI.gameHeader()` + handler `data-game-back` di `js/game-*.js` | Klik tombol kembali dari tiap rute | Otomatis | **Berfungsi (dengan bukti)** | B2 (G1–G5); B1 tabel "Tombol kembali ke hub": G6–G9 4/4 mencapai `data-view="hub"` dengan 0 log |
 | Hub | Semua game | Mode tamu vs profil terdaftar; duel online menolak tamu | `js/core/room.js`, pesan "Profil diperlukan" di `js/game-refleks.js:1416` | Buka duel sebagai tamu, cek pesan | Manual | **Belum terverifikasi (dengan alasan dan langkah uji manual)** | Manual: logout/profil tamu → buka `#/refleks` → Duel Online → Gabung kode; harus muncul pesan "Profil diperlukan" dan tidak ada dokumen room tertulis. Harness selalu `registered=1` |
-| Hub | Beranda | Pemuat malas: skrip dimuat per rute, indikator muat tidak kosong | `js/core/loader.js`, `js/app.js:916–929` | Tautan langsung + refresh 9 rute | Otomatis | **Berfungsi (dengan bukti)** | B3 — 15 pemeriksaan, 0 error/warning; B4 `measure-initial-js.js` 28 skrip / 776.969 byte |
+| Hub | Beranda | Pemuat malas: skrip dimuat per rute, indikator muat tidak kosong | `js/core/loader.js`, `js/app.js:916–929` | Tautan langsung + refresh 9 rute | Otomatis | **Berfungsi (dengan bukti)** | B3 — 15 pemeriksaan, 0 error/warning; B4 `measure-initial-js.js` 28 skrip / 777.519 byte |
 | Hub | Beranda | Gagal muat → pesan Indonesia + tombol `Coba lagi` | `js/core/loader.js` | Blokir satu URL skrip, amati pesan | Manual | **Belum terverifikasi (dengan alasan dan langkah uji manual)** | Manual: di DevTools Network blokir `js/game-piksel.js`, buka `#/piksel`, pastikan pesan gagal dan tombol `Coba lagi` memuat ulang |
+| Hub | Beranda | Header ringkas ≤430 px, panggung dekoratif disembunyikan di ponsel | `css/base.css`, `css/hub.css` | Ukur tinggi header pada 320×568 | Otomatis | **Diperbaiki (sebelum dan sesudah)** | B8 — 77 px → 65 px di 320 px; 0 overflow horizontal pada 8 viewport |
+| Hub/G1–G9 | Semua rute | Target sentuh ≥44×44 CSS px dan teks kontrol ≥12 px | `css/base.css`, `css/components.css`, `css/quiz.css`, `css/memo.css`, `css/nusantara.css`, `css/kata.css`, `css/susun.css`, `css/piksel.css` | 80 kombinasi route×viewport | Otomatis | **Diperbaiki (sebelum dan sesudah)** | B8 — 1.488 kontrol terlihat, 0 target <44 px, 0 teks <12 px; `touch-action: manipulation` pada kontrol |
+| Hub/G1–G9 | Semua rute | Atribut keyboard virtual pada input nama, kode room, dan usul kata | `js/core/profile-ui.js`, `js/game-{quiz,memo,nusantara,refleks,kata,susun}.js` | Inspeksi input terlihat | Otomatis | **Diperbaiki (sebelum dan sesudah)** | B8 — 0 input tanpa label; `inputmode`, `autocomplete`, dan `enterkeyhint` hadir; PIN tetap `inputmode="numeric"` |
+| Hub | Dialog | Modal setelan tetap dalam layar, body bisa digulir, Tutup 46×46 px | `css/components.css` | 320×568 dan 844×390 | Otomatis | **Diperbaiki (sebelum dan sesudah)** | B8 tabel Modal.setelan — 2/2 LULUS |
+| G5 | Beranda/Play | Gerbang ponsel "Layar terlalu kecil untuk G5" dengan tombol kembali ke hub | `css/nusantara.css`, `js/game-nusantara.js` | Klik tombol kembali dari gerbang pada ponsel | Otomatis | **Diperbaiki (sebelum dan sesudah)** | B8 — 2/2 tampak, tombol 137×44 px, klik memunculkan dialog keluar; sentuh fisik belum diuji |
+| G9 | Balapan | Overlay potret dan pengembalian fokus panel F2 | `css/piksel.css`, `js/game-piksel.js` | Buka/tutup F2; bandingkan potret dan landscape | Otomatis | **Diperbaiki (sebelum dan sesudah)** | B8 — potret 2/2 tampil, landscape sengaja tersembunyi; fokus Tutup → pembuka 2/2 |
 
 ## 2. Duel Refleks (G6)
 
@@ -157,7 +164,7 @@ Baris dengan status **Belum terverifikasi (dengan alasan dan langkah uji manual)
 
 1. **Multiplayer dua klien G6–G8** (buat/gabung/siap/hitung mundur/ronde/rematch/keluar/WO/20 ronde Refleks) — harness otomatis hanya satu klien terdaftar. Langkah: buka dua tab `harness-g1g3.html?registered=1&uid=<berbeda>&shared=1`, jalankan siklus, bandingkan hasil di kedua tab.
 2. **Waktu nyata** (maraton 60 detik, harian 7 percobaan, jeda 90/120 detik, perpindahan Huruf Emas detik 30/60, giliran 45 detik, WO 20 detik) — uji otomatis mempercepat atau hanya membuka layar. Langkah: jalankan tanpa akselerasi dan amati.
-3. **Input fisik/sentuh** (keyboard G7, G9; drag G8; tombol sentuh G9) — tata letak 24 viewport sudah diuji otomatis di B1, tetapi event asli belum dikirim oleh runner. Langkah: gunakan perangkat/keyboard nyata sesuai langkah di baris.
+3. **Input fisik/sentuh** (keyboard G7, G9; drag G8; tombol sentuh G9) — tata letak 24 viewport di B1 dan 80 route×viewport di B8 sudah diuji otomatis, tetapi event asli belum dikirim oleh runner; B8 memakai Edge headless dengan emulasi sentuh, bukan iOS Safari/Android Chrome atau perangkat ber-notch. Langkah: gunakan perangkat/keyboard nyata sesuai langkah di baris.
 4. **Kualitas data kata** — validator lolos, tetapi ejaan/bakuan tetap perlu pembacaan manusia: 50 kata per panjang di `docs/laporan-kata.md` dan 30 kata yang kembali masuk di `docs/laporan-susun-kata.md`.
 5. **Firebase Emulator** — tidak tersedia (`java` absent, `npm`/`npx` diblokir). Uji aturan lokal 31 kasus adalah penerjemah subset Rules, bukan emulator. Langkah: pasang JDK 11+ dan Firebase CLI, jalankan `firebase emulators:start --only firestore`, lalu jalankan skenario di `docs/firebase-security-rules.md` §5.
 6. **Publish rules** — sudah dipublish ke Firebase pada 2026-11-30 dengan perintah eksplisit pemilik. Audit G6–G9 ini tidak mengubah `firestore.rules`, jadi tidak ada aturan baru yang perlu dipublish ulang.
@@ -168,11 +175,11 @@ Baris dengan status **Belum terverifikasi (dengan alasan dan langkah uji manual)
 
 | Kategori | Berfungsi | Diperbaiki | Belum ada | Perlu keputusan | Belum terverifikasi | Total |
 |---|---:|---:|---:|---:|---:|---:|
-| Hub (§1) | 6 | 0 | 0 | 0 | 6 | 12 |
+| Hub (§1) | 6 | 6 | 0 | 0 | 6 | 18 |
 | G6 (§2) | 7 | 3 | 0 | 1 | 8 | 19 |
 | G7 (§3) | 5 | 4 | 2 | 0 | 9 | 20 |
 | G8 (§4) | 8 | 4 | 1 | 0 | 8 | 21 |
 | G9 (§5) | 8 | 2 | 0 | 0 | 6 | 16 |
 | Bagian khusus (§6–§8, duplikat sengaja) | 1 | 0 | 4 | 5 | 6 | 16 |
 
-Catatan penghitungan: baris G7 "Misi Harian" dihitung sebagai **Berfungsi** karena itu status di kolom Hasil; keterangan **Diperbaiki**-nya ada di kolom Bukti. Butir yang sama di §6–§8 sengaja diduplikasi untuk inventaris dan ringkasan manual, sehingga tidak dihitung ulang di tabel utama. §6 memuat 4 baris **Belum ada** + 1 **Perlu keputusan**; §7 memuat 4 **Perlu keputusan** + 1 **Berfungsi**; §8 memuat 6 butir **Belum terverifikasi**. Tidak ada baris kosong; total entri unik di §1–§5 adalah 88 baris. Semua angka di atas dihitung dari tabel dan butir di dokumen ini.
+Catatan penghitungan: baris G7 "Misi Harian" dihitung sebagai **Berfungsi** karena itu status di kolom Hasil; keterangan **Diperbaiki**-nya ada di kolom Bukti. Butir yang sama di §6–§8 sengaja diduplikasi untuk inventaris dan ringkasan manual, sehingga tidak dihitung ulang di tabel utama. §6 memuat 4 baris **Belum ada** + 1 **Perlu keputusan**; §7 memuat 4 **Perlu keputusan** + 1 **Berfungsi**; §8 memuat 6 butir **Belum terverifikasi**. Enam baris kegunaan ponsel ditambahkan ke §1 pada audit 2026-11-30 dan dibuktikan di B8. Tidak ada baris kosong; total entri unik di §1–§5 adalah 94 baris. Semua angka di atas dihitung dari tabel dan butir di dokumen ini.
