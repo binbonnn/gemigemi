@@ -12,7 +12,7 @@ Dokumen ini menjelaskan **apa yang dilindungi**, **bentuk data yang diterima**, 
 | Hal | Status |
 |---|---|
 | Aplikasi Game Hub v2 di folder ini | **Statis + Firestore-only**: tidak ada localStorage/sessionStorage; tamu hanya memori tab |
-| Aturan keamanan Firestore | **Versi lama sudah dipasang**; revisi `players/{uid}`, `gameStats`, Auth wajib, **dan room duel wajib UID belum di-deploy** — perlu Publish ulang |
+| Aturan keamanan Firestore | **Versi terbaru sudah dipublish ke Firebase pada 2026-11-30 tanpa error** (termasuk `players/{uid}`, `gameStats`, Auth wajib, dan room duel wajib UID) |
 | Basis data yang dipakai | **Cloud Firestore** (bukan Realtime Database) |
 | Validasi sintaks lokal | Lolos `node tools/validate-rules.js` |
 | Uji batas G6–G8 lokal | Lolos `node tools/test-rules-boundaries.js` — 31 kasus (penerjemah subset Rules, **bukan emulator**) |
@@ -434,7 +434,7 @@ Ini **bukan** pengganti emulator: kesalahan semantik (tipe field, path, `get()` 
 - [ ] `node tools/validate-rules.js` lolos.
 - [ ] Uji skenario di tabel bagian 5.3 pada emulator.
 - [ ] Auth anonim diaktifkan (wajib untuk profil dan semua rekor permanen).
-- [ ] **Publish ulang** `firestore.rules` agar `players/{uid}` dan `gameStats` aktif sebelum fitur profil dipakai.
+- [x] **Publish ulang** `firestore.rules` — selesai 2026-11-30; `players/{uid}` dan `gameStats` aktif.
 - [ ] `firebase.json` menunjuk `firestore.rules`.
 - [ ] Deploy ke project **non-produksi** lebih dulu.
 - [ ] Pastikan tidak ada penulisan data uji ke produksi.

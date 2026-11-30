@@ -38,7 +38,7 @@ Tipe pesan: `ready`, `card`, `start` (jenis + jeda D dari benih host), `result` 
 
 1. Hub melarang `localStorage`/`sessionStorage`; statistik memakai konvensi hub (Firestore + memori tamu), bukan kunci `hub:refleks:stats` di PRD. Ini keputusan integrasi, bukan aturan game.
 2. Duel online mensyaratkan profil terdaftar, mengikuti aturan `GH.room` yang ada. Tamu tetap bisa bermain semua mode solo offline.
-3. Firestore rules untuk koleksi baru ditulis eksplisit sebelum `match /{document=**}` deny-all dan divalidasi dengan `tools/validate-rules.js`; aturan belum dipublish ke Firebase.
+3. Firestore rules untuk koleksi baru ditulis eksplisit sebelum `match /{document=**}` deny-all dan divalidasi dengan `tools/validate-rules.js`; aturan sudah dipublish ke Firebase pada 2026-11-30.
 4. Harian memakai benih tanggal WIB (`Asia/Jakarta`) dan Kalibrasi latensi opsional disimpan sebagai offset maksimal 80 ms.
 5. Ronde 1 dan ronde penentu tanpa kartu (L2.1 butir 3).
 

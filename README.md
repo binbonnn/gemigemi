@@ -37,8 +37,9 @@ Data tersimpan di:
 - `memo_*`, `ns_*` — data Memo Mayhem & Nusantara Sirna
 
 Aturan keamanan ada di [`firestore.rules`](firestore.rules). File tersebut
-**belum dipublish** ke Firebase; publikasi perlu dilakukan secara eksplisit
-setelah ditinjau dan diuji dengan Firestore Emulator.
+**sudah dipublish ke Firebase** pada 2026-11-30 setelah sintaks `let` untuk
+`rules_version = '2'` diperbaiki. Uji batas lokal 31/31 lulus; Firebase
+Emulator masih belum tersedia di lingkungan ini.
 
 ## Menjalankan
 
@@ -140,7 +141,7 @@ kata, dan kata yang tidak pantas. Daftar sampel dan asal datanya ada di
 - `js/core/store.js`: board `kata:solo`, `kata:daily`, `kata:ekspedisi`,
   `kata:duel`; preferensi dan statistik kata ikut `user_data` tamu/terdaftar.
 - `js/core/cloud.js`: payload dan normalisasi rekor `kind: 'kata'`.
-- `firestore.rules`: validasi rekor, kemenangan, dan room kata. **Belum dipublish.**
+- `firestore.rules`: validasi rekor, kemenangan, dan room kata. **Sudah dipublish.**
 - Susun Kata: `js/game-susun.js`, `js/data/susun-words.js`,
   `js/data/susun-core.js`, `css/susun.css`, token `--g8`, adapter `GH.susunNet`
   (`susun_rooms`), koleksi `susun_*`, kartu/view `susun`, filter “Susun”,
@@ -151,7 +152,7 @@ kata, dan kata yang tidak pantas. Daftar sampel dan asal datanya ada di
 - `js/core/store.js`: board `susun:*` dan preferensi/statistik `susun` di
   `user_data` (tetap tanpa `localStorage`).
 - `js/core/cloud.js`: payload dan normalisasi rekor `kind: 'susun'`.
-- `firestore.rules`: validasi rekor, kemenangan, dan room susun. **Belum dipublish.**
+- `firestore.rules`: validasi rekor, kemenangan, dan room susun. **Sudah dipublish.**
 - `index.html` dan `harness-g1g3.html`: stylesheet, kartu, view, dan script baru;
   versi cache dinaikkan (`?v=40` dan `?v=stub-1796047600005`).
 - `js/core/loader.js`, `js/core/router.js`, dan `js/app.js`: G2/G3 malas memuat
@@ -161,7 +162,7 @@ kata, dan kata yang tidak pantas. Daftar sampel dan asal datanya ada di
 - Penanda harian G6–G8 memakai awalan `refleks-`, `kata-`, dan `susun-`.
   `S.getDaily()` masih menerima kunci lama G6 tanpa awalan. Batas rekor dan
   label mode G6–G8 ada di [`docs/firebase-security-rules.md`](docs/firebase-security-rules.md);
-  rules **belum dipublish**.
+  rules **sudah dipublish**.
 - Piksel Prix A1 + 10 sirkuit: `js/data/piksel-config.js`,
   `js/data/piksel-core.js`, `js/data/piksel-tracks.js`, `js/game-piksel.js`,
   `css/piksel.css`, token `--g9`, kartu/view `piksel`, filter “Balapan”, board

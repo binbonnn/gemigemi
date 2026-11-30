@@ -69,7 +69,7 @@ Hasil `node tools/measure-initial-js.js`: 28 skrip awal, 776.969 byte (0,74 MiB)
 | `css/` | `tokens.css`, `base.css`, `components.css`, `hub.css`, dan CSS per game |
 | `tools/` | Server statis, validator, generator, dan runner uji |
 | `docs/` | Laporan, matriks status, dan bukti; mengikuti kode, bukan menggantikannya |
-| `firestore.rules` | Aturan Firestore; belum dipublish |
+| `firestore.rules` | Aturan Firestore; sudah dipublish ke Firebase (2026-11-30) |
 | `README.md` | Ringkasan proyek dan daftar verifikasi lokal |
 
 ## 4. Aturan keras
@@ -138,15 +138,14 @@ Hasil `node tools/measure-initial-js.js`: 28 skrip awal, 776.969 byte (0,74 MiB)
 - Pemindai Kata di Ekspedisi G7: saat ini hanya toast; menampilkan kandidat kata mengubah aturan Ekspedisi.
 - Jeda solo Susun Kata: menambah jeda mengubah batas waktu 90/120 detik.
 - Fase lanjut Piksel (sprite stacking, ghost, slipstream, garasi, AI, cuaca, multiplayer): tidak dibangun; Fase A1 menunggu penilaian rasa kemudi.
-- Publikasi `firestore.rules`: perubahan ada di working tree dan diuji lokal, tetapi belum dipublish.
 - "Laporkan kata" di G7 dan toggle reduced-motion di G7 berstatus **Belum ada** di `docs/matriks-fungsi.md`, bukan menunggu keputusan. Jangan ditambah tanpa permintaan.
 - Alur dua klien, waktu nyata, input fisik/sentuh, dan kualitas ejaan kata berstatus **Belum terverifikasi**; langkah manual ada di `docs/matriks-fungsi.md` bagian 8.
 
 ## 10. Masalah yang diketahui
 
 - Penamaan belum diganti: repo `gemigemi`, tetapi `index.html:7-8`, `README.md:1`, dan komentar kode masih memakai "Game Hub".
-- `firestore.rules` di working tree 1.167 baris, sedangkan HEAD 1.136 baris; `git status --short` menunjukkan ` M firestore.rules`.
-- Runner batas rules lulus 31/31 pada rules working tree; pesan lama "Fungsi aturan tidak ditemukan: validRefleksMode" tidak muncul saat verifikasi ini. Rules versi HEAD belum diuji ulang terpisah.
+- `firestore.rules` sekarang 1.168 baris dan sudah ter-commit di `89903a6`; `git status --short` bersih.
+- Runner batas rules lulus 31/31 pada aturan yang sekarang ada di HEAD; pesan lama "Fungsi aturan tidak ditemukan: validRefleksMode" tidak muncul lagi.
 - Node yang dipakai saat verifikasi adalah v24.21.0 (`node --version`), bukan v22 seperti catatan audit lama.
 - `console.log` masih ada di dalam `runTests()` pada `js/data/kata-core.js`, `piksel-core.js`, `piksel-tracks.js`, `refleks-core.js`, dan `susun-core.js`; di luar fungsi uji tidak ditemukan.
 - `node tools/test-memo-browser.js` tidak menghasilkan output dan tidak selesai dalam 90 detik meskipun server 4173 aktif; proses dihentikan manual.

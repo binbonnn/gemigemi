@@ -148,7 +148,7 @@ Inventaris ini dibuat dengan menelusuri `js/game-*.js`, `index.html`, `js/app.js
 | G7 | Pemindai Kata sebagai petunjuk nyata | **Perlu keputusan pemilik** | Saat ini only toast; bila harus menampilkan kandidat kata, itu mengubah aturan Ekspedisi |
 | G8 | Jeda solo | **Perlu keputusan pemilik** | Menambah jeda mengubah aturan waktu 90/120 detik |
 | G9 | Fase lanjutan Piksel | **Perlu keputusan pemilik** | Sprite stacking, ghost, slipstream, garasi, AI, cuaca, multiplayer — eksplisit di luar lingkup, menunggu penilaian rasa kemudi A1 |
-| G6–G8 |Publish `firestore.rules` | **Perlu keputusan pemilik** | File sudah diubah dan diuji lokal, **tidak dipublish** sesuai instruksi |
+| G6–G8 |Publish `firestore.rules` | **Berfungsi (dengan bukti)** | Dipublish ke Firebase pada 2026-11-30 tanpa error; validator lokal 31/31 lulus (bukan emulator) |
 
 ## 8. Belum terverifikasi — ringkasan dan langkah manual
 

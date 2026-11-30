@@ -3,7 +3,9 @@
 Dibuat setelah enam fase pengerjaan selesai, mengikuti `prompt-perbaikan-game-6-9.md`.
 Tanggal verifikasi: 2026-11-29. Semua angka di bawah berasal dari keluaran perintah yang benar-benar dijalankan; berkas buktinya ditautkan di setiap bagian.
 
-**Ringkasan status:** temuan T1–T5 selesai; 22/22 runner Node exit 0; tiga runner browser selesai dengan 0 error dan 0 warning console; `firestore.rules` diubah dan diuji lokal tetapi **tidak dipublish**. Fitur yang tidak bisa dibuktikan otomatis ditandai **belum terverifikasi** dengan langkah manual di [`docs/matriks-fungsi.md`](matriks-fungsi.md).
+**Ringkasan status:** temuan T1–T5 selesai; 22/22 runner Node exit 0; tiga runner browser selesai dengan 0 error dan 0 warning console; `firestore.rules` diubah dan diuji lokal. Fitur yang tidak bisa dibuktikan otomatis ditandai **belum terverifikasi** dengan langkah manual di [`docs/matriks-fungsi.md`](matriks-fungsi.md).
+
+> Pembaruan 2026-11-30: `firestore.rules` sudah dipublish ke Firebase tanpa error setelah `var` diganti `let` (`rules_version = '2'`). Pernyataan "belum dipublish" di bagian bawah mencatat kondisi saat laporan ini dibuat.
 
 ---
 
@@ -168,6 +170,6 @@ Daftar lengkap 22 perintah Node dan tiga perintah browser ada di README bagian "
 ## 7. Batasan yang dinyatakan terbuka
 
 - Tidak ada bukti otomatis untuk alur dua klien; matriks menandainya **belum terverifikasi** dan tidak menyatakannya berfungsi.
-- Tidak ada pengujian Firebase Emulator; rules **belum dipublish**.
+- Tidak ada pengujian Firebase Emulator; rules sudah dipublish ke Firebase pada 2026-11-30 tanpa error.
 - Kualitas ejaan/makna kata tetap perlu pemeriksaan manusia meskipun validator lulus.
-- Semua perubahan setelah commit integrasi `a105485` masih belum di-commit; `firestore.rules` berstatus modified dan sengaja tidak dipublish.
+- Perubahan setelah `a105485` sudah di-commit dan di-push ke `gemigemi`; `firestore.rules` ikut ter-commit di `89903a6` setelah perbaikan sintaks.
