@@ -424,7 +424,10 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: max(1rem, var(--safe-top)) 1rem max(1rem, var(--safe-bottom));
+  padding-top: max(1rem, var(--safe-top));
+  padding-bottom: max(1rem, var(--safe-bottom));
+  padding-left: calc(1rem + var(--safe-left));
+  padding-right: calc(1rem + var(--safe-right));
   background: rgba(3, 6, 14, 0.72);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
@@ -617,7 +620,11 @@
 
 /* Layar landscape pendek: modal tetap bisa digulir tanpa memotong aksi. */
 @media (max-height: 480px) {
-  .modal-backdrop { padding: 6px; align-items: flex-start; }
+  .modal-backdrop {
+    padding-top: 6px; padding-bottom: 6px;
+    padding-left: calc(6px + var(--safe-left)); padding-right: calc(6px + var(--safe-right));
+    align-items: flex-start;
+  }
   .modal { max-height: calc(100dvh - 12px); }
   .modal__head { padding: 12px 14px 0; }
   .modal__body { padding: 12px 14px; }

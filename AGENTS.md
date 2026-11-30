@@ -59,7 +59,7 @@ Hasil `node tools/measure-initial-js.js`: 28 skrip awal, 776.969 byte (0,74 MiB)
 
 | Jalur | Fungsi |
 |---|---|
-| `index.html` | Kartu, view, filter, stylesheet, skrip awal, `?v=40` |
+| `index.html` | Kartu, view, filter, stylesheet, skrip awal, `?v=41` |
 | `harness-g1g3.html` | Stub Firestore/Auth untuk uji browser |
 | `js/app.js` | `ROUTE_SCRIPTS`, `MODULE_FOR_ROUTE`, `GAMES`, `ACTIVITY_ICONS`, hub, dialog global |
 | `js/core/` | `util`, `store`, `router`, `loader`, `cloud`, `identity`, `room`, `net`, UI |
@@ -87,7 +87,7 @@ Hasil `node tools/measure-initial-js.js`: 28 skrip awal, 776.969 byte (0,74 MiB)
 
 ## 5. Menambah atau mengubah game
 
-1. Tambah kartu di `index.html`: `<button class="game-card ..." data-game="id" data-category="...">`, view `data-view="id"`, stylesheet `css/<id>.css?v=40`, dan filter kategori bila perlu. Pastikan jumlah kartu tetap sembilan.
+1. Tambah kartu di `index.html`: `<button class="game-card ..." data-game="id" data-category="...">`, view `data-view="id"`, stylesheet `css/<id>.css?v=41`, dan filter kategori bila perlu. Pastikan jumlah kartu tetap sembilan.
 2. Buat `css/<id>.css` memakai token dari `css/tokens.css`.
 3. Pisahkan logika murni di `js/data/<id>-core.js` (tanpa DOM/jaringan, bisa diuji Node) dari UI di `js/game-<id>.js`.
 4. Daftarkan skrip di `ROUTE_SCRIPTS` dan `MODULE_FOR_ROUTE` (`js/app.js:17-25`). G1, G4, G5 tetap eager.
@@ -130,7 +130,7 @@ Hasil `node tools/measure-initial-js.js`: 28 skrip awal, 776.969 byte (0,74 MiB)
 - Dukung keyboard (`keydown`) dan sentuh/pointer (`touchstart`, `pointerdown`) mengikuti pola game yang ada.
 - Data besar (`knowledge.js`, `advmath.js`, `words.js`, `susun-words.js`) dimuat malas lewat `GH.loader.load`; jangan memindahkannya ke skrip awal.
 - Anggaran muat awal: 1,2 MB desimal = 1.258.291 byte. Hasil terakhir 776.969 byte.
-- `?v=40` di `index.html` dan `GH_LOAD_VERSION = '40'` di `js/core/loader.js` naik bersamaan.
+- `?v=41` di `index.html` dan `GH_LOAD_VERSION = '41'` di `js/core/loader.js` naik bersamaan.
 
 ## 9. Batasan dan keputusan menunggu pemilik
 
@@ -152,3 +152,8 @@ Hasil `node tools/measure-initial-js.js`: 28 skrip awal, 776.969 byte (0,74 MiB)
 - Jalur Edge ditulis keras di runner browser; belum diverifikasi di Chrome atau sistem non-Windows.
 - Firebase Emulator tidak tersedia di lingkungan ini (`java` absence, `npm`/`npx` diblokir), sehingga uji aturan hanya memakai penerjemah lokal.
 - README tidak mencantumkan `tools/test-memo-browser.js`; runner tetap didokumentasikan di atas dengan statusnya apa adanya.
+- Audit G6–G9 2026-11-30: versi cache naik ke `?v=41` / `GH_LOAD_VERSION = '41'` / `stub-1796047600006`. Tombol `data-game-back` G7–G9 kini memakai `UI.gameHeader()` dan `R.go('hub')`; toggle G7/G8/G9 diperbarui in-place; G6 memasang ulang listener setelah keluar room; target T2 dibatasi dengan `clamp()`.
+- Layout G7 keyboard dibungkus dengan tombol minimal 44 px, rak G8 memakai grid fleksibel dan kontrol sticky, G9 memakai `dvh`, kontrol wrap, kanvas 100% dalam stage, serta overlay landscape `[data-pk-rotate]` mengikuti pola G5. Safe-area kiri/kanan ditambahkan ke `.game-wrap` dan backdrop modal.
+- Bukti audit: `docs/bukti-fitur-g6g9.md` (60 tombol, 4 alur, 4 navigasi hub, 4 toggle, 24 viewport, 2 orientasi; 0 error/warning), 22/22 runner Node exit 0, 3 runner browser lulus. `firestore.rules` tidak diubah, jadi tidak perlu pembaruan aturan manual.
+- Dokumen yang ikut diperbarui pada audit ini: `docs/matriks-fungsi.md` (ringkasan 88 entri unik §1–§5), `docs/laporan-perbaikan-game-6-9.md`, `docs/bukti-uji-node.md`, dan tiga bukti browser. Angka contoh di matriks mengikuti bukti browser terakhir (`154 ms`, `EPO +10`).
+- `node tools/test-fitur-g6g9.js` sekarang memuat ulang halaman untuk 24 viewport dan dapat memakan waktu lebih dari 5 menit; jangan dihentikan sebelum ringkasan muncul.

@@ -86,8 +86,13 @@ ketiganya memakai profil sementara dan stub Firestore/Auth, bukan produksi):
 ```bash
 node tools/test-lazy-routes.js      # direct link + refresh sembilan rute
 node tools/test-regresi-g1g5.js     # satu sesi penuh G1–G5
-node tools/test-fitur-g6g9.js       # tombol beranda + alur singkat G6–G9
+node tools/test-fitur-g6g9.js       # tombol, hub, toggle, viewport, orientasi G6–G9
 ```
+
+`tools/test-fitur-g6g9.js` juga menguji tombol kembali ke hub, toggle dua kali
+tanpa pergeseran posisi, 24 kombinasi viewport, dan portrait/landscape Piksel;
+bukti lengkapnya ada di `docs/bukti-fitur-g6g9.md`. Runner ini memakan waktu
+beberapa menit karena setiap viewport memuat ulang halaman.
 
 `tools/test-rules-boundaries.js` menjalankan 31 kasus batas rekor G6–G8 dengan
 menerjemahkan subset sintaks Rules; ini **bukan** Firebase Emulator (Java/CLI
@@ -154,7 +159,7 @@ kata, dan kata yang tidak pantas. Daftar sampel dan asal datanya ada di
 - `js/core/cloud.js`: payload dan normalisasi rekor `kind: 'susun'`.
 - `firestore.rules`: validasi rekor, kemenangan, dan room susun. **Sudah dipublish.**
 - `index.html` dan `harness-g1g3.html`: stylesheet, kartu, view, dan script baru;
-  versi cache dinaikkan (`?v=40` dan `?v=stub-1796047600005`).
+  versi cache dinaikkan (`?v=41` dan `?v=stub-1796047600006`).
 - `js/core/loader.js`, `js/core/router.js`, dan `js/app.js`: G2/G3 malas memuat
   bank soal dan G6–G9 lengkap dengan core/data saat rute dibuka. `index.html`
   hanya memuat 28 skrip / 776.969 byte (0,74 MiB) sebelum interaksi; gagal muat

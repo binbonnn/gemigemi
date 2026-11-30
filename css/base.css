@@ -195,6 +195,10 @@ main { flex: 1; outline: none; }
   transition: color var(--dur-2), background var(--dur-2), transform var(--dur-1);
 }
 .icon-btn:hover { color: var(--text); background: rgba(255, 255, 255, 0.07); }
+.icon-btn[aria-pressed="true"] {
+  color: var(--theme, var(--brand));
+  background: rgba(255, 255, 255, 0.12);
+}
 .icon-btn:active { transform: scale(0.93); }
 .icon { width: 21px; height: 21px; }
 .icon--sound-off { display: none; }
@@ -298,6 +302,9 @@ main { flex: 1; outline: none; }
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+  .btn:active, .back-btn:active, .rf-mode:active, .rf-card:active,
+  .ka-mode:active, .su-mode:active, .su-level:active, .su-tile:active,
+  .pk-btn:active { transform: none !important; }
 }
 html[data-reduced-motion="true"] { scroll-behavior: auto; }
 html[data-reduced-motion="true"] *,
@@ -308,3 +315,12 @@ html[data-reduced-motion="true"] *::after {
   transition-duration: 0.01ms !important;
   scroll-behavior: auto !important;
 }
+html[data-reduced-motion="true"] .btn:active,
+html[data-reduced-motion="true"] .back-btn:active,
+html[data-reduced-motion="true"] .rf-mode:active,
+html[data-reduced-motion="true"] .rf-card:active,
+html[data-reduced-motion="true"] .ka-mode:active,
+html[data-reduced-motion="true"] .su-mode:active,
+html[data-reduced-motion="true"] .su-level:active,
+html[data-reduced-motion="true"] .su-tile:active,
+html[data-reduced-motion="true"] .pk-btn:active { transform: none !important; }

@@ -102,6 +102,13 @@
     box.innerHTML = html;
     box.classList.toggle('ka--colorblind', !!prefs().colorBlind);
   }
+  /** Perbarui chip status tanpa menggambar ulang seluruh layar. */
+  function setChip(btn, aktif) {
+    if (!btn) return;
+    btn.classList.toggle('is-active', !!aktif);
+    btn.setAttribute('aria-pressed', String(!!aktif));
+    btn.textContent = aktif ? 'Aktif' : 'Mati';
+  }
   function registered() {
     return !!(GH.identity && typeof GH.identity.isRegistered === 'function' && GH.identity.isRegistered());
   }
@@ -136,6 +143,7 @@
     if (state && state.net && state.net.coopTick) state.net.coopTick = null;
     if (NET && typeof NET.close === 'function') NET.close();
     if (R.clearGuard) R.clearGuard();
+    try { history.replaceState(null, '', '#/kata'); } catch (e) { /* abaikan */ }
     if (!state) state = freshState();
     renderHome();
   }
@@ -217,10 +225,12 @@
   }
 
   function shell(inner) {
-    return '<div class="ka-head">' +
-      '<button class="text-btn" type="button" data-ka="home">← Beranda game</button>' +
-      '<span class="ka-head__tag"></span>' +
-      '</div>' + inner;
+    return UI.gameHeader({
+      glyph: '🚀',
+      title: 'Tebak Kata Angkasa',
+      subtitle: 'Game 07 · kata, roket, dan angkasa',
+      backLabel: 'Hub'
+    }) + inner;
   }
 
   /* ---------------- Beranda ---------------- */
@@ -1413,16 +1423,37 @@
 
   /* ---------------- Event ---------------- */
   function onClick(e) {
+    var back = e.target.closest ? e.target.closest('[data-game-back]') : null;
+    if (back && host.contains(back)) { e.preventDefault(); R.go('hub'); return; }
+    var sound = e.target.closest ? e.target.closest('[data-sound-toggle]') : null;
+    if (sound && host.contains(sound)) { e.preventDefault(); if (UI.toggleSound) UI.toggleSound(); return; }
     var btn = e.target.closest ? e.target.closest('[data-ka]') : null;
     if (!btn || btn.disabled) return;
     var action = btn.dataset.ka;
     var value = btn.dataset.v;
     if (action === 'home') return goHome();
-    if (action === 'panjang') { putPrefs({ panjang: Number(value) }); state.panjang = Number(value); return renderHome(); }
-    if (action === 'hard') { putPrefs({ hard: !prefs().hard }); return renderHome(); }
-    if (action === 'colorblind') { putPrefs({ colorBlind: !prefs().colorBlind }); return renderHome(); }
-    if (action === 'keyboard') { putPrefs({ keyboardFixed: !prefs().keyboardFixed }); return renderHome(); }
-    if (action === 'diam') { putPrefs({ diam: !prefs().diam }); return openMulti(state.mode); }
+    if (action === 'panjang') {
+      var n = Number(value);
+      putPrefs({ panjang: n });
+      state.panjang = n;
+      Array.prototype.forEach.call(document.querySelectorAll('[data-ka="panjang"]'), function (el) {
+        var on = Number(el.dataset.v) === n;
+        el.classList.toggle('is-active', on);
+        el.setAttribute('aria-pressed', String(on));
+      });
+      return;
+    }
+    if (action === 'hard') { var hard = !prefs().hard; putPrefs({ hard: hard }); return setChip(btn, hard); }
+    if (action === 'colorblind') {
+      var cb = !prefs().colorBlind;
+      putPrefs({ colorBlind: cb });
+      setChip(btn, cb);
+      var box = content();
+      if (box) box.classList.toggle('ka--colorblind', cb);
+      return;
+    }
+    if (action === 'keyboard') { var kb = !prefs().keyboardFixed; putPrefs({ keyboardFixed: kb }); return setChip(btn, kb); }
+    if (action === 'diam') { var diam = !prefs().diam; putPrefs({ diam: diam }); return setChip(btn, diam); }
     if (action === 'latihan') return startSolo('latihan');
     if (action === 'harian') {
       var key = K.wibDateKey(new Date());

@@ -17,6 +17,8 @@ const PORT = 9233;
 const BASE = 'http://127.0.0.1:4173/harness-g1g3.html?registered=1&uid=uji-fitur-g6g9&shared=1#/';
 const OUT = path.resolve(__dirname, '../docs/bukti-fitur-g6g9.md');
 
+let logs = [];
+
 function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
 
 class CDP {
@@ -83,6 +85,134 @@ async function klik(cdp, selector) {
     if (!el || el.disabled) return false; el.click(); return true; })()`);
 }
 
+async function setViewport(cdp, vp) {
+  await cdp.send('Emulation.setDeviceMetricsOverride', {
+    width: vp.width, height: vp.height, deviceScaleFactor: 1,
+    mobile: vp.width < 768, screenWidth: vp.width, screenHeight: vp.height,
+    screenOrientation: vp.portrait
+      ? { angle: 0, type: 'portraitPrimary' }
+      : { angle: 90, type: 'landscapePrimary' }
+  });
+  await cdp.send('Emulation.setTouchEmulationEnabled', { enabled: vp.width < 768, maxTouchPoints: 5 });
+  await sleep(120);
+}
+
+async function clearViewport(cdp) {
+  await cdp.send('Emulation.clearDeviceMetricsOverride');
+  await cdp.send('Emulation.setTouchEmulationEnabled', { enabled: false });
+  await sleep(80);
+}
+
+async function cekKembaliHub(cdp, route) {
+  logs = [];
+  await buka(cdp, route);
+  const selector = `[data-view="${route}"] [data-game-back]`;
+  const ada = await ev(cdp, `!!document.querySelector(${JSON.stringify(selector)})`);
+  const klikBerhasil = ada ? await klik(cdp, selector) : false;
+  let hub = false;
+  if (klikBerhasil) {
+    try {
+      await waitFor(cdp, `document.body.dataset.route === 'hub' && !!document.querySelector('[data-view="hub"]:not([hidden])')`,
+        8000, 'kembali ke hub dari ' + route);
+      hub = true;
+    } catch (e) { /* ditandai gagal di bawah */ }
+  }
+  return { route, ada, klikBerhasil, hub, logs: logs.slice(),
+    lolos: ada === true && klikBerhasil === true && hub === true && logs.length === 0 };
+}
+
+async function snapshotTombol(cdp, selector) {
+  return ev(cdp, `(() => { var el = document.querySelector(${JSON.stringify(selector)});
+    if (!el) return null;
+    var r = el.getBoundingClientRect();
+    return { aria: el.getAttribute('aria-pressed'), teks: el.textContent.replace(/\\s+/g, ' ').trim(),
+      x: Math.round(r.x), y: Math.round(r.y), w: Math.round(r.width), h: Math.round(r.height) }; })()`);
+}
+
+async function cekToggle(cdp, route, selector, label) {
+  logs = [];
+  await buka(cdp, route);
+  const awal = await snapshotTombol(cdp, selector);
+  const klik1 = awal ? await klik(cdp, selector) : false;
+  await sleep(140);
+  const tengah = await snapshotTombol(cdp, selector);
+  const klik2 = tengah ? await klik(cdp, selector) : false;
+  await sleep(140);
+  const akhir = await snapshotTombol(cdp, selector);
+  const rute = await ev(cdp, `document.body.dataset.route`);
+  const teksKonsisten = awal && akhir && awal.teks === akhir.teks &&
+    (!tengah || tengah.teks === awal.teks || (tengah.teks !== awal.teks && tengah.teks !== akhir.teks));
+  const stabil = !!(awal && tengah && akhir) &&
+    ['x', 'y', 'w', 'h'].every(k => Math.abs(awal[k] - akhir[k]) <= 1) &&
+    awal.aria !== tengah.aria && tengah.aria !== akhir.aria && awal.aria === akhir.aria &&
+    teksKonsisten;
+  return { route, label, awal, tengah, akhir, klik1, klik2, rute, logs: logs.slice(),
+    lolos: stabil && klik1 === true && klik2 === true && rute === route && logs.length === 0 };
+}
+
+async function cekViewport(cdp, route, vp) {
+  logs = [];
+  await setViewport(cdp, vp);
+  await buka(cdp, route);
+  const info = await ev(cdp, `(() => {
+    var root = document.documentElement;
+    var view = document.querySelector('[data-view="${route}"]');
+    var tombol = view ? Array.prototype.slice.call(view.querySelectorAll('button:not([disabled])')) : [];
+    var rects = tombol.map(function (b) { return b.getBoundingClientRect(); })
+      .filter(function (r) { return r.width > 0 && r.height > 0; });
+    return {
+      lebar: window.innerWidth, tinggi: window.innerHeight,
+      scrollWidth: root.scrollWidth, scrollHeight: root.scrollHeight,
+      tombol: tombol.length,
+      kiri: rects.length ? Math.round(Math.min.apply(null, rects.map(function (r) { return r.left; }))) : 0,
+      kanan: rects.length ? Math.round(Math.max.apply(null, rects.map(function (r) { return r.right; }))) : 0,
+      route: document.body.dataset.route
+    };
+  })()`);
+  return { route, vp, info, logs: logs.slice(), lolos: !!info &&
+    info.scrollWidth <= info.lebar + 1 && info.tombol > 0 &&
+    info.kiri >= -1 && info.kanan <= info.lebar + 1 &&
+    info.route === route && logs.length === 0 };
+}
+
+async function cekOrientasiPiksel(cdp) {
+  const hasil = [];
+  for (const vp of [
+    { width: 390, height: 844, portrait: true, label: 'portrait' },
+    { width: 844, height: 390, portrait: false, label: 'landscape' }
+  ]) {
+    logs = [];
+    await setViewport(cdp, vp);
+    await buka(cdp, 'piksel');
+    await klik(cdp, '[data-pk="latihan"]');
+    await waitFor(cdp, `!!document.querySelector('[data-pk-canvas]')`, 8000, 'kanvas orientasi piksel');
+    const info = await ev(cdp, `(() => {
+      var overlay = document.querySelector('[data-pk-rotate]');
+      var canvas = document.querySelector('[data-pk-canvas]');
+      var stage = document.querySelector('[data-pk-stage]');
+      var cr = canvas ? canvas.getBoundingClientRect() : null;
+      var sr = stage ? stage.getBoundingClientRect() : null;
+      return { overlay: overlay ? getComputedStyle(overlay).display : 'tidak-ada',
+        kanvas: cr ? Math.round(cr.width) + 'x' + Math.round(cr.height) : '-',
+        stage: sr ? Math.round(sr.width) + 'x' + Math.round(sr.height) : '-',
+        muat: !!(cr && sr && cr.width <= sr.width + 1 && cr.height <= sr.height + 1) };
+    })()`);
+    let dismiss = null;
+    if (vp.portrait) {
+      const klikDismiss = await klik(cdp, '[data-pk-rotate-dismiss]');
+      dismiss = { klik: klikDismiss,
+        tersembunyi: await ev(cdp, `!!document.querySelector('[data-pk-rotate].is-dismissed')`) };
+    }
+    hasil.push({ label: vp.label, info, dismiss, logs: logs.slice(), lolos: !!info &&
+      (vp.portrait ? info.overlay !== 'none' && info.overlay !== 'tidak-ada' &&
+        !!dismiss && dismiss.klik === true && dismiss.tersembunyi === true
+        : info.overlay === 'none') &&
+      info.muat === true && logs.length === 0 });
+  }
+  await clearViewport(cdp);
+  return hasil;
+}
+
 async function tombolBeranda(cdp, route) {
   return ev(cdp, `(() => {
     var view = document.querySelector('[data-view="${route}"]');
@@ -118,6 +248,22 @@ const RUTE = [
   { route: 'kata', label: 'Tebak Kata Angkasa' },
   { route: 'susun', label: 'Susun Kata' },
   { route: 'piksel', label: 'Piksel Prix' }
+];
+
+const TOGGELS = [
+  { route: 'refleks', label: 'Mode buta warna', selector: '[data-rf-toggle="colorBlind"]' },
+  { route: 'kata', label: 'Mode Sulit', selector: '[data-ka="hard"]' },
+  { route: 'susun', label: 'Penanda buta warna', selector: '[data-su="toggle"][data-v="colorBlind"]' },
+  { route: 'piksel', label: 'Gas Manual', selector: '[data-pk="gas-manual"]' }
+];
+
+const VIEWPORTS = [
+  { width: 320, height: 720, portrait: true },
+  { width: 375, height: 812, portrait: true },
+  { width: 430, height: 932, portrait: true },
+  { width: 768, height: 1024, portrait: true },
+  { width: 1024, height: 768, portrait: false },
+  { width: 1440, height: 900, portrait: false }
 ];
 
 async function alurRefleks(cdp) {
@@ -279,7 +425,7 @@ async function main() {
       await cdp.send('Page.setWebLifecycleState', { state: 'active' });
     } catch (e) { console.log('  catatan: lifecycle override tidak didukung — ' + e.message); }
 
-    let logs = [];
+    logs = [];
     cdp.on(m => {
       if (m.method === 'Page.frameNavigated' && m.params.frame.url.includes('harness-g1g3.html')) logs = [];
       else if (m.method === 'Runtime.consoleAPICalled' && ['error', 'warning'].includes(m.params.type)) {
@@ -317,8 +463,43 @@ async function main() {
       console.log((lolos ? 'LULUS' : 'GAGAL') + ' — alur ' + r.label + ' | ' + JSON.stringify(detail) + (error ? ' | ' + error : ''));
     }
 
+    const kembali = [];
+    for (const r of RUTE) {
+      const d = await cekKembaliHub(cdp, r.route);
+      kembali.push({ ...r, ...d });
+      console.log((d.lolos ? 'LULUS' : 'GAGAL') + ' — kembali ke hub ' + r.label +
+        (d.lolos ? '' : ' | ' + JSON.stringify(d)));
+    }
+
+    const toggle = [];
+    for (const t of TOGGELS) {
+      const d = await cekToggle(cdp, t.route, t.selector, t.label);
+      toggle.push({ ...t, ...d });
+      console.log((d.lolos ? 'LULUS' : 'GAGAL') + ' — toggle ' + t.label + ' | ' +
+        JSON.stringify({ awal: d.awal, tengah: d.tengah, akhir: d.akhir }));
+    }
+
+    const responsif = [];
+    for (const r of RUTE) {
+      for (const vp of VIEWPORTS) {
+        const d = await cekViewport(cdp, r.route, vp);
+        responsif.push({ ...r, ...d });
+        if (!d.lolos) console.log('  GAGAL viewport ' + r.route + ' ' + vp.width + 'x' + vp.height +
+          ' | ' + JSON.stringify(d.info) + ' | ' + d.logs.join(' / '));
+      }
+    }
+
+    const orientasi = await cekOrientasiPiksel(cdp);
+    orientasi.forEach(o => console.log((o.lolos ? 'LULUS' : 'GAGAL') + ' — piksel ' + o.label +
+      ' | ' + JSON.stringify(o.info) + (o.logs.length ? ' | ' + o.logs.join(' / ') : '')));
+
     const gagalTombol = tombol.filter(t => !t.lolos).length;
     const gagalAlur = alur.filter(a => !a.lolos).length;
+    const gagalKembali = kembali.filter(t => !t.lolos).length;
+    const gagalToggle = toggle.filter(t => !t.lolos).length;
+    const gagalResponsif = responsif.filter(t => !t.lolos).length;
+    const gagalOrientasi = orientasi.filter(t => !t.lolos).length;
+    const totalGagal = gagalTombol + gagalAlur + gagalKembali + gagalToggle + gagalResponsif + gagalOrientasi;
     const lines = [
       '# Bukti fitur dan tombol G6–G9 (browser)',
       '',
@@ -338,13 +519,46 @@ async function main() {
     alur.forEach(a => lines.push('| ' + a.label + ' | ' + (a.detail.klik || '—') + ' | ' +
       JSON.stringify(a.detail).replace(/\|/g, '\\|') + ' | ' + (a.logs.length ? a.logs.join(' / ') : '0') + ' | ' +
       (a.lolos ? 'LULUS' : 'GAGAL — ' + a.error) + ' |'));
-    lines.push('', '**Ringkasan:** ' + (gagalTombol || gagalAlur ? 'GAGAL — ' + gagalTombol + ' tombol, ' + gagalAlur + ' alur' :
-      'LULUS — ' + tombol.length + ' tombol beranda dan 4 alur singkat tanpa error/warning console.') + '.',
+    lines.push('', '## Tombol kembali ke hub', '',
+      '| Game | Tombol ada | Klik | Hub tercapai | Console | Status |', '|---|---|---|---|---|---|');
+    kembali.forEach(t => lines.push('| ' + t.label + ' | ' + (t.ada ? 'ya' : 'tidak') +
+      ' | ' + (t.klikBerhasil ? 'ya' : 'tidak') + ' | ' + (t.hub ? 'ya' : 'tidak') +
+      ' | ' + (t.logs.length ? t.logs.join(' / ') : '0') + ' | ' + (t.lolos ? 'LULUS' : 'GAGAL') + ' |'));
+    lines.push('', '## Toggle tanpa gambar ulang', '',
+      '| Game | Toggle | Awal | Sesudah klik 1 | Sesudah klik 2 | Posisi stabil | Console | Status |',
+      '|---|---|---|---|---|---|---|---|');
+    toggle.forEach(t => lines.push('| ' + t.label + ' | ' + t.label + ' | ' +
+      (t.awal ? t.awal.aria + ' · ' + t.awal.teks : '—') + ' | ' +
+      (t.tengah ? t.tengah.aria + ' · ' + t.tengah.teks : '—') + ' | ' +
+      (t.akhir ? t.akhir.aria + ' · ' + t.akhir.teks : '—') + ' | ' +
+      (t.awal && t.akhir && Math.abs(t.awal.x - t.akhir.x) <= 1 && Math.abs(t.awal.y - t.akhir.y) <= 1 ? 'ya' : 'tidak') +
+      ' | ' + (t.logs.length ? t.logs.join(' / ') : '0') + ' | ' + (t.lolos ? 'LULUS' : 'GAGAL') + ' |'));
+    lines.push('', '## Responsivitas viewport', '',
+      '| Game | Viewport | Lebar/scroll | Tombol | Batas tombol | Status |', '|---|---|---|---|---|---|');
+    responsif.forEach(t => lines.push('| ' + t.label + ' | ' + t.vp.width + '×' + t.vp.height +
+      ' | ' + t.info.lebar + '/' + t.info.scrollWidth + ' | ' + t.info.tombol +
+      ' | ' + t.info.kiri + '…' + t.info.kanan + ' | ' + (t.lolos ? 'LULUS' : 'GAGAL') + ' |'));
+    lines.push('', '## Orientasi Piksel Prix', '',
+      '| Mode | Overlay | Kanvas | Stage | Muat | Tutup overlay | Console | Status |',
+      '|---|---|---|---|---|---|---|---|');
+    orientasi.forEach(o => lines.push('| ' + o.label + ' | ' + o.info.overlay + ' | ' + o.info.kanvas +
+      ' | ' + o.info.stage + ' | ' + (o.info.muat ? 'ya' : 'tidak') + ' | ' +
+      (o.dismiss ? (o.dismiss.tersembunyi ? 'ya' : 'tidak') : '—') +
+      ' | ' + (o.logs.length ? o.logs.join(' / ') : '0') + ' | ' + (o.lolos ? 'LULUS' : 'GAGAL') + ' |'));
+    lines.push('', '**Ringkasan:** ' + (totalGagal ? 'GAGAL — ' + JSON.stringify({
+      tombol: gagalTombol, alur: gagalAlur, kembali: gagalKembali, toggle: gagalToggle,
+      viewport: gagalResponsif, orientasi: gagalOrientasi
+    }) : 'LULUS — ' + tombol.length + ' tombol beranda, ' + alur.length + ' alur singkat, ' +
+      kembali.length + ' navigasi hub, ' + toggle.length + ' toggle, ' + responsif.length +
+      ' viewport, dan ' + orientasi.length + ' orientasi tanpa error/warning console.') + '.',
       '', 'Catatan: alur duel online dua pemain, rematch, dan WO belum dijalankan otomatis; lihat matriks untuk statusnya.', '');
     fs.writeFileSync(OUT, lines.join('\n'), 'utf8');
     console.log('\nBukti ditulis: ' + OUT);
-    console.log('Ringkasan: tombol gagal=' + gagalTombol + ', alur gagal=' + gagalAlur);
-    process.exitCode = (gagalTombol || gagalAlur) ? 1 : 0;
+    console.log('Ringkasan: total gagal=' + totalGagal + ' ' + JSON.stringify({
+      tombol: gagalTombol, alur: gagalAlur, kembali: gagalKembali, toggle: gagalToggle,
+      viewport: gagalResponsif, orientasi: gagalOrientasi
+    }));
+    process.exitCode = totalGagal ? 1 : 0;
   } finally {
     if (cdp) { try { cdp.ws.close(); } catch (e) { /* abaikan */ } }
     try { proc.kill(); } catch (e) { /* abaikan */ }

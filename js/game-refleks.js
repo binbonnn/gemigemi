@@ -112,6 +112,14 @@
     currentCfg = null;
     state.duel = null;
   }
+  /** Pasang lagi delegasi setelah stopSession melepas semua listener. */
+  function bindHost() {
+    if (!host) return;
+    host.addEventListener('click', onClick);
+    track(function () { host.removeEventListener('click', onClick); });
+    document.addEventListener('visibilitychange', onVisibility);
+    track(function () { document.removeEventListener('visibilitychange', onVisibility); });
+  }
   function setGuard(on) {
     if (!R.setGuard || !R.clearGuard) return;
     if (on) R.setGuard({ active: true, title: 'Keluar dari Duel Refleks?', body: 'Sesi yang sedang berjalan akan dihentikan.' });
@@ -132,8 +140,8 @@
       title: 'Duel Refleks',
       subtitle: 'Adu cepat, adil, dan transparan',
       actions:
-        '<button class="icon-btn" type="button" data-rf-toggle="colorBlind" aria-label="Mode buta warna" title="Mode buta warna">◐</button>' +
-        '<button class="icon-btn" type="button" data-rf-toggle="haptics" aria-label="Getar" title="Getar">≋</button>' +
+        '<button class="icon-btn" type="button" data-rf-toggle="colorBlind" aria-pressed="' + !!prefs().colorBlind + '" aria-label="Mode buta warna" title="Mode buta warna">◐</button>' +
+        '<button class="icon-btn" type="button" data-rf-toggle="haptics" aria-pressed="' + !!prefs().haptics + '" aria-label="Getar" title="Getar">≋</button>' +
         '<button class="icon-btn" type="button" data-rf-calibrate aria-label="Kalibrasi latensi" title="Kalibrasi latensi">⌁</button>'
     });
   }
@@ -200,14 +208,21 @@
         (green ? 'TAP!' : (fake ? 'HIJAU PALSU' : 'TUNGGU')) + '</span>' +
         '<span class="rf-signal-mark" aria-hidden="true">' + (green ? '✓' : '✕') + '</span>';
     }
+    function posT2(pct, d) {
+      var pad = d / 2 + 4;
+      return 'clamp(' + pad + 'px,' + pct + '%,calc(100% - ' + pad + 'px))';
+    }
     function drawT2(withDecoys) {
       var d = challenge.diameter || 96;
       var html = '';
       if (withDecoys) {
-        html += '<span class="rf-target rf-target--decoy" style="left:' + Math.max(4, challenge.x - 16) + '%;top:' + Math.min(88, challenge.y + 14) + '%;width:' + d + 'px;height:' + d + 'px"></span>';
-        html += '<span class="rf-target rf-target--decoy" style="left:' + Math.min(88, challenge.x + 14) + '%;top:' + Math.max(4, challenge.y - 16) + '%;width:' + d + 'px;height:' + d + 'px"></span>';
+        html += '<span class="rf-target rf-target--decoy" style="left:' + posT2(Math.max(0, challenge.x - 16), d) +
+          ';top:' + posT2(Math.min(100, challenge.y + 14), d) + ';width:' + d + 'px;height:' + d + 'px"></span>';
+        html += '<span class="rf-target rf-target--decoy" style="left:' + posT2(Math.min(100, challenge.x + 14), d) +
+          ';top:' + posT2(Math.max(0, challenge.y - 16), d) + ';width:' + d + 'px;height:' + d + 'px"></span>';
       }
-      html += '<span class="rf-target" data-rf-target style="left:' + challenge.x + '%;top:' + challenge.y + '%;width:' + d + 'px;height:' + d + 'px">' +
+      html += '<span class="rf-target" data-rf-target style="left:' + posT2(challenge.x, d) +
+        ';top:' + posT2(challenge.y, d) + ';width:' + d + 'px;height:' + d + 'px">' +
         (prefs().colorBlind ? '<b>O</b>' : '') + '</span>';
       node.className = 'rf-arena rf-arena--target';
       node.innerHTML = html;
@@ -808,7 +823,7 @@
   function pickType(seed, round) {
     return TYPES[K.mulberry32(String(seed) + '|' + round).int(4)];
   }
-  function renderDuelHome() {
+  function renderDuelHome(opts) {
     if (!isRegistered()) {
       paint('<div class="rf-result"><span class="eyebrow">Duel online</span><h2>Profil diperlukan</h2>' +
         '<p class="rf-reason">Buat profil pemain dulu. Mode solo tetap bisa dimainkan sebagai tamu.</p>' +
@@ -818,7 +833,7 @@
     }
     var d = freshDuel('campur');
     state.duel = d;
-    var params = R.current().params || {};
+    var params = (opts && opts.skipAutoJoin) ? {} : (R.current().params || {});
     if (params.code) {
       d.code = String(params.code).toUpperCase();
       joinRoom(d.code);
@@ -1288,7 +1303,8 @@
     }
     UI.toast({ type: 'warning', title: 'Lawan keluar', msg: reason === 'disconnect' ? 'Koneksi lawan terputus.' : 'Lawan meninggalkan room.' });
     stopSession();
-    renderDuelHome();
+    bindHost();
+    renderDuelHome({ skipAutoJoin: true });
   }
   function leaveRoom() {
     var d = state.duel;
@@ -1297,7 +1313,8 @@
     }
     stopSession();
     history.replaceState(null, '', '#/refleks');
-    renderDuelHome();
+    bindHost();
+    renderDuelHome({ skipAutoJoin: true });
   }
 
   /* ---------------- Event & siklus hidup ---------------- */
@@ -1316,7 +1333,9 @@
       // Perbarui status tanpa menggambar ulang layar: sesi/duel yang jalan
       // tidak boleh hilang hanya karena mengubah preferensi.
       $$('[data-rf-toggle]').forEach(function (chip) {
-        chip.setAttribute('aria-pressed', String(!!prefs()[chip.dataset.rfToggle]));
+        var aktif = !!prefs()[chip.dataset.rfToggle];
+        chip.setAttribute('aria-pressed', String(aktif));
+        chip.classList.toggle('is-active', aktif);
       });
       var box = content();
       if (box) box.classList.toggle('rf--colorblind', !!prefs().colorBlind);
@@ -1407,10 +1426,7 @@
         host.className = 'view view--game view--refleks';
         host.innerHTML = '<div class="game-shell rf-shell"><div class="game-wrap game-wrap--narrow">' +
           header() + '<div class="rf-content" data-rf-content></div></div></div>';
-        host.addEventListener('click', onClick);
-        track(function () { host.removeEventListener('click', onClick); });
-        document.addEventListener('visibilitychange', onVisibility);
-        track(function () { document.removeEventListener('visibilitychange', onVisibility); });
+        bindHost();
         renderHome();
         if (params && params.code) {
           if (!isRegistered()) UI.toast({ type: 'warning', title: 'Profil diperlukan', msg: 'Gabung room butuh profil terdaftar.' });

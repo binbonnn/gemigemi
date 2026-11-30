@@ -1,11 +1,11 @@
 # Laporan perbaikan dan verifikasi Game 6–9
 
 Dibuat setelah enam fase pengerjaan selesai, mengikuti `prompt-perbaikan-game-6-9.md`.
-Tanggal verifikasi: 2026-11-29. Semua angka di bawah berasal dari keluaran perintah yang benar-benar dijalankan; berkas buktinya ditautkan di setiap bagian.
+Verifikasi awal: 2026-11-29. Pembaruan audit UI/responsivitas G6–G9: 2026-11-30. Semua angka di bawah berasal dari keluaran perintah yang benar-benar dijalankan; berkas buktinya ditautkan di setiap bagian.
 
-**Ringkasan status:** temuan T1–T5 selesai; 22/22 runner Node exit 0; tiga runner browser selesai dengan 0 error dan 0 warning console; `firestore.rules` diubah dan diuji lokal. Fitur yang tidak bisa dibuktikan otomatis ditandai **belum terverifikasi** dengan langkah manual di [`docs/matriks-fungsi.md`](matriks-fungsi.md).
+**Ringkasan status:** temuan T1–T5 selesai; audit lanjutan 2026-11-30 menambah perbaikan navigasi hub, toggle tanpa gambar ulang, tata letak responsif, dan orientasi Piksel; 22/22 runner Node exit 0; tiga runner browser selesai dengan 0 error dan 0 warning console. `firestore.rules` **tidak diubah** oleh audit lanjutan ini dan sudah dipublish sebelumnya. Fitur yang tidak bisa dibuktikan otomatis ditandai **belum terverifikasi** dengan langkah manual di [`docs/matriks-fungsi.md`](matriks-fungsi.md).
 
-> Pembaruan 2026-11-30: `firestore.rules` sudah dipublish ke Firebase tanpa error setelah `var` diganti `let` (`rules_version = '2'`). Pernyataan "belum dipublish" di bagian bawah mencatat kondisi saat laporan ini dibuat.
+> Pembaruan 2026-11-30: `firestore.rules` sudah dipublish ke Firebase tanpa error setelah `var` diganti `let` (`rules_version = '2'`). Audit UI G6–G9 tidak menyentuh rules, jadi **tidak ada aturan Firestore yang perlu di-update secara manual**. Pernyataan "belum dipublish" di bagian bawah mencatat kondisi saat laporan awal dibuat.
 
 ---
 
@@ -17,7 +17,7 @@ Tanggal verifikasi: 2026-11-29. Semua angka di bawah berasal dari keluaran perin
 | **T2** Filter blokir Susun membuang kata sah | `w.indexOf(BLOCK[i]) >= 0` mencocokkan substring; `tai` menggugurkan `pantai`, `lantai`, `rantai`; 5 dari 123 kata umum hilang | Pencocokan **kata utuh**; dua daftar blokir terpisah (`blokir.valid` untuk validasi pemain, `blokir.kunci` untuk kata kunci rak); `js/data/susun-words.js` dibangun ulang | **43.966 → 44.138 kata (+172)**; **408** kata kunci 6–8 huruf; median rak 87 kata / skor 780 (target 35–90 dan 600–1.800); 30 contoh di [`docs/laporan-susun-kata.md`](laporan-susun-kata.md) |
 | **T3** Beban JavaScript awal 3,68 MB | 41 skrip dimuat sekaligus, **3.859.169 byte** | Pemuat malas `GH.loader.load(urlList)` + `R.setPrepare`; bank G2/G3, core/data, dan seluruh G6–G9 dimuat saat rute dibuka; G1/G4/G5 tetap eager sesuai keputusan; versi cache disatukan | **28 skrip / 776.969 byte (0,74 MiB)** — 79,9% lebih kecil, jauh di bawah batas 1.258.291 byte; 15 pemeriksaan rute lulus, 0 error/warning |
 | **T4** Rekor mudah dipalsukan, kunci harian tidak seragam | Validator rekor G6–G8 longgar; Refleks memakai kunci tanggal polos | `validRefleksRecord`, `validKataRecord`, `validSusunRecord` + helper mode di `firestore.rules`; payload `js/core/cloud.js` diselaraskan; kunci `refleks-`, `kata-`, `susun-`; `S.getDaily` menerima kunci lama Refleks | Rules **1.168 baris, 46 fungsi, 41 `match`, 141 `allow`**; **31/31** kasus batas lulus; emulator **belum terverifikasi** |
-| **T5** Kebersihan proyek | Versi cache campur 33/36/37; `driver-run.log` dan `tools/test-memo-browser-report.json` masih ada; README usang | Versi `?v=40` di `index.html` dan `?v=stub-1796047600005` di harness, loader memakai `window.GH_LOAD_VERSION`; dua berkas dihapus dan dikecualikan (`*.log`, pola report); README diperbarui | `Test-Path` kedua berkas = `False`; semua skrip/stylesheet memakai satu angka build |
+| **T5** Kebersihan proyek | Versi cache campur 33/36/37; `driver-run.log` dan `tools/test-memo-browser-report.json` masih ada; README usang | Versi disatukan, loader memakai `window.GH_LOAD_VERSION`; dua berkas dihapus dan dikecualikan (`*.log`, pola report); README diperbarui. Audit 2026-11-30 menaikkan versi bersama ke `?v=41`, `GH_LOAD_VERSION = '41'`, dan `?v=stub-1796047600006` | `Test-Path` kedua berkas = `False`; semua skrip/stylesheet memakai satu angka build per halaman |
 
 ### T1 — rincian
 
@@ -63,7 +63,7 @@ Skenario emulator dan penjelasan tiap batas ada di [`docs/firebase-security-rule
 
 ### T5 — rincian
 
-`driver-run.log` dan `tools/test-memo-browser-report.json` sudah dihapus; `.gitignore` memuat `*.log` dan pola report tersebut. `README.md` kini mencantumkan daftar game, daftar lengkap runner Node dan tiga runner browser, penyimpanan Firestore-only, loader malas, dan status rules belum dipublish.
+`driver-run.log` dan `tools/test-memo-browser-report.json` sudah dihapus; `.gitignore` memuat `*.log` dan pola report tersebut. `README.md` kini mencantumkan daftar game, daftar lengkap runner Node dan tiga runner browser, penyimpanan Firestore-only, loader malas, dan status rules yang sudah dipublish.
 
 ---
 
@@ -71,17 +71,28 @@ Skenario emulator dan penjelasan tiap batas ada di [`docs/firebase-security-rule
 
 | Game | Sebelum | Sesudah | Bukti |
 |---|---|---|---|
-| Refleks | Toggle buta warna/getar memanggil `renderHome()`, menggugurkan sesi/duel yang sedang berjalan | Hanya `aria-pressed` dan kelas yang diperbarui | [`docs/matriks-fungsi.md`](matriks-fungsi.md) G6; B1 #1, #2, #11, #12 |
+| Refleks | Toggle buta warna/getar tidak memiliki `aria-pressed` awal dan handler memanggil `renderHome()`, menggugurkan sesi/duel yang sedang berjalan | Header memuat `aria-pressed` sejak awal; handler hanya mengubah `aria-pressed` dan kelas, tanpa menggambar ulang layar | [`docs/matriks-fungsi.md`](matriks-fungsi.md) G6; B1 #1, #2, #11, #12 dan tabel toggle |
 | Refleks | Kalibrasi ketukan ke-8 hanya toast, `guard` tetap aktif | Layar "Kalibrasi selesai · Offset … ms" + `setGuard(false)` + ulang/kembali | B1 #3, #14 |
 | Refleks | Kotak T4 tidak bisa difokus via keyboard | `tabindex=0` dan handler Enter/Spasi pada kotak | Matriks G6 (baris T4); uji manual masih tertunda |
+| Refleks | Keluar room/rematch menghentikan sesi, tetapi listener tidak dipasang ulang dan room bisa auto-rejoin | `stopSession()` diikuti `bindHost()` dan `renderDuelHome({ skipAutoJoin: true })` | Matriks G6 (baris hasil duel); siklus dua klien tetap belum terverifikasi |
+| Refleks | Target/decoy T2 bisa keluar dari area pada lebar kecil | Posisi dibatasi `clamp(pad, pct, calc(100% - pad))` mengikuti diameter target | `js/game-refleks.js` `posT2()`; B1 24 viewport |
 | Kata | Guard tidak memblokir Ctrl/Cmd/Alt; Enter di `#kaKode`/`#kaUsul` tidak ditangani; kalah di harian tidak menandai hari | Guard memblokir modifier; Enter ditangani; `S.markDaily` dipanggil baik menang maupun kalah (streak tetap hanya hari menang) | Matriks G7; B1 #1 |
 | Kata | Pengirim bisa mengirim lebih dari 2 usul per giliran | Dibatasi 2 usul per giliran | Matriks G7 (baris Co-op) |
+| Kata | Tombol `← Beranda game` hanya kembali ke beranda game dan menyisakan `?code=` di URL | `UI.gameHeader()` memakai `data-game-back → R.go('hub')`; URL dibersihkan saat ke beranda game | B1 tabel "Tombol kembali ke hub" — LULUS |
+| Kata | Chip Mode Sulit, buta warna, keyboard, dan Diam menggambar ulang seluruh beranda | `setChip()` memperbarui teks/`aria-pressed`/kelas in-place | B1 #8, #10, #11 dan tabel toggle — posisi stabil |
+| Kata | Sepuluh tombol keyboard dipaksa satu baris sehingga mengecil ≈26 px di lebar 320 px | `.ka-keyrow` membungkus dengan tombol minimal 44 px | `css/kata.css`; B1 24 viewport — 0 overflow |
 | Susun | Drop ubin diterima walau dilepas di luar entry; `dragend` tidak membersihkan state | Drop hanya di dalam entry; `dragend` membersihkan state | Matriks G8 (baris seret) |
 | Susun | Statistik tidak memuat `susun:race`; `racePlayed`/`coopPlayed` tidak dihitung; placeholder kode 8 huruf; Joker Race tidak mereset `ready`; Enter di `#suKode` tidak ditangani; hasil Race tanpa "Usul kata" | Semua diperbaiki; placeholder 5 huruf; Joker mereset kesiapan kedua kursi | B1 #7; matriks G8 |
+| Susun | Tombol `← Beranda` hanya menuju beranda game | `UI.gameHeader()` + `data-game-back → R.go('hub')`; URL `#/susun` dipulihkan | B1 tabel "Tombol kembali ke hub" — LULUS |
+| Susun | Ukuran rak serta toggle getar/buta warna menggambar ulang rak | Hanya `aria-pressed` yang diubah; `syncColorBlind()` memperbarui kelas; rak memakai grid `auto-fit` dan kontrol sticky | B1 #8–#12, tabel toggle, dan 24 viewport |
 | Susun | Tidak ada jeda solo | Tetap **Belum ada** — butuh keputusan pemilik karena mengubah aturan waktu | Matriks §6–7 |
-| Piksel | Tombol Gas Manual yang baru ditambahkan memanggil `renderHome()` yang tidak ada di IIFE → `ReferenceError`; toggle tidak merespons | Memakai `paint(homeHtml())`; teks berubah menjadi "Gas Manual: aktif/mati" | B1 Piksel #4 — 0 error console |
+| Piksel | Tombol Gas Manual memanggil `renderHome()` yang tidak ada di IIFE → `ReferenceError` | `aria-pressed` dan teks diperbarui in-place tanpa `paint()` | B1 #4 dan tabel toggle — mati→aktif→mati, 0 error |
+| Piksel | Tombol `← Beranda` hanya menuju pemilih sirkuit | `UI.gameHeader()` + `data-game-back → R.go('hub')`; URL `#/piksel` dipulihkan | B1 tabel "Tombol kembali ke hub" — LULUS |
+| Piksel | Kanvas tidak mengikuti ukuran stage, kontrol tidak membungkus, tinggi memakai satuan tetap | `100dvh`, stage dibatasi, kanvas 100% dalam stage, kontrol wrap | B1 24 viewport — 0 overflow |
+| Piksel | Belum ada kunci landscape/overlay portrait seperti G5 | `requestLandscape()`/`releaseLandscape()` + overlay `[data-pk-rotate]` saat kunci tidak tersedia | B1 orientasi — portrait `grid`, landscape `none`, 0 log; perangkat nyata tetap belum terverifikasi |
+| G6–G9 | Teks tombol berkedip/bergeser saat ditekan; safe-area belum seragam | Status `:active`/`:focus-visible` tanpa pergeseran tata letak, `prefers-reduced-motion` dipertahankan, safe-area kiri/kanan pada `.game-wrap` dan backdrop modal | B1 60 tombol + 24 viewport — 0 error/warning |
 
-B1 = [`docs/bukti-fitur-g6g9.md`](bukti-fitur-g6g9.md): 60 tombol beranda diklik satu per satu dari halaman yang baru dimuat, plus 4 alur singkat, 0 error/warning console. Runner memakai CDP `Emulation.setFocusEmulationEnabled` karena tab headless yang tidak fokus ditandai `document.hidden = true` sehingga `requestAnimationFrame` tidak berjalan; ini **bukan** pengganti sementara `requestAnimationFrame`, melainkan pengaturan fokus browser. Baris yang bergantung pada waktu nyata tetap ditandai belum terverifikasi di matriks.
+B1 = [`docs/bukti-fitur-g6g9.md`](bukti-fitur-g6g9.md): 60 tombol beranda diklik satu per satu dari halaman yang baru dimuat, 4 alur singkat, 4 navigasi kembali ke hub, 4 toggle dua kali tanpa pergeseran posisi, 24 kombinasi viewport, dan 2 orientasi Piksel; 0 error/warning console. Runner memakai CDP `Emulation.setFocusEmulationEnabled` karena tab headless yang tidak fokus ditandai `document.hidden = true` sehingga `requestAnimationFrame` tidak berjalan; ini **bukan** pengganti sementara `requestAnimationFrame`, melainkan pengaturan fokus browser. Baris yang bergantung pada waktu nyata tetap ditandai belum terverifikasi di matriks.
 
 ---
 
@@ -89,7 +100,9 @@ B1 = [`docs/bukti-fitur-g6g9.md`](bukti-fitur-g6g9.md): 60 tombol beranda diklik
 
 **Ditambahkan:** `js/core/loader.js`, `tools/build-kata-words.js`, `tools/measure-initial-js.js`, `tools/test-rules-boundaries.js`, `tools/test-lazy-routes.js`, `tools/test-regresi-g1g5.js`, `tools/test-fitur-g6g9.js`, `docs/rencana-perbaikan-game-6-9.md`, `docs/matriks-fungsi.md`, `docs/bukti-t3-rute.md`, `docs/bukti-regresi-g1g5.md`, `docs/bukti-fitur-g6g9.md`, `docs/bukti-uji-node.md`, laporan ini.
 
-**Diubah:** `README.md`, `index.html`, `harness-g1g3.html`, `css/components.css`, `js/app.js`, `js/core/{router,store,cloud}.js`, `js/data/{words,kata-core,susun-words}.js`, `js/game-{refleks,kata,susun,piksel}.js`, `tools/{build-susun-words,validate-susun-words,validate-words}.js`, `docs/firebase-security-rules.md`, `docs/laporan-kata.md`, `docs/laporan-susun-kata.md`, **`firestore.rules` (modified, belum dipublish)**.
+**Diubah pada fase T1–T5:** `README.md`, `index.html`, `harness-g1g3.html`, `css/components.css`, `js/app.js`, `js/core/{router,store,cloud}.js`, `js/data/{words,kata-core,susun-words}.js`, `js/game-{refleks,kata,susun,piksel}.js`, `tools/{build-susun-words,validate-susun-words,validate-words}.js`, `docs/firebase-security-rules.md`, `docs/laporan-kata.md`, `docs/laporan-susun-kata.md`, **`firestore.rules` (diubah pada fase T4 dan sudah dipublish 2026-11-30)**.
+
+**Diubah pada audit lanjutan 2026-11-30:** `AGENTS.md`, `README.md`, `harness-g1g3.html`, `index.html`, `js/core/loader.js`, `js/game-{refleks,kata,susun,piksel}.js`, `css/{base,components,kata,piksel,quiz,refleks,susun}.css`, `tools/test-fitur-g6g9.js`, `docs/{bukti-fitur-g6g9,bukti-regresi-g1g5,bukti-t3-rute,bukti-uji-node,matriks-fungsi}.md`, dan laporan ini. **`firestore.rules` tidak diubah** oleh audit lanjutan ini.
 
 **Dihapus:** `driver-run.log`, `tools/test-memo-browser-report.json`.
 
@@ -102,8 +115,8 @@ B1 = [`docs/bukti-fitur-g6g9.md`](bukti-fitur-g6g9.md): 60 tombol beranda diklik
 | Node | 22 runner: `validate-rules`, `test-rules-boundaries`, `validate-words`, `validate-susun-words`, `simulate-racks`, `test-kata-core`, `test-refleks-core`, `test-susun-core`, `test-piksel-core`, `test-piksel-tracks`, `measure-initial-js`, `test-memo-core`, `test-memo-cloud-stub`, 9× `test-ns-*` | **22/22 exit 0**; `validate-rules` 1.168 baris/46 fungsi/41 match/141 allow; batas 31/31; `kata-core` 43/43; `susun-core` 23/23; `piksel-core` 13/13; `piksel-tracks` 12/12; JS awal 776.969 byte | [`docs/bukti-uji-node.md`](bukti-uji-node.md) |
 | Browser — rute | `node tools/test-lazy-routes.js` | 15 pemeriksaan lulus; 0 error/warning | [`docs/bukti-t3-rute.md`](bukti-t3-rute.md) |
 | Browser — G1–G5 | `node tools/test-regresi-g1g5.js` | Perkalian 10/10; Pengetahuan Dasar 1 sesi; Perkalian Lanjutan 10/10; Memo 1 ronde; Nusantara kalah dipaksa; 0 error/warning | [`docs/bukti-regresi-g1g5.md`](bukti-regresi-g1g5.md) |
-| Browser — G6–G9 | `node tools/test-fitur-g6g9.js` | Tombol gagal **0**, alur gagal **0**; Refleks 5 tap → hasil "Rata-rata … ms" (contoh 192 ms); Kata entry `ABADI` → 6 baris penilaian; Susun kata `ACC` → "ACC +7"; Piksel jeda/F2/ekspor/hasil lolos | [`docs/bukti-fitur-g6g9.md`](bukti-fitur-g6g9.md) |
-| `node --check` | 7 berkas JS yang diubah | Lolos | — |
+| Browser — G6–G9 | `node tools/test-fitur-g6g9.js` | `total gagal=0` untuk tombol, alur, kembali ke hub, toggle, viewport, dan orientasi; 60 tombol beranda, 4 alur, 4 navigasi hub, 4 toggle, 24 viewport, 2 orientasi; 0 error/warning console. Runner memuat ulang halaman per viewport sehingga memakan waktu lebih dari 5 menit | [`docs/bukti-fitur-g6g9.md`](bukti-fitur-g6g9.md) |
+| `node --check` | Berkas JS yang diubah pada audit lanjutan (`js/game-refleks.js`, `js/game-piksel.js`, `tools/test-fitur-g6g9.js`) | Lolos | — |
 
 Catatan: `tools/test-memo-browser.js` sengaja tidak dimasukkan dalam loop karena dikenal menggantung; depot sudah memiliki bukti regresi Memo lewat `test-regresi-g1g5.js` dan `test-memo-core.js`. Runner browser kini membersihkan profil Edge sementara di `finally` (`fs.rmSync`) — sebelumnya profil leftover mencapai ratusan MB dan memenuhi disk saat pengujian berulang.
 
@@ -127,7 +140,7 @@ Lengkap dengan alasan dan langkah uji manual ada di [`docs/matriks-fungsi.md`](m
 3. **Input fisik/sentuh** — keyboard G7 (huruf, Backspace, Enter, Ctrl+R), keyboard G9 (W/A/S/D/panah/Spasi/Shift/R/P/F2/Esc), tombol sentuh G9, drag ubin G8, Enter di `#suKode`. Langkah: perangkat/keyboard nyata sesuai baris matriks.
 4. **Uji produktif/stub** — mode tamu menolak duel online tanpa menulis dokumen; rekor tersimpan di Firestore untuk user terdaftar dan hilang saat refresh untuk tamu; filter kategori hub; stat "games played / 9"; panel aktivitas; dialog panduan; gagal muat skrip → `Coba lagi`. Langkah ada di baris masing-masing.
 5. **Firebase Emulator** — tidak tersedia di lingkungan ini (`java` absent; `npm`/`npx` diblokir ExecutionPolicy PowerShell). 31 kasus `test-rules-boundaries.js` memakai penerjemah subset Rules, **bukan emulator**. Langkah: pasang JDK 11+ dan Firebase CLI, jalankan `firebase emulators:start --only firestore`, lalu skenario di `docs/firebase-security-rules.md` §5.
-6. **Publish `firestore.rules`** — sengaja tidak dilakukan.
+6. **Publish `firestore.rules`** — sudah dipublish ke Firebase pada 2026-11-30 dengan perintah eksplisit pemilik. Audit UI G6–G9 tidak mengubah rules, jadi tidak ada pembaruan manual yang diperlukan.
 
 ### 5.3 Perlu keputusan pemilik
 
@@ -137,7 +150,7 @@ Lengkap dengan alasan dan langkah uji manual ada di [`docs/matriks-fungsi.md`](m
 | Pemindai Kata G7 sebagai petunjuk nyata | Sekarang hanya toast; mengungkap kandidat kata mengubah aturan Ekspedisi. |
 | Jeda solo Susun | Menambah tombol jeda mengubah aturan waktu 90/120 detik. |
 | Fase lanjut Piksel (sprite stacking, ghost, slipstream, garasi, AI, cuaca, multiplayer) | Eksplisit di luar lingkup; menunggu penilaian rasa kemudi A1. |
-| Publishing `firestore.rules` | Perubahan sudah diuji lokal, tetapi publikasi perlu tinjauan + emulator + perintah eksplisit pemilik. |
+| Publishing `firestore.rules` | Sudah dipublish 2026-11-30 dengan perintah eksplisit pemilik. Audit lanjutan tidak mengubah rules; tidak ada tindakan manual. |
 
 ### 5.4 Belum ada (tidak dibangun diam-diam)
 
@@ -172,4 +185,4 @@ Daftar lengkap 22 perintah Node dan tiga perintah browser ada di README bagian "
 - Tidak ada bukti otomatis untuk alur dua klien; matriks menandainya **belum terverifikasi** dan tidak menyatakannya berfungsi.
 - Tidak ada pengujian Firebase Emulator; rules sudah dipublish ke Firebase pada 2026-11-30 tanpa error.
 - Kualitas ejaan/makna kata tetap perlu pemeriksaan manusia meskipun validator lulus.
-- Perubahan setelah `a105485` sudah di-commit dan di-push ke `gemigemi`; `firestore.rules` ikut ter-commit di `89903a6` setelah perbaikan sintaks.
+- Perubahan audit 2026-11-30 dikirim ke `gemigemi main`; `firestore.rules` ikut ter-commit di `89903a6` setelah perbaikan sintaks dan tidak disentuh oleh audit UI G6–G9.

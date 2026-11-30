@@ -100,18 +100,23 @@
   }
 
   function content() { return $('[data-su-content]'); }
+  function syncColorBlind() {
+    var shellEl = $('.su-shell', host);
+    if (shellEl) shellEl.classList.toggle('is-colorblind', !!prefs().colorBlind);
+  }
   function paint(html) {
     var box = content();
     if (!box) return;
     box.innerHTML = html;
-    var shellEl = $('.su-shell', host);
-    if (shellEl) shellEl.classList.toggle('is-colorblind', !!prefs().colorBlind);
+    syncColorBlind();
   }
   function shell(inner) {
-    return '<header class="su-head">' +
-      '<span class="su-head__tag">GAME 08 · SUSUN KATA</span>' +
-      '<button class="text-btn" type="button" data-su="home">← Beranda</button>' +
-      '</header>' + inner;
+    return UI.gameHeader({
+      glyph: '🧩',
+      title: 'Susun Kata',
+      subtitle: 'Game 08 · susun huruf jadi kata',
+      backLabel: 'Hub'
+    }) + inner;
   }
 
   function freshState() {
@@ -274,6 +279,7 @@
     state.playing = false;
     clearTimers();
     setGuard(false);
+    try { history.replaceState(null, '', '#/susun'); } catch (e) { /* abaikan */ }
     var st = stats();
     var hariIni = C.wibDateKey();
     var harian = (st.harian || {})[hariIni];
@@ -989,6 +995,10 @@
 
   /* ---------------- Event ---------------- */
   function onClick(e) {
+    var back = e.target.closest ? e.target.closest('[data-game-back]') : null;
+    if (back && host.contains(back)) { e.preventDefault(); R.go('hub'); return; }
+    var sound = e.target.closest ? e.target.closest('[data-sound-toggle]') : null;
+    if (sound && host.contains(sound)) { e.preventDefault(); if (UI.toggleSound) UI.toggleSound(); return; }
     var btn = e.target.closest ? e.target.closest('[data-su]') : null;
     if (!btn || btn.disabled) return;
     var action = btn.dataset.su;
@@ -1008,14 +1018,18 @@
     if (action === 'ukuran') {
       state.ukuran = clamp(value, 6, 8);
       putPrefs({ ukuran: state.ukuran });
-      renderHome();
+      Array.prototype.forEach.call(document.querySelectorAll('[data-su="ukuran"]'), function (el) {
+        el.setAttribute('aria-pressed', String(Number(el.dataset.v) === state.ukuran));
+      });
       return;
     }
     if (action === 'toggle') {
       var patch = {};
-      patch[value] = !prefs()[value];
+      var next = !prefs()[value];
+      patch[value] = next;
       putPrefs(patch);
-      renderHome();
+      btn.setAttribute('aria-pressed', String(next));
+      if (value === 'colorBlind') syncColorBlind();
       return;
     }
     if (action === 'tile') { tambahHuruf(state.rack.huruf[num(value, 0)], num(value, 0)); return; }

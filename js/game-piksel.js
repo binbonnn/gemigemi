@@ -10,12 +10,16 @@
     var U = GH.util;
     var S = GH.store;
     var R = GH.router;
+    var UI = GH.ui;
     var K = GH.pikselConfig;
     var C = GH.pikselCore;
     var T = GH.pikselTracks;
+    if (!U || !S || !R || !UI || !K || !C || !T) return;
     var API = GH.piksel = {};
 
     var LAP_TOTAL = 3;
+    var rotateDismissed = false;
+    var orientationLockPending = false;
     var host = null;
     var cleanups = [];
     var raf = 0;
@@ -70,12 +74,41 @@
         else R.clearGuard();
     }
 
+    /** Kunci landscape hanya saat balapan G9 aktif, mengikuti pola Nusantara. */
+    function requestLandscape() {
+        var so = window.screen && window.screen.orientation;
+        if (!so || typeof so.lock !== 'function') return false;
+        if (so.type && /^landscape/.test(so.type)) return true;
+        if (orientationLockPending) return true;
+        orientationLockPending = true;
+        try {
+            var p = so.lock('landscape');
+            var selesai = function () { orientationLockPending = false; };
+            if (p && typeof p.then === 'function') p.then(selesai, selesai);
+            else selesai();
+        } catch (e) {
+            orientationLockPending = false;
+        }
+        return true;
+    }
+
+    function releaseLandscape() {
+        var so = window.screen && window.screen.orientation;
+        if (!so || typeof so.unlock !== 'function') return;
+        try {
+            var p = so.unlock();
+            if (p && typeof p.catch === 'function') p.catch(function () { /* abaikan */ });
+        } catch (e) { /* Orientasi tidak dikunci; abaikan. */ }
+    }
+
     function shell(inner) {
         return '<div class="pk-shell">' +
-            '<header class="pk-head">' +
-            '<span class="pk-head__tag">GAME 09 · PIKSEL PRIX</span>' +
-            '<button class="text-btn" type="button" data-pk="home">← Beranda</button>' +
-            '</header>' +
+            UI.gameHeader({
+                glyph: '🏎',
+                title: 'Piksel Prix',
+                subtitle: 'Game 09 · balapan piksel',
+                backLabel: 'Hub'
+            }) +
             '<div class="pk-content" data-pk-content>' + inner + '</div>' +
             debugHtml() +
             '</div>';
@@ -211,7 +244,7 @@
             '<b>A/D</b> atau <b>←/→</b> belok · <b>Spasi</b> drift · <b>Shift</b> nitro · ' +
             '<b>R</b> reset · <b>P</b> jeda · <b>F2</b> setelan.</p>' +
             '<p class="small muted">Di layar sentuh: belok di kiri, Rem/Drift/Nitro di kanan. ' +
-            'Gas otomatis ' + (p.gasManual ? 'mati (Gas Manual aktif)' : 'aktif') + '.</p></article>' +
+            'Gas otomatis <span data-pk-gas-info>' + (p.gasManual ? 'mati (Gas Manual aktif)' : 'aktif') + '</span>.</p></article>' +
             '<article class="pk-info"><h2>Titik awal L4.1</h2><p>Puncak <b>' + cfg.fisika.kecepatanPuncak + ' px/s</b>, ' +
             'akselerasi <b>' + cfg.fisika.akselerasi + ' px/s²</b>, rem <b>' + cfg.fisika.rem + ' px/s²</b>. ' +
             'Target A1: 90% puncak ≈1,8 detik dan berhenti ≈0,8 detik.</p>' +
@@ -260,6 +293,17 @@
             '</div></div>' +
             '<p class="pk-hint small muted">Kamera mengikuti mobil. Lewati checkpoint berurutan untuk menghitung lap; ' +
             'R mengembalikan mobil ke garis terdekat dengan penalti 3 detik.</p>' +
+            // Overlay di luar stage supaya teks tetap terbaca di portrait.
+            '<div class="pk-rotate' + (rotateDismissed ? ' is-dismissed' : '') + '" data-pk-rotate>' +
+            '<div class="pk-rotate__card" role="alertdialog" aria-modal="false" ' +
+            'aria-labelledby="pkRotateTitle" aria-describedby="pkRotateDesc">' +
+            '<span class="pk-rotate__icon" aria-hidden="true">▭↻</span>' +
+            '<strong id="pkRotateTitle">Gunakan landscape</strong>' +
+            '<p id="pkRotateDesc">Putar perangkat secara melintang agar sirkuit dan tombol kemudi tampil maksimal.</p>' +
+            '<div class="pk-rotate__actions">' +
+            '<button class="btn btn--primary" type="button" data-pk="orient" data-pk-orient>↻ Aktifkan landscape</button>' +
+            '<button class="btn" type="button" data-pk="rotate-dismiss" data-pk-rotate-dismiss>Tetap lanjutkan</button>' +
+            '</div></div></div>' +
             '</div>';
     }
 
@@ -321,11 +365,10 @@
         state.res = res;
         canvas.width = res.lebar;
         canvas.height = res.tinggi;
-        var maxSkala = Math.min((stage.clientWidth || res.lebar) / res.lebar,
-            (stage.clientHeight || res.tinggi) / res.tinggi);
-        var skala = Math.max(1, Math.floor(maxSkala || 1));
-        canvas.style.width = (res.lebar * skala) + 'px';
-        canvas.style.height = (res.tinggi * skala) + 'px';
+        // CSS yang mengatur ukuran tampilan: kanvas selalu pas di stage
+        // tanpa terpotong, termasuk pada layar 320 px.
+        canvas.style.width = '100%';
+        canvas.style.height = '100%';
     }
 
     function gateBerikutnyaDari(s) {
@@ -386,6 +429,7 @@
         paint(driveHtml());
         fitCanvas();
         setGuard(true);
+        requestLandscape();
         startLoop();
         var canvas = $('[data-pk-canvas]');
         if (canvas && canvas.focus) {
@@ -439,6 +483,7 @@
         state.layar = 'result';
         state.jeda = false;
         setGuard(false);
+        releaseLandscape();
         paint(hasilHtml());
     }
 
@@ -447,6 +492,8 @@
         state.layar = 'home';
         state.jeda = false;
         setGuard(false);
+        releaseLandscape();
+        try { history.replaceState(null, '', '#/piksel'); } catch (e) { /* abaikan */ }
         paint(homeHtml());
     }
 
@@ -778,12 +825,8 @@
                     if (canvas) {
                         canvas.width = state.res.lebar;
                         canvas.height = state.res.tinggi;
-                        var stage = $('[data-pk-stage]');
-                        var skala = Math.max(1, Math.floor(Math.min(
-                            ((stage && stage.clientWidth) || state.res.lebar) / state.res.lebar,
-                            ((stage && stage.clientHeight) || state.res.tinggi) / state.res.tinggi)));
-                        canvas.style.width = (state.res.lebar * skala) + 'px';
-                        canvas.style.height = (state.res.tinggi * skala) + 'px';
+                        canvas.style.width = '100%';
+                        canvas.style.height = '100%';
                     }
                     W.rendah = 0;
                     statusDebug('FPS rendah: resolusi diturunkan ke 320×180.');
@@ -797,6 +840,10 @@
 
     function bind() {
         on(host, 'click', function (e) {
+            var back = e.target.closest ? e.target.closest('[data-game-back]') : null;
+            if (back && host.contains(back)) { e.preventDefault(); R.go('hub'); return; }
+            var sound = e.target.closest ? e.target.closest('[data-sound-toggle]') : null;
+            if (sound && host.contains(sound)) { e.preventDefault(); if (UI.toggleSound) UI.toggleSound(); return; }
             var el = e.target.closest ? e.target.closest('[data-pk]') : null;
             if (!el || !host.contains(el)) return;
             var act = el.dataset.pk;
@@ -805,8 +852,18 @@
             else if (act === 'latihan') startDrive('latihan');
             else if (act === 'pilih') pilihSirkuit(el.dataset.track);
             else if (act === 'gas-manual') {
-                putPrefs({ gasManual: !prefs().gasManual });
-                paint(homeHtml());
+                var gas = !prefs().gasManual;
+                putPrefs({ gasManual: gas });
+                el.setAttribute('aria-pressed', String(gas));
+                el.textContent = 'Gas Manual: ' + (gas ? 'aktif' : 'mati');
+                var info = $('[data-pk-gas-info]');
+                if (info) info.textContent = gas ? 'mati (Gas Manual aktif)' : 'aktif';
+            }
+            else if (act === 'orient') requestLandscape();
+            else if (act === 'rotate-dismiss') {
+                rotateDismissed = true;
+                var overlay = $('[data-pk-rotate]');
+                if (overlay) overlay.classList.add('is-dismissed');
             }
             else if (act === 'home') gotoHome();
             else if (act === 'selesai') selesaiBalapan(false);
@@ -919,6 +976,7 @@
             },
             cleanup: function () {
                 stopLoop();
+                releaseLandscape();
                 cleanups.forEach(function (fn) { fn(); });
                 cleanups = [];
                 state = null;

@@ -65,10 +65,10 @@
   transition: transform var(--dur-2) var(--ease-out), border-color var(--dur-2), box-shadow var(--dur-2);
 }
 .rf-mode:hover, .rf-mode:focus-visible {
-  transform: translateY(-2px);
   border-color: var(--rf-cyan);
   box-shadow: 0 12px 34px rgba(52, 229, 208, 0.14);
 }
+.rf-mode:active { transform: scale(0.985); }
 .rf-mode__glyph {
   display: grid; place-items: center;
   flex: 0 0 52px; width: 52px; height: 52px;
@@ -282,7 +282,8 @@
   border: 1px solid var(--rf-line); border-radius: var(--r-md);
   background: rgba(52,229,208,0.07);
 }
-.rf-card:hover, .rf-card:focus-visible { border-color: var(--rf-cyan); transform: translateY(-2px); }
+.rf-card:hover, .rf-card:focus-visible { border-color: var(--rf-cyan); }
+.rf-card:active { transform: scale(0.985); }
 .rf-card.is-picked { border-color: var(--rf-amber); box-shadow: inset 0 0 0 1px var(--rf-amber); }
 .rf-card > span { font-size: 1.6rem; color: var(--rf-cyan); }
 .rf-card small { color: var(--muted); font-size: 0.74rem; line-height: 1.35; }

@@ -97,10 +97,10 @@ body[data-route="kata"] {
   transition: transform var(--dur-2) var(--ease-out), border-color var(--dur-2), background var(--dur-2);
 }
 .ka-mode:hover, .ka-mode:focus-visible {
-  transform: translateY(-2px);
   border-color: color-mix(in srgb, var(--ka-mode-accent) 60%, transparent);
   background: rgba(14, 36, 51, 0.96);
 }
+.ka-mode:active { transform: scale(0.985); }
 .ka-mode__icon {
   grid-row: span 2;
   display: grid;
@@ -284,10 +284,10 @@ body[data-route="kata"] {
 .ka-entry__word { font-family: var(--font-mono); font-weight: 800; letter-spacing: 0.24em; color: var(--g7); }
 .ka-entry__hint { font-size: 0.7rem; color: var(--muted); text-align: right; }
 .ka-keyboard { display: grid; gap: 6px; max-width: 620px; margin: 0 auto; }
-.ka-keyrow { display: flex; justify-content: center; gap: 5px; flex-wrap: nowrap; }
+.ka-keyrow { display: flex; justify-content: center; gap: 5px; flex-wrap: wrap; }
 .ka-key {
-  flex: 1 1 0;
-  min-width: 0;
+  flex: 1 1 44px;
+  min-width: 44px;
   min-height: 44px;
   border: 1px solid var(--line);
   border-radius: 7px;
@@ -429,9 +429,9 @@ body[data-route="kata"] {
 
 /* ---------- Responsif & aksesibilitas ---------- */
 @media (max-width: 520px) {
-  .ka-key { min-height: 40px; font-size: 0.7rem; border-radius: 5px; }
+  .ka-key { flex-basis: 44px; min-width: 44px; min-height: 44px; font-size: 0.7rem; border-radius: 5px; }
   .ka-key--action { font-size: 0.58rem; }
-  .ka-keyrow { gap: 3px; }
+  .ka-keyrow { gap: 4px; }
   .ka-board { gap: 4px; }
   .ka-row { gap: 4px; }
   .ka-tile { width: clamp(34px, 10.5vw, 44px); border-radius: 6px; }
