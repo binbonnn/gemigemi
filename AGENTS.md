@@ -1,0 +1,155 @@
+# AGENTS.md
+
+## 1. Ringkasan proyek
+
+Situs statis gemigemi berisi sembilan game: G1–G3 kuis, G4 Memo Mayhem, G5 Nusantara Sirna, G6 Duel Refleks, G7 Tebak Kata Angkasa, G8 Susun Kata, G9 Piksel Prix.
+Tumpukannya HTML, CSS, JavaScript klasik ber-IIFE dengan namespace `window.GH`, Firebase SDK compat dari CDN, dan Firestore sebagai satu-satunya penyimpanan user.
+Tidak ada `package.json`, build step, ES modules, atau dependensi npm baru. Server lokal: `node tools/serve-static.js [port]`.
+Nama repo sudah `gemigemi`, tetapi `index.html`, `README.md`, dan komentar kode masih memakai "Game Hub"; penamaan belum diganti.
+
+## 2. Perintah
+
+Jalankan semua perintah dari akar repo. Server lokal di terminal terpisah; nilai bawaan port adalah `8123` (`tools/serve-static.js:8`).
+
+```powershell
+node tools/serve-static.js 4173
+```
+
+Uji Node (exit 0 saat verifikasi terakhir):
+
+```powershell
+node tools/validate-rules.js
+node tools/test-rules-boundaries.js
+node tools/validate-words.js
+node tools/validate-susun-words.js
+node tools/simulate-racks.js
+node tools/test-kata-core.js
+node tools/test-refleks-core.js
+node tools/test-susun-core.js
+node tools/test-piksel-core.js
+node tools/test-piksel-tracks.js
+node tools/measure-initial-js.js
+node tools/test-memo-core.js
+node tools/test-memo-cloud-stub.js
+node tools/test-ns-core.js
+node tools/test-ns-boss.js
+node tools/test-ns-cloud-stub.js
+node tools/test-ns-data.js
+node tools/test-ns-fx.js
+node tools/test-ns-id.js
+node tools/test-ns-match.js
+node tools/test-ns-schema.js
+node tools/test-ns-upgrade.js
+```
+
+Uji browser (butuh server di `http://127.0.0.1:4173/` dan Edge/Chrome):
+
+```powershell
+node tools/test-lazy-routes.js
+node tools/test-regresi-g1g5.js
+node tools/test-fitur-g6g9.js
+node tools/test-memo-browser.js
+```
+
+Ketika dijalankan pada 2026-11-30: tiga runner pertama lulus; `test-memo-browser.js` tidak selesai dalam 90 detik dan dihentikan (bagian 10). Keempat skrip menulis jalur Edge secara keras ke `C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe`, jadi belum lintas platform.
+
+Hasil `node tools/measure-initial-js.js`: 28 skrip awal, 776.969 byte (0,74 MiB), batas 1.258.291 byte.
+
+## 3. Peta repo
+
+| Jalur | Fungsi |
+|---|---|
+| `index.html` | Kartu, view, filter, stylesheet, skrip awal, `?v=40` |
+| `harness-g1g3.html` | Stub Firestore/Auth untuk uji browser |
+| `js/app.js` | `ROUTE_SCRIPTS`, `MODULE_FOR_ROUTE`, `GAMES`, `ACTIVITY_ICONS`, hub, dialog global |
+| `js/core/` | `util`, `store`, `router`, `loader`, `cloud`, `identity`, `room`, `net`, UI |
+| `js/data/` | Logika murni `*-core.js` dan data besar; aman diuji dari Node |
+| `js/data/ns-*.js` | Rangkaian Nusantara Sirna (`core`, `battle`, `match`, `view`, dll.) |
+| `js/game-*.js` | UI game dan pendaftaran rute `R.register` |
+| `css/` | `tokens.css`, `base.css`, `components.css`, `hub.css`, dan CSS per game |
+| `tools/` | Server statis, validator, generator, dan runner uji |
+| `docs/` | Laporan, matriks status, dan bukti; mengikuti kode, bukan menggantikannya |
+| `firestore.rules` | Aturan Firestore; belum dipublish |
+| `README.md` | Ringkasan proyek dan daftar verifikasi lokal |
+
+## 4. Aturan keras
+
+1. Firestore adalah satu-satunya penyimpanan data user. Jangan memakai `localStorage` atau `sessionStorage`; tamu hanya menyimpan keadaan di memori tab dan tidak menulis dokumen permanen.
+2. Jangan menambah ES modules, build step, library, atau dependensi npm. Pakai `<script>` klasik dan IIFE `window.GH`.
+3. Jangan publish `firestore.rules` tanpa perintah eksplisit pemilik. Koleksi baru wajib punya aturan eksplisit dan uji batas; `match /{document=**}` di akhir menolak sisanya.
+4. Escape teks dari pengguna dengan `U.esc` sebelum masuk ke HTML. Jangan memakai `eval`.
+5. Semua teks UI berbahasa Indonesia.
+6. Jangan mengubah gameplay G1–G5 kecuali diminta; yang boleh berubah adalah loader. Uji regresi G1–G5 wajib lulus.
+7. Jangan melemahkan atau menghapus tes agar lulus. Perbaiki kode, atau laporkan kegagalan apa adanya.
+8. Jangan mengedit tangan berkas hasil generator (`js/data/words.js`, `js/data/susun-words.js`, dan sejenisnya). Ubah generator lalu jalankan validator.
+9. Naikkan `?v=` di `index.html` dan `GH_LOAD_VERSION` di `js/core/loader.js` bersamaan saat aset yang di-cache berubah.
+10. Jangan membangun item yang masih menunggu keputusan pemilik (bagian 9).
+
+## 5. Menambah atau mengubah game
+
+1. Tambah kartu di `index.html`: `<button class="game-card ..." data-game="id" data-category="...">`, view `data-view="id"`, stylesheet `css/<id>.css?v=40`, dan filter kategori bila perlu. Pastikan jumlah kartu tetap sembilan.
+2. Buat `css/<id>.css` memakai token dari `css/tokens.css`.
+3. Pisahkan logika murni di `js/data/<id>-core.js` (tanpa DOM/jaringan, bisa diuji Node) dari UI di `js/game-<id>.js`.
+4. Daftarkan skrip di `ROUTE_SCRIPTS` dan `MODULE_FOR_ROUTE` (`js/app.js:17-25`). G1, G4, G5 tetap eager.
+5. Tambah entri `GAMES` (`js/app.js:28`), ikon di `ACTIVITY_ICONS` (`js/app.js:139`), dan pastikan stat beranda memakai `/ 9` (`js/app.js:119`).
+6. Daftarkan rute dengan `R.register('id', {...})` di `js/game-<id>.js` (contoh `js/game-kata.js:1538`, `js/game-piksel.js:903`); `hub` ada di `js/app.js:942`.
+7. Tambah board di `BOARDS` (`js/core/store.js:72`), awalan harian di `DAILY_PREFIXES` (`js/core/store.js:509`) bila ada mode harian, serta preferensi di state.
+8. Bila ada duel online, buat adaptor di `js/core/net.js` memakai `makeAdapter` (`js/core/net.js:16`) dan eksport `GH.<id>Net` (`js/core/net.js:287-289`). `js/core/room.js:96` menolak tamu.
+9. Tambah koleksi dan validasi di `firestore.rules`; jangan melemahkan aturan yang ada. Dokumentasikan di `docs/firebase-security-rules.md`.
+10. Tambah runner di `tools/test-<id>-*.js`, lalu daftarkan di README bagian "Verifikasi lokal" dan `docs/bukti-uji-node.md`.
+11. Perbarui `docs/matriks-fungsi.md` dengan status dan bukti; tandai "Belum terverifikasi (dengan alasan dan langkah uji manual)" bila perlu.
+12. Perbarui README bila daftar game, penyimpanan, atau versi cache berubah.
+13. Jalankan ulang uji Node, regresi G1–G5, lazy routes, dan fitur G6–G9 sebelum menyatakan selesai.
+14. Pastikan `node tools/measure-initial-js.js` tetap di bawah 1.258.291 byte.
+
+## 6. Pengujian dan bukti
+
+- Jalankan perintah di bagian 2 dari akar repo. Nyatakan "lulus" hanya bila exit code 0 dan ringkasan menunjukkan 0 gagal.
+- Uji browser memakai `harness-g1g3.html?registered=1&shared=1`, profil sementara, dan stub Firestore/Auth; jangan mengarahkan ke data produksi.
+- `tools/test-rules-boundaries.js` menerjemahkan subset sintaks Rules ke JavaScript; ini bukan Firebase Emulator.
+- Runner browser menimpa `docs/bukti-*.md` dengan timestamp. Periksa `git status --short`; kembalikan berkas bila perubahan hanya berupa cap waktu.
+- Setiap perubahan perilaku wajib memperbarui dokumen terkait: README, `docs/matriks-fungsi.md`, dan laporan yang bersangkutan di `docs/`.
+- Jangan mengklaim alur dua klien, waktu nyata, atau input fisik/sentuh sebagai terverifikasi otomatis; lihat bagian 8 `docs/matriks-fungsi.md`.
+- Sebelum selesai, jalankan `git status --short` dan pastikan hanya berkas yang disengaja berubah.
+
+## 7. Gaya kode
+
+- Bungkus setiap file dengan `(function () { 'use strict'; var GH = window.GH = window.GH || {}; ... })();`.
+- Pakai `var` dan function expression, bukan `let`/`const`/`class` atau arrow function.
+- Inden dua spasi di `js/core/` dan `js/game-*.js`; beberapa `js/data/*-core.js` memakai empat spasi — ikuti berkas yang disunting.
+- Ekspor API lewat `GH.<modul>`; jangan menambah variabel global lain.
+- Komentar dan pesan kesalahan berbahasa Indonesia.
+- Pisahkan logika murni dari UI; `js/data/*-core.js` tidak boleh bergantung pada DOM atau jaringan.
+- Jangan menambah `console.log` di jalur produksi.
+
+## 8. Aksesibilitas dan performa
+
+- `index.html:2` memakai `lang="id"`; `index.html:25` memakai skip-link. Pertahankan keduanya.
+- Status penting memakai `aria-live="polite"` (`index.html:66`, `index.html:469`).
+- `:focus-visible` ada di `css/base.css:33`; `prefers-reduced-motion` ada di `css/base.css:293` dan CSS game. Jangan hapus.
+- Dukung keyboard (`keydown`) dan sentuh/pointer (`touchstart`, `pointerdown`) mengikuti pola game yang ada.
+- Data besar (`knowledge.js`, `advmath.js`, `words.js`, `susun-words.js`) dimuat malas lewat `GH.loader.load`; jangan memindahkannya ke skrip awal.
+- Anggaran muat awal: 1,2 MB desimal = 1.258.291 byte. Hasil terakhir 776.969 byte.
+- `?v=40` di `index.html` dan `GH_LOAD_VERSION = '40'` di `js/core/loader.js` naik bersamaan.
+
+## 9. Batasan dan keputusan menunggu pemilik
+
+- Bonus Adik Duel Refleks: tidak ada tombol/kode; README lama menyatakan dihapus, daftar temuan menyebut aktif/mati. Tidak dibangun tanpa keputusan.
+- Pemindai Kata di Ekspedisi G7: saat ini hanya toast; menampilkan kandidat kata mengubah aturan Ekspedisi.
+- Jeda solo Susun Kata: menambah jeda mengubah batas waktu 90/120 detik.
+- Fase lanjut Piksel (sprite stacking, ghost, slipstream, garasi, AI, cuaca, multiplayer): tidak dibangun; Fase A1 menunggu penilaian rasa kemudi.
+- Publikasi `firestore.rules`: perubahan ada di working tree dan diuji lokal, tetapi belum dipublish.
+- "Laporkan kata" di G7 dan toggle reduced-motion di G7 berstatus **Belum ada** di `docs/matriks-fungsi.md`, bukan menunggu keputusan. Jangan ditambah tanpa permintaan.
+- Alur dua klien, waktu nyata, input fisik/sentuh, dan kualitas ejaan kata berstatus **Belum terverifikasi**; langkah manual ada di `docs/matriks-fungsi.md` bagian 8.
+
+## 10. Masalah yang diketahui
+
+- Penamaan belum diganti: repo `gemigemi`, tetapi `index.html:7-8`, `README.md:1`, dan komentar kode masih memakai "Game Hub".
+- `firestore.rules` di working tree 1.167 baris, sedangkan HEAD 1.136 baris; `git status --short` menunjukkan ` M firestore.rules`.
+- Runner batas rules lulus 31/31 pada rules working tree; pesan lama "Fungsi aturan tidak ditemukan: validRefleksMode" tidak muncul saat verifikasi ini. Rules versi HEAD belum diuji ulang terpisah.
+- Node yang dipakai saat verifikasi adalah v24.21.0 (`node --version`), bukan v22 seperti catatan audit lama.
+- `console.log` masih ada di dalam `runTests()` pada `js/data/kata-core.js`, `piksel-core.js`, `piksel-tracks.js`, `refleks-core.js`, dan `susun-core.js`; di luar fungsi uji tidak ditemukan.
+- `node tools/test-memo-browser.js` tidak menghasilkan output dan tidak selesai dalam 90 detik meskipun server 4173 aktif; proses dihentikan manual.
+- Jalur Edge ditulis keras di runner browser; belum diverifikasi di Chrome atau sistem non-Windows.
+- Firebase Emulator tidak tersedia di lingkungan ini (`java` absence, `npm`/`npx` diblokir), sehingga uji aturan hanya memakai penerjemah lokal.
+- README tidak mencantumkan `tools/test-memo-browser.js`; runner tetap didokumentasikan di atas dengan statusnya apa adanya.
