@@ -116,18 +116,31 @@ service cloud.firestore {
         && request.resource.data.keys().hasOnly(['name', 'avatar', 'wins', 'updatedAt', 'uid']);
     }
 
+    // Mode yang benar-benar ditulis game-refleks.js: uji-T1..T4, maraton,
+    // dan harian-YYYYMMDD. "uji" tanpa suffix diterima untuk rekor lama.
+    function validRefleksMode(m) {
+      return m is string && m.matches('^(uji(-T[1-4])?|maraton|harian-[0-9]{8})$');
+    }
+
     function validRefleksRecord() {
+      let d = request.resource.data;
       return isSignedIn()
-        && validPlayerName(request.resource.data.name)
-        && validAvatar(request.resource.data.avatar)
-        && isInt(request.resource.data.score, 0, 1000000)
-        && isNum(request.resource.data.avg, 0, 10000)
-        && isNum(request.resource.data.consistency, 0, 10000)
-        && isInt(request.resource.data.correct, 0, 100000)
-        && isStr(request.resource.data.mode, 0, 20)
-        && validTime(request.resource.data.ts)
-        && optionalUid(request.resource.data)
-        && request.resource.data.keys().hasOnly(['name', 'avatar', 'score', 'avg', 'consistency', 'correct', 'mode', 'ts', 'uid']);
+        && validPlayerName(d.name)
+        && validAvatar(d.avatar)
+        && validTime(d.ts)
+        && optionalUid(d)
+        && validRefleksMode(d.mode)
+        // Simpangan baku antarpercobaan (ms), batas NO_TAP_MS = 10.000.
+        && isNum(d.consistency, 0, 10000)
+        // Uji: 3–5 sampel benar; rata-rata ≥100 ms; skor = (1000-avg)*10 ≤ 9.000.
+        // Maraton: avg sengaja 0; ≤100 percobaan; ≤100 × 1000 × kombo maks 5.
+        // Harian: tepat 7 percobaan; avg 0; ≤7 × 1000 × kombo maks 5 = 31.500.
+        && (d.mode.matches('^uji')
+          ? (isNum(d.avg, 100, 10000) && isInt(d.correct, 3, 5) && isInt(d.score, 0, 9000))
+          : (d.mode == 'maraton'
+            ? (isNum(d.avg, 0, 0) && isInt(d.correct, 0, 100) && isInt(d.score, 0, 300000))
+            : (isNum(d.avg, 0, 0) && isInt(d.correct, 7, 7) && isInt(d.score, 0, 31500))))
+        && d.keys().hasOnly(['name', 'avatar', 'score', 'avg', 'consistency', 'correct', 'mode', 'ts', 'uid']);
     }
 
     function validRefleksSeat(p) {
@@ -172,17 +185,25 @@ service cloud.firestore {
         && d.keys().hasOnly(['v', 'code', 'status', 'mode', 'seed', 'round', 'cards', 'messages', 'result', 'winner', 'host', 'guest', 'createdAt', 'updatedAt', 'leftBy']);
     }
 
+    // Label meta yang ditulis game-susun.js (lihat LABEL_MODE dan meta.label).
+    function validSusunMode(m) {
+      return m is string && m.matches('^(Latihan Bebas|Tantangan Harian( · [0-9]{8})?|Kampanye( · Level [0-9]{1,2})?|Kata Panjang|Race Unik|Co-op Bersama|latihan)$');
+    }
+
     function validSusunRecord() {
+      let d = request.resource.data;
       return isSignedIn()
-        && validPlayerName(request.resource.data.name)
-        && validAvatar(request.resource.data.avatar)
-        && isInt(request.resource.data.score, 0, 1000000)
-        && isInt(request.resource.data.kata, 0, 200)
-        && isInt(request.resource.data.bintang, 0, 3)
-        && isStr(request.resource.data.mode, 0, 40)
-        && validTime(request.resource.data.ts)
-        && optionalUid(request.resource.data)
-        && request.resource.data.keys().hasOnly(['name', 'avatar', 'score', 'kata', 'bintang', 'mode', 'ts', 'uid']);
+        && validPlayerName(d.name)
+        && validAvatar(d.avatar)
+        && validTime(d.ts)
+        && optionalUid(d)
+        && validSusunMode(d.mode)
+        // 2.000 rak simulasi memberi maksimum skor rak 2.526 dan 311 kata.
+        // Solo/kampanye dibatasi 5.000; Race/Co-op tiga ronde dibatasi 10.000.
+        && isInt(d.score, 0, d.mode.matches('^(Race Unik|Co-op Bersama)$') ? 10000 : 5000)
+        && isInt(d.kata, 0, 500)
+        && isInt(d.bintang, 0, 3)
+        && d.keys().hasOnly(['name', 'avatar', 'score', 'kata', 'bintang', 'mode', 'ts', 'uid']);
     }
 
     function validSusunRoom(d) {
@@ -254,18 +275,28 @@ service cloud.firestore {
           || susunSeatStable(oldRoom.guest, newRoom.guest));
     }
 
+    // Label meta yang ditulis game-kata.js ke kata_records/kata_daily.
+    function validKataMode(m) {
+      return m is string && m.matches('^(Misi harian|Latihan bebas|Ekspedisi( · [0-5]/5 sektor)?|latihan)$');
+    }
+
     function validKataRecord() {
+      let d = request.resource.data;
       return isSignedIn()
-        && validPlayerName(request.resource.data.name)
-        && validAvatar(request.resource.data.avatar)
-        && isInt(request.resource.data.score, 0, 1000000)
-        && isInt(request.resource.data.percobaan, 0, 99)
-        && isInt(request.resource.data.panjang, 0, 9)
-        && request.resource.data.menang is bool
-        && isStr(request.resource.data.mode, 0, 40)
-        && validTime(request.resource.data.ts)
-        && optionalUid(request.resource.data)
-        && request.resource.data.keys().hasOnly(['name', 'avatar', 'score', 'percobaan', 'panjang', 'menang', 'mode', 'ts', 'uid']);
+        && validPlayerName(d.name)
+        && validAvatar(d.avatar)
+        && validTime(d.ts)
+        && optionalUid(d)
+        && validKataMode(d.mode)
+        && d.menang is bool
+        // 4/5/6 huruf memakai 5/6/7 percobaan; Ekspedisi maks 5 sektor.
+        && isInt(d.panjang, 0, 6)
+        // Skor solo/harian = 100 + 20*(maks-tries) - detik ≤ 200 (6 huruf).
+        // Satu sektor Ekspedisi ≤ 225 + bonus waktu; 5 sektor + rantai ≤ 2.000.
+        && (d.mode.matches('^Ekspedisi')
+          ? (isInt(d.percobaan, 0, 5) && isInt(d.score, 0, 2000))
+          : (isInt(d.percobaan, 0, 7) && isInt(d.score, 0, 200)))
+        && d.keys().hasOnly(['name', 'avatar', 'score', 'percobaan', 'panjang', 'menang', 'mode', 'ts', 'uid']);
     }
 
     function validKataRoom(d) {
