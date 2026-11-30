@@ -1,6 +1,6 @@
 ﻿# Bukti uji Node (logika murni, aturan, dan ukuran)
 
-Dihasilkan dengan menjalankan runner di bawah satu per satu pada 2026-11-29T21:33:17+07:00, lalu dijalankan ulang pada 2026-11-30 setelah audit UI G6–G9 dan lagi setelah audit kegunaan ponsel. Hasil tetap 22/22 exit 0.
+Dihasilkan dengan menjalankan runner di bawah satu per satu pada 2026-11-29T21:33:17+07:00, lalu dijalankan ulang pada 2026-11-30 setelah audit UI G6–G9, setelah audit kegunaan ponsel, dan setelah perbaikan kedip input G7/G8. Hasil tetap 22/22 exit 0.
 Semua perintah dijalankan dari akar proyek. `test-memo-browser.js` sengaja dikecualikan karena dikenal menggantung.
 
 | Perintah | Exit | Ringkasan |
@@ -30,5 +30,5 @@ Semua perintah dijalankan dari akar proyek. `test-memo-browser.js` sengaja dikec
 
 **Ringkasan:** 22/22 runner exit 0; tidak ada yang gagal.
 
-Catatan: `test-lazy-routes.js`, `test-regresi-g1g5.js`, `test-fitur-g6g9.js`, dan `test-mobile-usability.js` memakai browser dan dibuktikan terpisah di
-`docs/bukti-t3-rute.md`, `docs/bukti-regresi-g1g5.md`, `docs/bukti-fitur-g6g9.md`, dan `docs/bukti-mobile-usability.md`. Runner ponsel bukan runner Node dan tidak termasuk 22/22 di atas.
+Catatan: `test-lazy-routes.js`, `test-regresi-g1g5.js`, `test-fitur-g6g9.js`, `test-mobile-usability.js`, dan `test-input-stabilitas.js` memakai browser dan dibuktikan terpisah di
+`docs/bukti-t3-rute.md`, `docs/bukti-regresi-g1g5.md`, `docs/bukti-fitur-g6g9.md`, `docs/bukti-mobile-usability.md`, dan `docs/bukti-input-stabilitas.md`. Kelima runner browser bukan runner Node dan tidak termasuk 22/22 di atas.

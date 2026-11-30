@@ -102,6 +102,24 @@
     box.innerHTML = html;
     box.classList.toggle('ka--colorblind', !!prefs().colorBlind);
   }
+  /** Perbarui huruf dan petunjuk saat mengetik tanpa menggambar ulang seluruh layar. */
+  function refreshTyping() {
+    var box = content();
+    if (!box) return;
+    var row = box.querySelectorAll('.ka-board .ka-row')[state.tebakan.length];
+    if (row) {
+      var letters = row.querySelectorAll('.ka-tile__letter');
+      for (var c = 0; c < letters.length; c++) {
+        var ch = state.input.charAt(c) || '';
+        if (letters[c].textContent !== ch) letters[c].textContent = ch;
+      }
+    }
+    var word = box.querySelector('.ka-entry__word');
+    if (word) word.textContent = (state.input || '').toUpperCase();
+    var hint = box.querySelector('.ka-entry__hint');
+    if (hint) hint.textContent = state.input.length === state.panjang
+      ? 'Tekan MASUK untuk meluncur' : 'Ketik ' + state.panjang + ' huruf';
+  }
   /** Perbarui chip status tanpa menggambar ulang seluruh layar. */
   function setChip(btn, aktif) {
     if (!btn) return;
@@ -398,7 +416,7 @@
     state.input += ch;
     sfx('tick');
     if (state.mode === 'coop' && state.net && NET) NET.send('ketik', { epoch: state.net.epoch, teks: state.input }).catch(function () {});
-    renderPlay();
+    refreshTyping();
   }
 
   function backspace() {
@@ -406,7 +424,7 @@
     state.input = state.input.slice(0, -1);
     sfx('tick');
     if (state.mode === 'coop' && state.net && NET) NET.send('ketik', { epoch: state.net.epoch, teks: state.input }).catch(function () {});
-    renderPlay();
+    refreshTyping();
   }
 
   function submitGuess() {

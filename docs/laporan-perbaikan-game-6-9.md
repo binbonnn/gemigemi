@@ -1,9 +1,9 @@
 # Laporan perbaikan dan verifikasi Game 6–9
 
 Dibuat setelah enam fase pengerjaan selesai, mengikuti `prompt-perbaikan-game-6-9.md`.
-Verifikasi awal: 2026-11-29. Pembaruan audit UI/responsivitas G6–G9: 2026-11-30. Pembaruan audit kegunaan ponsel (hub dan G1–G9): 2026-11-30. Semua angka di bawah berasal dari keluaran perintah yang benar-benar dijalankan; berkas buktinya ditautkan di setiap bagian.
+Verifikasi awal: 2026-11-29. Pembaruan audit UI/responsivitas G6–G9: 2026-11-30. Pembaruan audit kegunaan ponsel (hub dan G1–G9): 2026-11-30. Pembaruan perbaikan kedip input G7/G8: 2026-11-30. Semua angka di bawah berasal dari keluaran perintah yang benar-benar dijalankan; berkas buktinya ditautkan di setiap bagian.
 
-**Ringkasan status:** temuan T1–T5 selesai; audit lanjutan 2026-11-30 menambah perbaikan navigasi hub, toggle tanpa gambar ulang, tata letak responsif, dan orientasi Piksel; audit ponsel menambah target sentuh ≥44 px, teks kontrol ≥12 px, atribut keyboard virtual, modal yang bisa digulir, gerbang G5, dan fokus panel F2; 22/22 runner Node exit 0; empat runner browser selesai dengan 0 error dan 0 warning console. `firestore.rules` **tidak diubah** oleh kedua audit dan sudah dipublish sebelumnya. Fitur yang tidak bisa dibuktikan otomatis ditandai **belum terverifikasi** dengan langkah manual di [`docs/matriks-fungsi.md`](matriks-fungsi.md).
+**Ringkasan status:** temuan T1–T5 selesai; audit lanjutan 2026-11-30 menambah perbaikan navigasi hub, toggle tanpa gambar ulang, tata letak responsif, dan orientasi Piksel; audit ponsel menambah target sentuh ≥44 px, teks kontrol ≥12 px, atribut keyboard virtual, modal yang bisa digulir, gerbang G5, dan fokus panel F2; perbaikan kedip mengganti `renderPlay()` dengan pembaruan bertarget pada input G7/G8; 22/22 runner Node exit 0; lima runner browser selesai dengan 0 error dan 0 warning console. `firestore.rules` **tidak diubah** oleh ketiga audit dan sudah dipublish sebelumnya. Fitur yang tidak bisa dibuktikan otomatis ditandai **belum terverifikasi** dengan langkah manual di [`docs/matriks-fungsi.md`](matriks-fungsi.md).
 
 > Pembaruan 2026-11-30: `firestore.rules` sudah dipublish ke Firebase tanpa error setelah `var` diganti `let` (`rules_version = '2'`). Audit UI G6–G9 tidak menyentuh rules, jadi **tidak ada aturan Firestore yang perlu di-update secara manual**. Pernyataan "belum dipublish" di bagian bawah mencatat kondisi saat laporan awal dibuat.
 
@@ -17,7 +17,7 @@ Verifikasi awal: 2026-11-29. Pembaruan audit UI/responsivitas G6–G9: 2026-11-3
 | **T2** Filter blokir Susun membuang kata sah | `w.indexOf(BLOCK[i]) >= 0` mencocokkan substring; `tai` menggugurkan `pantai`, `lantai`, `rantai`; 5 dari 123 kata umum hilang | Pencocokan **kata utuh**; dua daftar blokir terpisah (`blokir.valid` untuk validasi pemain, `blokir.kunci` untuk kata kunci rak); `js/data/susun-words.js` dibangun ulang | **43.966 → 44.138 kata (+172)**; **408** kata kunci 6–8 huruf; median rak 87 kata / skor 780 (target 35–90 dan 600–1.800); 30 contoh di [`docs/laporan-susun-kata.md`](laporan-susun-kata.md) |
 | **T3** Beban JavaScript awal 3,68 MB | 41 skrip dimuat sekaligus, **3.859.169 byte** | Pemuat malas `GH.loader.load(urlList)` + `R.setPrepare`; bank G2/G3, core/data, dan seluruh G6–G9 dimuat saat rute dibuka; G1/G4/G5 tetap eager sesuai keputusan; versi cache disatukan | **28 skrip / 777.519 byte (0,74 MiB)** — 79,9% lebih kecil, jauh di bawah batas 1.258.291 byte; 15 pemeriksaan rute lulus, 0 error/warning |
 | **T4** Rekor mudah dipalsukan, kunci harian tidak seragam | Validator rekor G6–G8 longgar; Refleks memakai kunci tanggal polos | `validRefleksRecord`, `validKataRecord`, `validSusunRecord` + helper mode di `firestore.rules`; payload `js/core/cloud.js` diselaraskan; kunci `refleks-`, `kata-`, `susun-`; `S.getDaily` menerima kunci lama Refleks | Rules **1.168 baris, 46 fungsi, 41 `match`, 141 `allow`**; **31/31** kasus batas lulus; emulator **belum terverifikasi** |
-| **T5** Kebersihan proyek | Versi cache campur 33/36/37; `driver-run.log` dan `tools/test-memo-browser-report.json` masih ada; README usang | Versi disatukan, loader memakai `window.GH_LOAD_VERSION`; dua berkas dihapus dan dikecualikan (`*.log`, pola report); README diperbarui. Audit ponsel 2026-11-30 menaikkan versi bersama ke `?v=43`, `GH_LOAD_VERSION = '43'`, dan `?v=stub-1796051000000` | `Test-Path` kedua berkas = `False`; semua skrip/stylesheet memakai satu angka build per halaman |
+| **T5** Kebersihan proyek | Versi cache campur 33/36/37; `driver-run.log` dan `tools/test-memo-browser-report.json` masih ada; README usang | Versi disatukan, loader memakai `window.GH_LOAD_VERSION`; dua berkas dihapus dan dikecualikan (`*.log`, pola report); README diperbarui. Audit ponsel 2026-11-30 menaikkan versi bersama ke `?v=43`, lalu perbaikan kedip input ke `?v=44`, `GH_LOAD_VERSION = '44'`, dan `?v=stub-1796051400000` | `Test-Path` kedua berkas = `False`; semua skrip/stylesheet memakai satu angka build per halaman |
 
 ### T1 — rincian
 
@@ -113,15 +113,29 @@ B8 = bukti tersebut di atas. B8 memakai Edge headless + CDP, **bukan** perangkat
 
 ---
 
+## 2B. Perbaikan kedip input G7/G8 2026-11-30
+
+| Area | Sebelum | Sesudah | Angka kunci |
+|---|---|---|---|
+| G7 mengetik huruf / Backspace | `typeLetter()` dan `backspace()` memanggil `renderPlay()`, yang mengganti seluruh `innerHTML` konten; papan, keyboard, dan animasi ubin dibuat ulang setiap ketukan | `refreshTyping()` mengubah hanya huruf pada baris aktif serta teks `.ka-entry__word` dan `.ka-entry__hint` | B9 — 7/7 langkah LULUS, 0 simpul utama berganti, 0 mutasi `childList` langsung pada konten |
+| G8 memilih ubin / Hapus / Joker | `tambahHuruf()`, `hapus()`, dan aksi `joker` memanggil `renderPlay()`; seluruh ronde, papan, dan kontrol digambar ulang | `refreshEntry()` memperbarui entri, kelas `.su-tile`, status tombol, catatan, dan pilihan Joker secara in-place | B9 — 4/4 langkah LULUS, 0 ubin berganti, console 0 |
+| Versi cache | `?v=43` / `'43'` / `stub-1796051000000` | `?v=44` / `'44'` / `stub-1796051400000` di `index.html`, `js/core/loader.js`, dan `harness-g1g3.html` | 3/3 tempat sinkron |
+
+Runner baru `tools/test-input-stabilitas.js` menempel referensi header, papan, keyboard, entri, dan ubin sebelum interaksi, lalu membandingkan identitasnya setelah setiap langkah. B9 = [`docs/bukti-input-stabilitas.md`](bukti-input-stabilitas.md). Event yang dikirim masih `KeyboardEvent` sintetis dan klik DOM di Edge headless; keyboard fisik, sentuh nyata, dan emulasi keyboard virtual belum terverifikasi. `firestore.rules` tidak berubah, jadi **tidak ada aturan Firestore yang perlu di-update manual**.
+
+---
+
 ## 3. Daftar file
 
-**Ditambahkan:** `js/core/loader.js`, `tools/build-kata-words.js`, `tools/measure-initial-js.js`, `tools/test-rules-boundaries.js`, `tools/test-lazy-routes.js`, `tools/test-regresi-g1g5.js`, `tools/test-fitur-g6g9.js`, `tools/test-mobile-usability.js`, `docs/rencana-perbaikan-game-6-9.md`, `docs/matriks-fungsi.md`, `docs/bukti-t3-rute.md`, `docs/bukti-regresi-g1g5.md`, `docs/bukti-fitur-g6g9.md`, `docs/bukti-mobile-usability.md`, `docs/bukti-uji-node.md`, laporan ini.
+**Ditambahkan:** `js/core/loader.js`, `tools/build-kata-words.js`, `tools/measure-initial-js.js`, `tools/test-rules-boundaries.js`, `tools/test-lazy-routes.js`, `tools/test-regresi-g1g5.js`, `tools/test-fitur-g6g9.js`, `tools/test-mobile-usability.js`, `tools/test-input-stabilitas.js`, `docs/rencana-perbaikan-game-6-9.md`, `docs/matriks-fungsi.md`, `docs/bukti-t3-rute.md`, `docs/bukti-regresi-g1g5.md`, `docs/bukti-fitur-g6g9.md`, `docs/bukti-mobile-usability.md`, `docs/bukti-input-stabilitas.md`, `docs/bukti-uji-node.md`, laporan ini.
 
 **Diubah pada fase T1–T5:** `README.md`, `index.html`, `harness-g1g3.html`, `css/components.css`, `js/app.js`, `js/core/{router,store,cloud}.js`, `js/data/{words,kata-core,susun-words}.js`, `js/game-{refleks,kata,susun,piksel}.js`, `tools/{build-susun-words,validate-susun-words,validate-words}.js`, `docs/firebase-security-rules.md`, `docs/laporan-kata.md`, `docs/laporan-susun-kata.md`, **`firestore.rules` (diubah pada fase T4 dan sudah dipublish 2026-11-30)**.
 
 **Diubah pada audit lanjutan 2026-11-30:** `AGENTS.md`, `README.md`, `harness-g1g3.html`, `index.html`, `js/core/loader.js`, `js/game-{refleks,kata,susun,piksel}.js`, `css/{base,components,kata,piksel,quiz,refleks,susun}.css`, `tools/test-fitur-g6g9.js`, `docs/{bukti-fitur-g6g9,bukti-regresi-g1g5,bukti-t3-rute,bukti-uji-node,matriks-fungsi}.md`, dan laporan ini.
 
 **Diubah pada audit kegunaan ponsel 2026-11-30:** `AGENTS.md`, `README.md`, `harness-g1g3.html`, `index.html`, `js/core/{loader,profile-ui,ui}.js`, `js/game-{quiz,memo,nusantara,refleks,kata,susun,piksel}.js`, `css/{base,components,hub,kata,memo,nusantara,piksel,quiz,susun}.css`, `tools/test-mobile-usability.js`, `docs/{bukti-uji-node,matriks-fungsi}.md`, dan laporan ini. **`firestore.rules` tidak diubah** oleh kedua audit; tidak ada rules yang perlu di-update manual.
+
+**Diubah pada perbaikan kedip input 2026-11-30:** `AGENTS.md`, `README.md`, `index.html`, `harness-g1g3.html`, `js/core/loader.js`, `js/game-{kata,susun}.js`, `tools/test-input-stabilitas.js`, `docs/{bukti-input-stabilitas,bukti-fitur-g6g9,bukti-mobile-usability,bukti-regresi-g1g5,bukti-t3-rute,matriks-fungsi}.md`, dan laporan ini. **`firestore.rules` tidak diubah**; tidak ada rules yang perlu di-update manual.
 
 **Dihapus:** `driver-run.log`, `tools/test-memo-browser-report.json`.
 
@@ -136,7 +150,8 @@ B8 = bukti tersebut di atas. B8 memakai Edge headless + CDP, **bukan** perangkat
 | Browser — G1–G5 | `node tools/test-regresi-g1g5.js` | Perkalian 10/10; Pengetahuan Dasar 1 sesi; Perkalian Lanjutan 10/10; Memo 1 ronde; Nusantara kalah dipaksa; 0 error/warning | [`docs/bukti-regresi-g1g5.md`](bukti-regresi-g1g5.md) |
 | Browser — G6–G9 | `node tools/test-fitur-g6g9.js` | `total gagal=0` untuk tombol, alur, kembali ke hub, toggle, viewport, dan orientasi; 60 tombol beranda, 4 alur, 4 navigasi hub, 4 toggle, 24 viewport, 2 orientasi; 0 error/warning console. Runner memuat ulang halaman per viewport sehingga memakan waktu lebih dari 5 menit | [`docs/bukti-fitur-g6g9.md`](bukti-fitur-g6g9.md) |
 | Browser — ponsel | `node tools/test-mobile-usability.js` | 80 route×viewport, 1.488 kontrol, 0 target <44 px, 0 teks <12 px, 0 overflow, 0 input tanpa label; modal, gerbang G5, overlay G9, dan fokus F2 lulus | [`docs/bukti-mobile-usability.md`](bukti-mobile-usability.md) |
-| `node --check` | Berkas JS yang diubah pada audit lanjutan (`js/game-refleks.js`, `js/game-piksel.js`, `tools/test-fitur-g6g9.js`) dan runner ponsel | Lolos | — |
+| Browser — stabilitas input | `node tools/test-input-stabilitas.js` | G7 7/7 dan G8 4/4 langkah LULUS; 0 simpul utama berganti, 0 mutasi `childList` langsung di G7, 0 error/warning console | [`docs/bukti-input-stabilitas.md`](bukti-input-stabilitas.md) |
+| `node --check` | Berkas JS yang diubah pada audit lanjutan (`js/game-refleks.js`, `js/game-piksel.js`, `tools/test-fitur-g6g9.js`), runner ponsel, `js/game-{kata,susun}.js`, dan `tools/test-input-stabilitas.js` | Lolos | — |
 
 Catatan: `tools/test-memo-browser.js` sengaja tidak dimasukkan dalam loop karena dikenal menggantung; depot sudah memiliki bukti regresi Memo lewat `test-regresi-g1g5.js` dan `test-memo-core.js`. Runner browser kini membersihkan profil Edge sementara di `finally` (`fs.rmSync`) — sebelumnya profil leftover mencapai ratusan MB dan memenuhi disk saat pengujian berulang.
 

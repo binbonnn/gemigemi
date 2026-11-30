@@ -110,6 +110,55 @@
     box.innerHTML = html;
     syncColorBlind();
   }
+  function jokerPickButtons() {
+    return 'abcdefghijklmnopqrstuvwxyz'.split('').map(function (ch) {
+      return '<button type="button" data-su="joker" data-v="' + ch + '" aria-pressed="' + (state.jokerHuruf === ch) + '">' +
+        esc(ch.toUpperCase()) + '</button>';
+    }).join('');
+  }
+  /** Perbarui entri, ubin, dan tombol saat mengetik tanpa menggambar ulang seluruh layar. */
+  function refreshEntry() {
+    var box = content();
+    if (!box || !state.rack) return;
+    var entry = box.querySelector('[data-su-entry]');
+    if (entry) {
+      entry.innerHTML = entryHTML();
+      entry.classList.toggle('is-drop', !!(drag && drag.over));
+    }
+    var tiles = box.querySelectorAll('[data-su-board] .su-tile');
+    for (var i = 0; i < tiles.length; i++) {
+      tiles[i].classList.toggle('is-selected', state.pilih.indexOf(i) >= 0);
+    }
+    var jokerBox = box.querySelector('.su-jokerpick');
+    var butuhJoker = state.jokerIdx >= 0 && state.pilih.indexOf(state.jokerIdx) >= 0;
+    if (butuhJoker) {
+      if (!jokerBox && entry) {
+        jokerBox = document.createElement('div');
+        jokerBox.className = 'su-jokerpick';
+        jokerBox.innerHTML = '<span>Huruf pengganti Joker:</span>' + jokerPickButtons();
+        entry.parentNode.insertBefore(jokerBox, entry.nextSibling);
+      }
+      if (jokerBox) {
+        var buttons = jokerBox.querySelectorAll('[data-su="joker"]');
+        for (var j = 0; j < buttons.length; j++) {
+          buttons[j].setAttribute('aria-pressed', String(state.jokerHuruf === buttons[j].getAttribute('data-v')));
+        }
+      }
+    } else if (jokerBox) {
+      jokerBox.parentNode.removeChild(jokerBox);
+    }
+    var note = box.querySelector('.su-note');
+    if (note) {
+      note.textContent = state.pesan || '';
+      note.className = 'su-note' + (state.pesanTipe ? ' ' + state.pesanTipe : '');
+    }
+    var lapor = box.querySelector('.su-report');
+    if (lapor && !state.pesanAksi) lapor.parentNode.removeChild(lapor);
+    var hapus = box.querySelector('[data-su="hapus"]');
+    if (hapus) hapus.disabled = !(state.input && !state.jeda);
+    var kirim = box.querySelector('[data-su="kirim"]');
+    if (kirim) kirim.disabled = !(state.input.length >= 3 && !state.jeda);
+  }
   function shell(inner) {
     return UI.gameHeader({
       glyph: '🧩',
@@ -621,10 +670,7 @@
     var jokerPick = '';
     if (state.jokerIdx >= 0 && state.pilih.indexOf(state.jokerIdx) >= 0) {
       jokerPick = '<div class="su-jokerpick"><span>Huruf pengganti Joker:</span>' +
-        'abcdefghijklmnopqrstuvwxyz'.split('').map(function (ch) {
-          return '<button type="button" data-su="joker" data-v="' + ch + '" aria-pressed="' + (state.jokerHuruf === ch) + '">' +
-            esc(ch.toUpperCase()) + '</button>';
-        }).join('') + '</div>';
+        jokerPickButtons() + '</div>';
     }
     paint(shell(
       '<section class="su-playhead">' +
@@ -689,7 +735,7 @@
     state.pesan = '';
     state.pesanTipe = '';
     state.pesanAksi = null;
-    renderPlay();
+    refreshEntry();
     haptic(8);
   }
 
@@ -698,7 +744,7 @@
     var idx = state.pilih.pop();
     state.input = state.input.slice(0, -1);
     if (state.rack.huruf[idx] === '?' && !state.pilih.some(function (i) { return state.rack.huruf[i] === '?'; })) state.jokerHuruf = '';
-    renderPlay();
+    refreshEntry();
   }
 
   function acak() {
@@ -1041,7 +1087,7 @@
       else if (state.input.length < state.pilih.length) state.input += state.jokerHuruf;
       state.pesan = '';
       state.pesanTipe = '';
-      renderPlay();
+      refreshEntry();
       return;
     }
     if (action === 'hapus') { hapus(); return; }

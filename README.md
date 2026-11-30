@@ -83,13 +83,14 @@ node tools/test-ns-upgrade.js
 ```
 
 Uji browser (membutuhkan server statis di `http://127.0.0.1:4173/` dan Edge;
-keempatnya memakai profil sementara dan stub Firestore/Auth, bukan produksi):
+kelimanya memakai profil sementara dan stub Firestore/Auth, bukan produksi):
 
 ```bash
 node tools/test-lazy-routes.js      # direct link + refresh sembilan rute
 node tools/test-regresi-g1g5.js     # satu sesi penuh G1–G5
 node tools/test-fitur-g6g9.js       # tombol, hub, toggle, viewport, orientasi G6–G9
 node tools/test-mobile-usability.js # target sentuh, teks, input, modal, G5, G9, F2
+node tools/test-input-stabilitas.js # tidak ada gambar ulang saat mengetik di G7/G8
 ```
 
 `tools/test-fitur-g6g9.js` juga menguji tombol kembali ke hub, toggle dua kali
@@ -106,6 +107,14 @@ overlay potret G9, dan pengembalian fokus panel F2 juga lulus. Bukti dan batas
 yang tidak diuji ada di [`docs/bukti-mobile-usability.md`](docs/bukti-mobile-usability.md):
 sentuh fisik, iOS Safari/Android Chrome, notches/rounded corners nyata, keyboard
 virtual, dan alur dua klien masih perlu uji manual.
+
+`tools/test-input-stabilitas.js` membuktikan perbaikan kedip saat mengetik di
+G7 dan G8. Runner menempel referensi header, papan, keyboard, entri, dan ubin,
+lalu menekan lima huruf serta Backspace (G7) atau memilih tiga ubin serta
+Backspace (G8). Identitas simpul tetap sama; G7 juga mencatat 0 mutasi
+`childList` pada anak langsung konten. Hasil 11 langkah LULUS, console 0, di
+[`docs/bukti-input-stabilitas.md`](docs/bukti-input-stabilitas.md). Keyboard
+fisik dan sentuh nyata tetap belum terverifikasi.
 
 `tools/test-rules-boundaries.js` menjalankan 31 kasus batas rekor G6–G8 dengan
 menerjemahkan subset sintaks Rules; ini **bukan** Firebase Emulator (Java/CLI
@@ -172,7 +181,7 @@ kata, dan kata yang tidak pantas. Daftar sampel dan asal datanya ada di
 - `js/core/cloud.js`: payload dan normalisasi rekor `kind: 'susun'`.
 - `firestore.rules`: validasi rekor, kemenangan, dan room susun. **Sudah dipublish.**
 - `index.html` dan `harness-g1g3.html`: stylesheet, kartu, view, dan script baru;
-  versi cache dinaikkan (`?v=43`, `?v=stub-1796051000000`).
+  versi cache dinaikkan (`?v=44`, `?v=stub-1796051400000`).
 - `js/core/loader.js`, `js/core/router.js`, dan `js/app.js`: G2/G3 malas memuat
   bank soal dan G6–G9 lengkap dengan core/data saat rute dibuka. `index.html`
   hanya memuat 28 skrip / 777.519 byte (0,74 MiB) sebelum interaksi; gagal muat
