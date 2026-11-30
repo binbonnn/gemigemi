@@ -15,6 +15,7 @@ Dokumen ini menjelaskan **apa yang dilindungi**, **bentuk data yang diterima**, 
 | Aturan keamanan Firestore | **Versi lama sudah dipasang**; revisi `players/{uid}`, `gameStats`, Auth wajib, **dan room duel wajib UID belum di-deploy** — perlu Publish ulang |
 | Basis data yang dipakai | **Cloud Firestore** (bukan Realtime Database) |
 | Validasi sintaks lokal | Lolos `node tools/validate-rules.js` |
+| Uji batas G6–G8 lokal | Lolos `node tools/test-rules-boundaries.js` — 31 kasus (penerjemah subset Rules, **bukan emulator**) |
 | Uji Firestore Emulator | **Belum dijalankan** (butuh Firebase CLI + Java, tidak tersedia di mesin ini) |
 | Uji integrasi ke aplikasi | **Sudah** — baca `records_10` sukses, baca koleksi di luar aturan ditolak (`permission-denied`) |
 | Multiplayer room daring G1–G3 | **Sudah di klien** (`js/core/room.js`) — wajib profil; menunggu rules revisi terpasang sebelum bisa dipakai |
@@ -103,6 +104,20 @@ Koleksi: `ns_players`, `ns_secrets`, `ns_scores`, `ns_rooms`.
 - `ns_scores`: publik dibaca; `create` saja; `score` bilangan bulat > 0; `round >= 3`; `mode` ∈ `solo|duel|party|coop`; ID = `matchId_key`.
 - `ns_rooms`: kode `^[A-Z0-9]{4,6}$`; `v == 1`; `lobby.mode` ∈ `duel|party|coop`; **kapasitas pemain: duel ≤ 2, party/co-op ≤ 5**; `createdAt`, `lobby.code`, dan `lobby.mode` tidak boleh berubah; `matchJson` < 900.000 karakter; **tidak boleh dihapus** (belum ada pembersihan otomatis).
 
+### 2.6 Game 6–8 — rekor publik, tulis hanya dengan Auth
+
+Koleksi: `refleks_records`, `refleks_daily`, `kata_records`, `kata_daily`, `susun_records`, `susun_daily`. Papan kemenangan duel: `refleks_duel_wins`, `kata_duel_wins`, `susun_duel_wins` (sama seperti G1–G3: `wins` create = 1, update hanya naik). Room: `refleks_duels`, `kata_rooms`, `susun_rooms` (wajib profil terdaftar, UID mengunci slot).
+
+- `read: true`; `create` hanya lewat validator `valid*Record()`; `update`/`delete: false`.
+- Semua validator mensyaratkan `request.auth != null`; `uid` opsional harus sama dengan penulis. Field asing ditolak lewat `keys().hasOnly(...)`.
+- **Refleks** (`refleks_records`/`refleks_daily`): `name` 1–24, `avatar` 0–16, `ts` angka, `consistency` 0–10.000 ms. `mode` hanya `uji`, `uji-T1…T4`, `maraton`, atau `harian-YYYYMMDD`.
+  - `uji*`: `avg` 100–10.000 ms, `correct` 3–5, `score` 0–9.000.
+  - `maraton`: `avg == 0`, `correct` 0–100, `score` 0–300.000.
+  - `harian-*`: `avg == 0`, `correct == 7`, `score` 0–31.500.
+- **Tebak Kata** (`kata_records`/`kata_daily`): `name`/`avatar`/`ts` seperti atas; `menang` boolean; `mode` hanya `Misi harian`, `Latihan bebas`, `Ekspedisi`, `Ekspedisi · n/5 sektor`, atau `latihan` (rekor lama). `panjang` 0–6; non-Ekspedisi `percobaan` 0–7 dan `score` 0–200; Ekspedisi `percobaan` 0–5 dan `score` 0–2.000.
+- **Susun Kata** (`susun_records`/`susun_daily`): `name`/`avatar`/`ts` seperti atas; `mode` hanya `Latihan Bebas`, `Tantangan Harian( · YYYYMMDD)?`, `Kampanye( · Level n)?`, `Kata Panjang`, `Race Unik`, `Co-op Bersama`, atau `latihan` (rekor lama). `kata` 0–500, `bintang` 0–3; `score` 0–5.000 untuk solo/kampanye dan 0–10.000 untuk Race/Co-op. Dasar angka: 2.000 rak simulasi memberi skor rak maksimum 2.526 dan 311 kata.
+- **Piksel Prix** (G9) **tidak punya koleksi rekor global**: rekor dan setelan hanya tersimpan di `user_data/{uid}` untuk pemain terdaftar (tamu: memori tab). Ini sesuai keputusan Fase C pada dokumen perencanaan.
+
 Semua koleksi lain ditolak oleh aturan penutup `match /{document=**} { allow read, write: if false; }`. Koleksi baru harus ditambahkan eksplisit.
 
 ---
@@ -133,6 +148,13 @@ Aplikasi ini memakai kunci data seperti `multiply:10` sebagai kunci logis; semua
 | `nusantara:party` | `ns_players` (`mode.party.score`) | `score` turun | Nusantara |
 | `nusantara:coop` | `ns_players` (`mode.coop.score`) | `score` turun | Nusantara |
 | `nusantara:week` | `ns_players` (`wk.score`) | `score` turun | Nusantara |
+| `refleks:solo` / `refleks:daily` | `refleks_records` / `refleks_daily` | `score` turun | G6 (terdaftar) |
+| `refleks:duel` | `refleks_duel_wins` | `wins` turun | G6 duel |
+| `kata:solo` / `kata:daily` / `kata:ekspedisi` | `kata_records` / `kata_daily` / `kata_records` | `score` turun | G7 (terdaftar) |
+| `kata:duel` | `kata_duel_wins` | `wins` turun | G7 Sandi |
+| `susun:bebas` / `:harian` / `:level` / `:panjang` / `:race` / `:coop` | `susun_records` / `susun_daily` / … | `score` turun | G8 (terdaftar) |
+| `susun:duel` | `susun_duel_wins` | `wins` turun | G8 Race |
+| rekor Piksel | `user_data/{uid}` (`piksel.rekor`) | — | G9 (terdaftar) |
 
 ⚠️ **Catatan G1 duel:** aplikasi rujukan **tidak** punya koleksi `multiply_duel_wins`; papan kemenangan G1 di aplikasi rujukan hanya lokal. Karena itu `firestore.rules` hanya memuat papan kemenangan duel untuk G2 dan G3. Bila ingin papan duel G1 juga online, tambahkan koleksi `multiply_duel_wins` dengan aturan yang identik dengan `knowledge_duel_wins`, lalu sesuaikan adapter.
 
@@ -174,6 +196,24 @@ Aplikasi ini memakai kunci data seperti `multiply:10` sebagai kunci logis; semua
 ```
 
 Batas: `name` 1–24 karakter, `avatar` 0–16 karakter, waktu 0–31.536.000 detik, hitungan 0–9.999, `score` −100.000…100.000.
+
+Rekor G6–G8 memakai bentuk berikut (`uid` opsional, wajib sama dengan penulis):
+
+```js
+// refleks_records / refleks_daily
+{ name: "Pemain", avatar: "🦊", score: 7500, avg: 250, consistency: 12.3,
+  correct: 5, mode: "uji-T1", ts: 1731234567890, uid: "<auth-uid>" }
+
+// kata_records / kata_daily
+{ name: "Pemain", avatar: "🦊", score: 180, percobaan: 2, panjang: 6,
+  menang: true, mode: "Latihan bebas", ts: 1731234567890 }
+
+// susun_records / susun_daily
+{ name: "Pemain", avatar: "🦊", score: 1200, kata: 80, bintang: 2,
+  mode: "Latihan Bebas", ts: 1731234567890 }
+```
+
+Batas lengkap ada di §2.6. `js/core/cloud.js` melakukan `clamp` dengan batas yang sama sebelum menulis (T4).
 
 ### 4.2 Kemenangan duel
 
@@ -306,6 +346,13 @@ Jalankan uji minimal berikut:
 | `set` `players/{uid}` milik orang lain | **ditolak** |
 | `list` koleksi `players` | **ditolak** |
 | `set` `players/{uid}/gameStats/{gameId}` dengan `uid` beda | **ditolak** |
+| `add` ke `refleks_records` tanpa Auth | **ditolak** |
+| `add` ke `refleks_records` `uji-T1`, `avg: 80` | **ditolak** (minimal 100 ms) |
+| `add` ke `refleks_daily` `harian-20261130`, `correct: 7`, `score: 31500` | **diterima** |
+| `add` ke `kata_records` `Latihan bebas`, `score: 200`, `panjang: 6` | **diterima** |
+| `add` ke `kata_daily` `Ekspedisi · 5/5 sektor`, `score: 2001` | **ditolak** |
+| `add` ke `susun_records` `Race Unik`, `score: 10000`, `kata: 500` | **diterima** |
+| `add` ke `susun_daily` `Latihan Bebas`, `score: 5001` | **ditolak** |
 | `add` ke `records_10` dengan `time: "cepat"` | **ditolak** |
 | `add` ke `knowledge_records` dengan `score: 7.3` | **diterima** |
 | `set` `knowledge_duel_wins/{id}` dengan `wins: 1` | **diterima** (create) |
@@ -336,7 +383,7 @@ Jalankan uji minimal berikut:
 
 ## 6. Batas keamanan yang perlu diketahui
 
-1. **Rules bukan anti-cheat.** Rekor permanen G1–G4, Memo, profil, **dan room duel G1–G3** sekarang mensyaratkan Auth + UID pemilik, jadi tamu tidak bisa menulis. Pemain terdaftar masih bisa mengirim progres/skor palsu dari UID-nya sendiri; rules hanya menolak bentuk salah, field asing, nilai di luar rentang, penulisan ulang soal, dan akses ke slot/profil orang lain. Data Nusantara lama tetap tanpa login.
+1. **Rules bukan anti-cheat.** Rekor permanen G1–G8, Memo, profil, **dan room duel G1–G8** sekarang mensyaratkan Auth + UID pemilik, jadi tamu tidak bisa menulis. Pemain terdaftar masih bisa mengirim progres/skor palsu dari UID-nya sendiri; rules hanya menolak bentuk salah, field asing, nilai di luar rentang, penulisan ulang soal, dan akses ke slot/profil orang lain. Data Nusantara lama tetap tanpa login; Piksel hanya memakai `user_data/{uid}`.
 2. **Skor dihitung di klien.** Tidak ada Cloud Function yang memverifikasi hasil permainan. Untuk papan kompetitif, pindahkan validasi skor ke server (Cloud Functions/Cloud Run) dan wajibkan Auth.
 3. **PIN Nusantara dikelola klien.** `fails` dan `lockUntil` ditulis oleh klien, jadi pembatasan percobaan PIN bisa dilewati dengan memodifikasi klien. Hash PIN tidak bisa dibaca massal (`list` ditolak), tetapi brute-force per nama masih mungkin. Mitigasi jangka panjang: verifikasi PIN di Cloud Function + App Check.
 4. **Kode room bukan rahasia.** Siapa pun yang mengetahui kode dan memiliki profil terdaftar bisa membaca room serta bergabung jika slot `guest` masih kosong. Aturan mengunci UID ke slot masing-masing dan mencegah perubahan identitas/soal, tetapi tidak memverifikasi bahwa pemain benar-benar menjawab sendiri.

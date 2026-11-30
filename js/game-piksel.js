@@ -199,6 +199,7 @@
             '<button class="btn btn--primary" type="button" data-pk="drive">Mulai balapan <span aria-hidden="true">→</span></button>' +
             '<button class="btn" type="button" data-pk="latihan">Latihan A1</button>' +
             '<button class="btn" type="button" data-pk="debug">Setelan F2</button>' +
+            '<button class="btn btn--ghost" type="button" data-pk="gas-manual" aria-pressed="' + !!p.gasManual + '">Gas Manual: ' + (p.gasManual ? 'aktif' : 'mati') + '</button>' +
             '</div></section>' +
             '<section class="pk-pick" aria-label="Pemilih sirkuit">' +
             '<div class="pk-pick__head"><h2>Pilih sirkuit</h2>' +
@@ -803,6 +804,10 @@
             else if (act === 'ulang') startDrive(state && state.track ? state.track.id : undefined);
             else if (act === 'latihan') startDrive('latihan');
             else if (act === 'pilih') pilihSirkuit(el.dataset.track);
+            else if (act === 'gas-manual') {
+                putPrefs({ gasManual: !prefs().gasManual });
+                paint(homeHtml());
+            }
             else if (act === 'home') gotoHome();
             else if (act === 'selesai') selesaiBalapan(false);
             else if (act === 'jeda') toggleJeda();

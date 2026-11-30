@@ -233,7 +233,7 @@
         var isSecond = challenge.twoTargets && i === second;
         var isFake = fake && i === second;
         html += '<button class="rf-box' + (isTarget ? ' is-lit rf-box--' + litColor : '') +
-          (isSecond ? ' rf-box--' + other + (isFake ? ' is-fake' : ' is-lit') : '') + '" type="button" tabindex="-1" data-box="' + i + '">' +
+          (isSecond ? ' rf-box--' + other + (isFake ? ' is-fake' : ' is-lit') : '') + '" type="button" tabindex="' + (type === 'T4' ? 0 : -1) + '" data-box="' + i + '">' +
           (prefs().colorBlind ? '<b>' + (isTarget ? litColor.toUpperCase() : isSecond ? other.toUpperCase() : '—') + '</b>' : '') +
           '</button>';
       }
@@ -399,12 +399,28 @@
       }
       raf = requestAnimationFrame(frame);
     }
+    // T4 juga bisa dijawab dengan keyboard saat kotak mendapat fokus.
+    function onKey(ev) {
+      if (type !== 'T4' || done || cancelled) return;
+      if (ev.key !== 'Enter' && ev.key !== ' ') return;
+      var box = ev.target && ev.target.closest ? ev.target.closest('[data-box]') : null;
+      if (!box) return;
+      ev.preventDefault();
+      var rect = box.getBoundingClientRect();
+      onPointer({
+        timeStamp: performance.now(), target: box, cancelable: true,
+        clientX: rect.left + rect.width / 2, clientY: rect.top + rect.height / 2,
+        preventDefault: function () {}
+      });
+    }
     function cleanup() {
       cancelAnimationFrame(raf);
       node.removeEventListener('pointerdown', onPointer);
+      node.removeEventListener('keydown', onKey);
       if (activeTrial === cleanup) activeTrial = null;
     }
     node.addEventListener('pointerdown', onPointer, { passive: false });
+    node.addEventListener('keydown', onKey);
     drawWait(type === 'T1' ? 'TUNGGU HIJAU' : 'BERSIAP');
     activeTrial = cleanup;
     raf = requestAnimationFrame(frame);
@@ -674,7 +690,7 @@
       score: state.score, avg: 0, consistency: K.consistency(state.trials.map(function (t) { return num(t.ms); })),
       correct: state.trials.length, mode: 'harian-' + state.seed
     });
-    if (S.markDaily) S.markDaily(state.seed, state.score);
+    if (S.markDaily) S.markDaily('refleks-' + state.seed, state.score);
     S.recordActivity({ game: 'refleks', label: 'Harian Refleks', value: num(state.score) + ' poin' });
     setGuard(false);
     paint(
@@ -728,6 +744,18 @@
         var offset = Math.min(80, Math.max(0, K.median(samples)));
         putPrefs({ calibration: Math.round(offset) });
         sfx('win');
+        setGuard(false);
+        paint(
+          '<div class="rf-result">' +
+            '<span class="eyebrow">Kalibrasi selesai</span>' +
+            '<h2>Offset ' + Math.round(offset) + ' ms</h2>' +
+            '<p class="rf-note">Nilai median dari 8 ketukan tersimpan (maksimal 80 ms).</p>' +
+            '<div class="rf-actions">' +
+              '<button class="btn btn--ghost" type="button" data-rf-calibrate>Ulangi kalibrasi</button>' +
+              '<button class="btn" type="button" data-rf-home>Kembali</button>' +
+            '</div>' +
+          '</div>'
+        );
         UI.toast({ type: 'success', title: 'Kalibrasi selesai', msg: 'Offset disimpan: ' + Math.round(offset) + ' ms (maksimal 80 ms).' });
         return;
       }
@@ -1285,10 +1313,21 @@
       var patch = {};
       patch[key] = !prefs()[key];
       putPrefs(patch);
-      renderHome();
+      // Perbarui status tanpa menggambar ulang layar: sesi/duel yang jalan
+      // tidak boleh hilang hanya karena mengubah preferensi.
+      $$('[data-rf-toggle]').forEach(function (chip) {
+        chip.setAttribute('aria-pressed', String(!!prefs()[chip.dataset.rfToggle]));
+      });
+      var box = content();
+      if (box) box.classList.toggle('rf--colorblind', !!prefs().colorBlind);
       return;
     }
-    if (t.hasAttribute('data-rf-calibrate')) { ev.preventDefault(); calibrate(); return; }
+    if (t.hasAttribute('data-rf-calibrate')) {
+      ev.preventDefault();
+      renderHome();
+      calibrate();
+      return;
+    }
     if (t.hasAttribute('data-rf-mode')) {
       ev.preventDefault();
       var mode = t.dataset.rfMode;

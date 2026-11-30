@@ -12,6 +12,12 @@
   var lastRoute = 'hub';
   var guard = null;
   var rendering = false;
+  var prepare = function () { return Promise.resolve(true); };
+
+  /** Hook pemuat malas: dipanggil sebelum rute diterapkan. */
+  R.setPrepare = function (fn) {
+    prepare = typeof fn === 'function' ? fn : function () { return Promise.resolve(true); };
+  };
 
   function parseHash() {
     var hash = window.location.hash.replace(/^#\/?/, '');
@@ -147,6 +153,9 @@
       if (!ok) return false;
     }
     params = params || {};
+    // T3: skrip rute dimuat lebih dulu. URL tidak diubah bila pemuatan gagal.
+    var ready = await prepare(route, params);
+    if (ready === false) return false;
     var state = { route: route, params: params };
     var url = '#/' + route;
     try {
@@ -160,6 +169,24 @@
     return true;
   };
 
+  function rollbackCurrent() {
+    try {
+      window.history.pushState({ route: current.route, params: current.params }, '', '#/' + current.route);
+    } catch (e) { /* ignore */ }
+  }
+
+  function followPrepared(target, rollback) {
+    Promise.resolve().then(function () {
+      return prepare(target.route || 'hub', target.params || {});
+    }).then(function (ok) {
+      if (ok === false) {
+        if (rollback) rollback();
+        return;
+      }
+      apply(target.route || 'hub', target.params || {});
+    });
+  }
+
   function handlePop(event) {
     var state = event.state;
     if (!state || !state.route) {
@@ -169,26 +196,31 @@
       var target = state;
       R.confirmGuard().then(function (ok) {
         if (!ok) {
-          try {
-            window.history.pushState({ route: current.route, params: current.params }, '', '#/' + current.route);
-          } catch (e) { /* ignore */ }
+          rollbackCurrent();
           return;
         }
-        apply(target.route || 'hub', target.params || {});
+        followPrepared(target, rollbackCurrent);
       });
       return;
     }
-    apply(state.route || 'hub', state.params || {});
+    followPrepared(state, rollbackCurrent);
   }
 
   R.start = function () {
     var initial = parseHash();
-    if (!routes[initial.route]) initial = { route: 'hub', params: {} };
-    try {
-      window.history.replaceState({ route: initial.route, params: initial.params }, '', '#/' + initial.route);
-    } catch (e) { /* ignore */ }
-    apply(initial.route, initial.params);
-    window.addEventListener('popstate', handlePop);
+    // T3: jangan jatuhkan rute ke hub sebelum skripnya sempat mendaftar.
+    return Promise.resolve().then(function () {
+      return prepare(initial.route, initial.params);
+    }).then(function (ok) {
+      if (ok === false) return false;
+      if (!routes[initial.route]) initial = { route: 'hub', params: {} };
+      try {
+        window.history.replaceState({ route: initial.route, params: initial.params }, '', '#/' + initial.route);
+      } catch (e) { /* ignore */ }
+      apply(initial.route, initial.params);
+      window.addEventListener('popstate', handlePop);
+      return true;
+    });
   };
 
   R.onLinkClick = function (route) {

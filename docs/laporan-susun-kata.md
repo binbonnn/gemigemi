@@ -8,14 +8,23 @@ mengedit `js/data/susun-words.js`.
 | Panjang | Jumlah |
 | --- | ---: |
 | 3 huruf | 1195 |
-| 4 huruf | 3482 |
-| 5 huruf | 8969 |
-| 6 huruf | 9291 |
-| 7 huruf | 10469 |
-| 8 huruf | 10560 |
-| **Total** | **43966** |
+| 4 huruf | 3489 |
+| 5 huruf | 9006 |
+| 6 huruf | 9321 |
+| 7 huruf | 10504 |
+| 8 huruf | 10623 |
+| **Total** | **44138** |
 
-Kata kunci 6–8 huruf: **405** kata.
+Kata kunci 6–8 huruf: **408** kata.
+
+Kamus validasi dan kata kunci rak memakai daftar blokir terpisah. Pencocokan
+blokir memakai kata utuh, sehingga `pantai`, `lantai`, dan `rantai` tidak
+lagi gugur karena mengandung `tai`. `anjing` dan `bodoh` boleh diketik,
+tetapi tidak dipakai sebagai kata kunci rak. Makian sebenarnya tetap diblokir.
+
+30 contoh kata yang kembali masuk kamus setelah perbaikan T2:
+
+anjing, babi, bantai, bodoh, detail, gaya, gayung, gontai, hantai, intai, lantai, monyet, pantai, partai, petai, rantai, retail, santai, satai, saweran, setang, taifun, taipan, teratai, untai, untaian, berantai, bergaya, beruntai, berbabil
 
 Sumber data: daftar entri KBBI yang disaring lewat
 `tools/build-susun-words.js` menjadi huruf `a–z`, panjang 3–8, tanpa duplikat
@@ -49,23 +58,23 @@ kfr, tap, kah, lid, mam, tip, kim, dtw, usi, kbh, hal, atf, eru, jip, wai, lut, 
 
 ### 4 huruf (50 sampel)
 
-mano, duri, pers, pere, udik, usil, krah, leka, yolk, ulun, kial, dobo, dara, itam, apus, kala, saki, rapi, issi, ikuh, real, sten, kade, kuap, mera, uuhc, koki, jaro, taur, rasa, gudi, prsi, amit, grup, ajek, abor, baca, cika, tuli, gani, amot, beli, seti, spin, soka, kkgj, taha, bksn, rahu, jina
+mano, duru, pers, peri, udet, usik, krae, leka, yolk, ulos, kial, dojo, dari, issn, arab, kaku, saku, rapu, isra, ikkt, reba, step, kada, kuap, mere, uuhc, koki, jari, taup, rase, gude, pruf, amit, grip, ajen, abor, baca, cika, tule, gano, amot, beli, setu, spmb, soke, kkgj, tahi, bksn, raib, jila
 
 ### 5 huruf (50 sampel)
 
-ampuh, umpuk, sepak, rubel, kanaf, pipil, gundu, lepik, kapuk, abuja, aglet, jamda, kurok, abila, pahul, polah, kekal, barel, ritus, kover, rival, lorot, disko, gedat, manga, jobak, palsu, lokos, calir, diler, sulap, wafer, ascun, pamah, kopal, pugak, bular, semek, duvet, jarum, cerap, tasak, janji, askes, labuh, ironi, cinta, rijal, kuaci, siluk
+ampul, umpil, sepam, rubik, kamla, pipet, gumba, lepek, kapok, abuja, agogo, jamak, kurdi, abila, pahar, pokta, kejen, baren, riung, kotai, riwan, lopor, disup, gebot, mando, jisim, palka, lokek, calir, diler, sulbi, wafel, asean, palun, konte, pueyd, bulan, semen, duwet, jarak, cerap, tasai, janah, askot, laban, ipung, cinta, rikuh, kroma, simai
 
 ### 6 huruf (50 sampel)
 
-remedi, nisbah, aramba, tengik, rumpun, keluai, satire, gadget, miliar, pailan, gingsi, berapa, rotasi, persia, revisi, numbas, rantau, lektor, olakan, lamang, balkan, gencat, burori, kurium, monodi, strata, julung, timpal, kanjar, mualif, terada, deging, optika, pantar, bajawa, pelaif, akresi, mortir, binjas, sereat, toilet, kilera, butang, aliran, pektik, bahaya, genyot, sangli, mursal, andara
+rempah, nituro, ararut, tengar, rumung, keluak, satori, gadron, milyar, pakang, gintir, berapi, rubela, persil, riadah, nuriah, ranyah, lelabi, oliman, lamban, balkas, gencet, busami, kursif, montit, stovia, jumawa, timbus, kanjal, muasal, teraan, deiyai, orasio, pantek, bajing, pelaku, akresi, mosaik, binmas, sereat, todolo, kiloan, butulu, aliyah, pelabi, bahela, gepeng, sangsi, murung, andaru
 
 ### 7 huruf (50 sampel)
 
-pustaka, gangsal, pemesan, lembaga, penutup, identik, kacauan, bedegap, cokekan, takisme, lungkah, intrusi, jinjing, sangkut, paranim, harapan, wangkot, ujungan, gimbang, beroleh, aneroid, lempung, sirobok, solokan, bertepi, semeleh, kujarat, sukulen, tokalan, aerator, mutator, lozenge, jalaran, berotan, keretut, ambelau, zarafah, gerohok, elektif, bacaleg, nirguna, jinayah, melapur, otoskop, pengali, sekstet, serupih, perahap, mentung, optimal
+pustaka, gangsar, pemeras, lembata, penusuk, idealis, kabumuh, bedegap, cokelat, takigen, lungkum, intikad, jingkik, sanglir, paramen, harakah, wangkot, ujungan, giliran, beroleh, aneroid, lemukat, sirkuit, solider, bertepi, semejak, kukuran, suksesi, tokalan, aeolian, mutamad, luangan, jalalah, berotak, keriaan, ambelau, zarafah, gerogot, elektro, bacaleg, niobium, jimakir, melarah, otorita, pengaku, seksama, serupih, perahan, menuami, optimal
 
 ### 8 huruf (50 sampel)
 
-sejambar, menyurut, jelengar, bengkeng, ekbalium, pencarak, mukamuga, terbesar, pengeram, menakari, berderik, tergores, berkeruh, berpijah, teleseri, mengucil, caprakad, yeretuar, rangkang, maturasi, mangaruh, pelanjut, terhunus, takalami, menjajal, mengetip, tipograf, mengujut, turuwara, sepakbor, jerambah, berimbuh, memumpun, tribrata, gelumpai, sedenter, bergurau, saliwang, terpijak, menghaki, medialis, melesang, malaikat, manostat, merambah, preambul, termalas, menunduk, menyudip, mengedip
+sejarawi, menyusup, jembrana, bengkong, ekliptis, pencegah, mukjizat, terberat, pengereh, menambat, berderis, tergolek, berkeruh, berpijar, telerang, mengudap, carancam, yeretuar, rangking, megabita, manortor, pelaspas, terhirup, takakrab, menjamah, mengetsa, tipiring, mengular, turunani, sepandri, jerempak, berimbas, memusiki, trembesi, gembleng, sedingin, bergurah, salumpit, terpetik, menghias, megibung, melincam, mamodali, marathon, merambut, predator, termahal, menunjam, menyukat, mengedub
 
 ## Status validasi otomatis
 

@@ -133,7 +133,8 @@
   /* ---------------- Statistik & lencana ---------------- */
   function totalRonde(st) {
     return num(st.bebasPlayed, 0) + Object.keys(st.harian || {}).length +
-      num(st.levelPlayed, 0) + num(st.panjangPlayed, 0);
+      num(st.levelPlayed, 0) + num(st.panjangPlayed, 0) +
+      num(st.racePlayed, 0) + num(st.coopPlayed, 0);
   }
 
   function harianStreak(st) {
@@ -200,7 +201,7 @@
       title: 'Usul kata',
       subtitle: 'Usulan kata Indonesia yang menurutmu layak masuk kamus.',
       body: '<label class="su-formlabel">Kata (3–8 huruf a–z)' +
-        '<input id="suUsulInput" maxlength="8" autocomplete="off" spellcheck="false" placeholder="misalnya nusantara"></label>' +
+        '<input id="suUsulInput" maxlength="8" autocomplete="off" spellcheck="false" placeholder="misalnya nusa"></label>' +
         '<p class="su-note" id="suUsulError" aria-live="polite">Disimpan di daftar tinjauan tab ini, bukan di localStorage.</p>',
       actions: [
         { label: 'Batal', value: null },
@@ -354,7 +355,7 @@
   /* ---------------- Statistik ---------------- */
   function renderStats() {
     var st = stats();
-    var keys = ['susun:bebas', 'susun:harian', 'susun:level', 'susun:panjang', 'susun:coop'];
+    var keys = ['susun:bebas', 'susun:harian', 'susun:level', 'susun:panjang', 'susun:race', 'susun:coop'];
     var rows = keys.map(function (key) {
       var best = S.bestScore ? S.bestScore(key) : null;
       return '<div><span>' + esc(LABEL_MODE[key.split(':')[1]] || key) + '</span><strong>' +
@@ -405,6 +406,16 @@
     if (mode === 'harian') {
       dateKey = C.wibDateKey();
       var sudah = (stats().harian || {})[dateKey];
+      // T4: kunci lama memakai tanggal polos; terima lewat awalan "susun-".
+      if (!sudah && S.getDaily) {
+        var penanda = S.getDaily('susun-' + dateKey);
+        if (penanda) {
+          sudah = {
+            skor: num(penanda.score, 0), kata: num(penanda.kata, 0), persen: 0,
+            bintang: 0, terlewat: [], total: 0, tanggal: dateKey
+          };
+        }
+      }
       if (sudah) {
         UI.toast({ type: 'info', title: 'Misi harian sudah dimainkan', msg: 'Kamu bisa melihat hasilnya besok.' });
         state.mode = mode;
@@ -880,6 +891,7 @@
         total: state.rack.kataValid.length, maks: maks, terlewat: terlewat
       };
       st.harianBest = Math.max(num(st.harianBest, 0), state.skor);
+      if (S.markDaily) S.markDaily('susun-' + state.dateKey, state.skor);
       label += ' · ' + state.dateKey;
     } else if (mode === 'level') {
       st.level = st.level || {};
@@ -1048,6 +1060,11 @@
   }
 
   function onKey(e) {
+    if (e.key === 'Enter' && e.target && e.target.id === 'suKode') {
+      e.preventDefault();
+      joinRaceRoom();
+      return;
+    }
     if (!state || state.layar !== 'play' || !state.playing) return;
     var tag = (e.target && e.target.tagName || '').toUpperCase();
     if (tag === 'INPUT' || tag === 'TEXTAREA' || e.ctrlKey || e.metaKey || e.altKey) return;
@@ -1082,12 +1099,20 @@
 
   function onDrop(e) {
     if (!drag) return;
-    if (overEntry(e.clientX, e.clientY) && e.preventDefault) e.preventDefault();
+    var masuk = overEntry(e.clientX, e.clientY);
+    if (masuk && e.preventDefault) e.preventDefault();
     var idx = drag.idx;
     drag = null;
     var entry = $('[data-su-entry]');
     if (entry) entry.classList.remove('is-drop');
-    if (state && state.playing) tambahHuruf(state.rack.huruf[idx], idx);
+    // Sama seperti drag sentuh: ubin hanya masuk bila dilepas di dalam entry.
+    if (masuk && state && state.playing) tambahHuruf(state.rack.huruf[idx], idx);
+  }
+
+  function onDragEnd() {
+    drag = null;
+    var entry = $('[data-su-entry]');
+    if (entry) entry.classList.remove('is-drop');
   }
 
   function onPointerDown(e) {
@@ -1194,7 +1219,13 @@
     if (!self || self.seat !== 'host' || !NET) return;
     self.joker = !self.joker;
     self.ready = false;
-    NET.patch({ joker: self.joker }).catch(fail);
+    // Mengubah opsi membatalkan status siap kedua kursi, agar ronde tidak
+    // dimulai dengan kesepakatan Joker lama.
+    var patch = { joker: self.joker };
+    patch[self.seat + '.ready'] = false;
+    patch[otherSeat() + '.ready'] = false;
+    NET.patch(patch).catch(fail);
+    NET.send('siap', { epoch: self.epoch, joker: self.joker, siap: false }).catch(function () {});
     renderLobby(self.code);
   }
 
@@ -2181,9 +2212,9 @@
       }).length;
     var menang = aku > lawan;
     var st = stats();
-    st.racePlayed = num(st.racePlayed, 0) + 1;
     st.raceBest = Math.max(num(st.raceBest, 0), aku);
     st.raceWins = num(st.raceWins, 0) + (menang ? 1 : 0);
+    st.racePlayed = num(st.racePlayed, 0) + 1;
     st.xp = num(st.xp, 0) + aku;
     st.totalKata = num(st.totalKata, 0) + kata;
     refreshBadges(st);
@@ -2205,6 +2236,7 @@
         '</div>' +
         '<div class="su-actions">' +
           '<button class="su-primary" type="button" data-su="net-rematch">Rematch · rak baru</button>' +
+          '<button type="button" data-su="usul">Usul kata</button>' +
           '<button type="button" data-su="back">Kembali ke beranda</button>' +
         '</div>' +
       '</section>'
@@ -2319,6 +2351,8 @@
         track(function () { host.removeEventListener('dragover', onDragOver); });
         host.addEventListener('drop', onDrop);
         track(function () { host.removeEventListener('drop', onDrop); });
+        host.addEventListener('dragend', onDragEnd);
+        track(function () { host.removeEventListener('dragend', onDragEnd); });
         host.addEventListener('pointerdown', onPointerDown);
         track(function () { host.removeEventListener('pointerdown', onPointerDown); });
         document.addEventListener('keydown', onKey);

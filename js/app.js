@@ -12,6 +12,19 @@
   var PU = GH.profileUI;
   var NS = GH.nsLegacyData || GH.nsData;
 
+  /* T3: hanya skrip besar dan skrip game 6–9 yang dimuat saat rute dibuka.
+     G1, G4, dan G5 sengaja tetap eager supaya perilakunya tidak berubah. */
+  var ROUTE_SCRIPTS = {
+    knowledge: ['js/data/knowledge.js'],
+    advmath: ['js/data/advmath.js'],
+    refleks: ['js/data/refleks-core.js', 'js/game-refleks.js'],
+    kata: ['js/data/kata-core.js', 'js/data/words.js', 'js/game-kata.js'],
+    susun: ['js/data/susun-words.js', 'js/data/susun-core.js', 'js/game-susun.js'],
+    piksel: ['js/data/piksel-config.js', 'js/data/piksel-core.js', 'js/data/piksel-tracks.js', 'js/game-piksel.js']
+  };
+  var MODULE_FOR_ROUTE = { refleks: 'refleks', kata: 'kata', susun: 'susun', piksel: 'piksel' };
+  var inited = {};
+
   var GAMES = {
     multiply: {
       name: 'Perkalian 1–10', short: 'Perkalian', icon: '✕', href: 'multiply',
@@ -876,19 +889,55 @@
     return LB_GROUPS[route] ? route : 'multiply';
   }
 
+  /* ---------------- Pemuat malas per rute (T3) ---------------- */
+  function showLoadingView(route) {
+    var target = document.querySelector('[data-view="' + route + '"]');
+    if (!target) return null;
+    $$('.view').forEach(function (view) { view.hidden = view !== target; });
+    target.hidden = false;
+    return target;
+  }
+
+  function initLazyModule(route) {
+    var name = MODULE_FOR_ROUTE[route];
+    if (!name || inited[name]) return true;
+    var mod = GH[name];
+    if (!mod || typeof mod.init !== 'function') return false;
+    try {
+      mod.init();
+      inited[name] = true;
+      return true;
+    } catch (err) {
+      console.error('[Game Hub] Inisialisasi ' + name + ' gagal:', err);
+      return false;
+    }
+  }
+
+  function prepareRoute(route) {
+    var list = ROUTE_SCRIPTS[route];
+    if (!list || !list.length) return Promise.resolve(true);
+    var host = showLoadingView(route);
+    var label = 'Memuat ' + ((GAMES[route] && GAMES[route].name) || route) + '…';
+    return GH.loader.load(list, { host: host, label: label }).then(function (ok) {
+      if (!ok) return false;
+      if (!initLazyModule(route)) {
+        console.error('[Game Hub] Modul tidak siap untuk rute: ' + route);
+        return false;
+      }
+      return true;
+    });
+  }
+
   /* ---------------- Boot ---------------- */
   function boot() {
     if (GH.audio) GH.audio.setEnabled(S.getSettings().sound);
     applySettings();
     UI.initStarfield($('#starfield'));
 
+    // G1, G4, G5 tetap eager; G6–G9 di-init sekali setelah skripnya siap.
     if (GH.quiz) GH.quiz.init();
     if (GH.memo) GH.memo.init();
     if (GH.nusantara) GH.nusantara.init();
-    if (GH.refleks) GH.refleks.init();
-    if (GH.kata) GH.kata.init();
-    if (GH.susun) GH.susun.init();
-    if (GH.piksel) GH.piksel.init();
 
     R.register('hub', {
       title: '',
@@ -950,7 +999,8 @@
       applyCloudStatus({ phase: 'disabled', label: 'Mode lokal', enabled: false, projectId: '', authLabel: '', sdk: '', writes: 0, writeErrors: 0 });
     }
 
-    R.start();
+    R.setPrepare(prepareRoute);
+    return R.start();
   }
 
   GH.app = {

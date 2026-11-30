@@ -4,7 +4,7 @@
    Sumber contoh: daftar entri KBBI (list_1.0.0.txt) dari
    github.com/damzaky/kumpulan-kata-bahasa-indonesia-KBBI.
    Data disaring ke a–z, panjang 3–8, tanpa duplikat dan kata
-   blokir. Daftar yang dihasilkan WAJIB diverifikasi manusia.
+   blokir kata utuh. Daftar yang dihasilkan WAJIB diverifikasi manusia.
    ========================================================= */
 'use strict';
 
@@ -14,15 +14,25 @@ const path = require('path');
 const SRC = process.argv[2] || 'C:/Users/USER/AppData/Local/Temp/opencode/kbbi-list.txt';
 const OUT = path.resolve(__dirname, '../js/data/susun-words.js');
 
-// Kata kasar, SARA, atau terlalu sensitif untuk game santai. pencocokan
-// memakai substring supaya bentuk berimbuhan ikut terbuang.
-const BLOCK = [
-  'anjing', 'babi', 'bajingan', 'bangsat', 'bejad', 'bego', 'bodoh',
-  'brengsek', 'goblok', 'kampret', 'keparat', 'monyet', 'tolol', 'tai',
-  'sic', 'sialan', 'laknat', 'haram', 'kafir', 'setan', 'iblis', 'bunuh',
-  'perkosa', 'pembunuh', 'penjara', 'terpidana', 'mabuk',
-  'sawer', 'sundel', 'pelacur', 'homoseks', 'lesbi', 'gay'
+// Dua tingkat penyaringan. Pencocokan selalu kata utuh: sebuah entri hanya
+// membuang kata yang persis sama, bukan kata yang mengandung entri itu.
+// VALID_BLOCK = makian/vulgar/SARA yang tidak boleh masuk kamus validasi.
+const VALID_BLOCK = [
+  'bangsat', 'bejad', 'bego', 'brengsek', 'goblok', 'kampret', 'keparat',
+  'tolol', 'tai', 'sic', 'sialan', 'laknat', 'haram', 'kafir', 'setan',
+  'iblis', 'bunuh', 'perkosa', 'pembunuh', 'penjara', 'terpidana', 'mabuk',
+  'sawer', 'sundel', 'pelacur', 'homoseks', 'lesbi', 'gay',
+  // Bentuk turunan eksplisit dari akar di atas; bukan pencocokan substring.
+  'membunuh', 'pembunuhan', 'memperkosa', 'perkosaan', 'memenjara',
+  'penjarakan', 'menghukum', 'menganiaya', 'penganiayaan'
 ];
+
+// Kunci rak lebih ketat: kata yang boleh diketik pemain belum tentu layak
+// menjadi kata kunci. "anjing", "bodoh", "babi", dan "monyet" sengaja
+// dikecualikan hanya dari daftar kunci.
+const KUNCI_BLOCK = VALID_BLOCK.concat([
+  'anjing', 'babi', 'bajingan', 'bodoh', 'monyet'
+]);
 
 // Kata kunci 6–8 huruf yang umum dan aman. Kata yang belum ada di daftar
 // KBBI tetap ditambahkan sebagai kurasi builder dan dicatat di laporan.
@@ -148,11 +158,14 @@ const KUNCI_TAMBAHAN2 = [
   'bersifat', 'berwarna', 'berbentuk', 'berukuran'
 ];
 
-function bad(w) {
+function wholeWord(list, w) {
+  return list.indexOf(w) >= 0;
+}
+
+function bad(w, forKeyword) {
   if (!/^[a-z]+$/.test(w) || w.length < 3 || w.length > 8) return true;
-  for (let i = 0; i < BLOCK.length; i++) {
-    if (w.indexOf(BLOCK[i]) >= 0) return true;
-  }
+  if (wholeWord(VALID_BLOCK, w)) return true;
+  if (forKeyword && wholeWord(KUNCI_BLOCK, w)) return true;
   return false;
 }
 
@@ -175,7 +188,7 @@ source.split(/\r?\n/).forEach(function (line) {
 const missingKunci = [];
 const kunci = [];
 KUNCI.concat(KUNCI_TAMBAHAN, KUNCI_TAMBAHAN2, KUNCI_TAMBAHAN3).map(clean).forEach(function (w) {
-  if (bad(w) || w.length < 6 || w.length > 8 || kunci.indexOf(w) >= 0) return;
+  if (bad(w, true) || w.length < 6 || w.length > 8 || kunci.indexOf(w) >= 0) return;
   if (!seen.has(w)) {
     missingKunci.push(w);
     seen.add(w);
@@ -236,7 +249,13 @@ ${(() => { const lines = []; for (let i = 0; i < kunci.length; i += 14) lines.pu
   });
   Object.keys(indeks).forEach(function (s) { indeks[s].sort(); });
 
-  var WORDS = { kata: kata, kunci: kunci, indeks: indeks, kamus: kamus };
+  var blokirValid = ${JSON.stringify(VALID_BLOCK)};
+  var blokirKunci = ${JSON.stringify(KUNCI_BLOCK)};
+
+  var WORDS = {
+    kata: kata, kunci: kunci, indeks: indeks, kamus: kamus,
+    blokir: { valid: blokirValid, kunci: blokirKunci }
+  };
   GH.susunWords = WORDS;
   if (typeof module !== 'undefined' && module.exports) module.exports = WORDS;
   if (typeof window !== 'undefined') window.GH = GH;

@@ -816,10 +816,10 @@
       var refleks = {
         name: name,
         avatar: avatar,
-        score: clampInt(record.score, 0, 1000000, 0),
+        score: clampInt(record.score, 0, 300000, 0),
         avg: clampNum(record.avg, 0, 10000, 0),
         consistency: clampNum(record.consistency, 0, 10000, 0),
-        correct: clampInt(record.correct, 0, 100000, 0),
+        correct: clampInt(record.correct, 0, 100, 0),
         mode: String(record.mode || 'uji').slice(0, 20),
         ts: Date.now()
       };
@@ -831,9 +831,9 @@
       var kata = {
         name: name,
         avatar: avatar,
-        score: clampInt(record.score, 0, 1000000, 0),
-        percobaan: clampInt(record.percobaan, 0, 99, 0),
-        panjang: clampInt(record.panjang, 0, 9, 0),
+        score: clampInt(record.score, 0, 2000, 0),
+        percobaan: clampInt(record.percobaan, 0, 7, 0),
+        panjang: clampInt(record.panjang, 0, 6, 0),
         menang: record.menang === true,
         mode: String((record.meta && record.meta.label) || record.mode || 'latihan').slice(0, 40),
         ts: Date.now()
@@ -846,8 +846,8 @@
       var susun = {
         name: name,
         avatar: avatar,
-        score: clampInt(record.score, 0, 1000000, 0),
-        kata: clampInt(record.kata, 0, 200, 0),
+        score: clampInt(record.score, 0, 10000, 0),
+        kata: clampInt(record.kata, 0, 500, 0),
         bintang: clampInt(record.bintang, 0, 3, 0),
         mode: String((record.meta && record.meta.label) || record.mode || 'latihan').slice(0, 40),
         ts: Date.now()

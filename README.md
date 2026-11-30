@@ -56,16 +56,45 @@ ada di `js/core/firebase-config.js`.
 
 ```bash
 node tools/validate-rules.js
-node tools/test-memo-core.js
-node tools/test-ns-core.js
-node tools/test-refleks-core.js
-node tools/test-kata-core.js
+node tools/test-rules-boundaries.js
 node tools/validate-words.js
-node tools/test-susun-core.js
-node tools/simulate-racks.js
 node tools/validate-susun-words.js
+node tools/simulate-racks.js
+node tools/test-kata-core.js
+node tools/test-refleks-core.js
+node tools/test-susun-core.js
 node tools/test-piksel-core.js
+node tools/test-piksel-tracks.js
+node tools/measure-initial-js.js
+node tools/test-memo-core.js
+node tools/test-memo-cloud-stub.js
+node tools/test-ns-core.js
+node tools/test-ns-boss.js
+node tools/test-ns-cloud-stub.js
+node tools/test-ns-data.js
+node tools/test-ns-fx.js
+node tools/test-ns-id.js
+node tools/test-ns-match.js
+node tools/test-ns-schema.js
+node tools/test-ns-upgrade.js
 ```
+
+Uji browser (membutuhkan server statis di `http://127.0.0.1:4173/` dan Edge;
+ketiganya memakai profil sementara dan stub Firestore/Auth, bukan produksi):
+
+```bash
+node tools/test-lazy-routes.js      # direct link + refresh sembilan rute
+node tools/test-regresi-g1g5.js     # satu sesi penuh G1–G5
+node tools/test-fitur-g6g9.js       # tombol beranda + alur singkat G6–G9
+```
+
+`tools/test-rules-boundaries.js` menjalankan 31 kasus batas rekor G6–G8 dengan
+menerjemahkan subset sintaks Rules; ini **bukan** Firebase Emulator (Java/CLI
+tidak tersedia). `tools/test-lazy-routes.js` membuka sembilan rute lewat browser
+kepala dan memeriksa console; `tools/measure-initial-js.js` mengukur ukuran skrip
+awal. Ketiganya ditulis di [`docs/bukti-uji-node.md`](docs/bukti-uji-node.md)
+dan [`docs/bukti-t3-rute.md`](docs/bukti-t3-rute.md). Ringkasan seluruh hasil ada
+di [`docs/laporan-perbaikan-game-6-9.md`](docs/laporan-perbaikan-game-6-9.md).
 
 `tools/test-kata-core.js` menjalankan tabel Lampiran L1.3 lewat `GH.kata.runTests()`.
 `tools/validate-words.js` memeriksa bentuk, duplikat, dan kata terblokir, lalu
@@ -89,11 +118,12 @@ untuk menguji Balapan Sandi dan Co-op Bergantian dari dua tab.
 ## Daftar kata
 
 Daftar jawaban dan tebakan ada di `js/data/words.js` untuk kata 4, 5, dan 6
-huruf. **Daftar ini masih perlu diverifikasi manusia** untuk ejaan, kelayakan
-sebagai kata Indonesia, dan pengucapan sebelum dipakai produksi. Jumlah kata
-saat ini juga masih di bawah target PRD; detailnya ada di `docs/laporan-kata.md`.
+huruf (3.487 / 9.000 / 9.312 kata valid). Runtime mengekspos `GH.words`;
+`GH.kataWords` tetap ada sebagai alias. **Daftar ini masih perlu diverifikasi
+manusia** untuk ejaan, kelayakan sebagai kata Indonesia, dan pengucapan sebelum
+dipakai produksi. Detailnya ada di `docs/laporan-kata.md`.
 
-Kamus Susun Kata ada di `js/data/susun-words.js` (43.966 kata, 405 kata kunci).
+Kamus Susun Kata ada di `js/data/susun-words.js` (44.138 kata, 408 kata kunci).
 **Seluruh daftar ini wajib diverifikasi manusia** untuk ejaan KBBI, kelayakan
 kata, dan kata yang tidak pantas. Daftar sampel dan asal datanya ada di
 `docs/laporan-susun-kata.md`.
@@ -102,7 +132,7 @@ kata, dan kata yang tidak pantas. Daftar sampel dan asal datanya ada di
 
 - Duel Refleks: `js/game-refleks.js`, `js/data/refleks-core.js`,
   `css/refleks.css`, `js/core/net.js`, koleksi `refleks_*`, kartu/view `refleks`,
-  dan entri papan skor/filter/panduan. Toggle “bonus adik” sudah dihapus total.
+  dan entri papan skor/filter/panduan. Tidak ada tombol “bonus adik”; README lama menyatakan fitur itu dihapus, sementara daftar temuan menyebutnya aktif — statusnya **perlu keputusan pemilik**.
 - Tebak Kata Angkasa: `js/game-kata.js`, `js/data/kata-core.js`,
   `js/data/words.js`, `css/kata.css`, token `--g7`, adapter `GH.kataNet`
   (`kata_rooms`), koleksi `kata_*`, kartu/view `kata`, filter “Kata”,
@@ -123,7 +153,15 @@ kata, dan kata yang tidak pantas. Daftar sampel dan asal datanya ada di
 - `js/core/cloud.js`: payload dan normalisasi rekor `kind: 'susun'`.
 - `firestore.rules`: validasi rekor, kemenangan, dan room susun. **Belum dipublish.**
 - `index.html` dan `harness-g1g3.html`: stylesheet, kartu, view, dan script baru;
-  versi cache dinaikkan (`?v=37` dan `?v=stub-1796047600004`).
+  versi cache dinaikkan (`?v=40` dan `?v=stub-1796047600005`).
+- `js/core/loader.js`, `js/core/router.js`, dan `js/app.js`: G2/G3 malas memuat
+  bank soal dan G6–G9 lengkap dengan core/data saat rute dibuka. `index.html`
+  hanya memuat 28 skrip / 776.969 byte (0,74 MiB) sebelum interaksi; gagal muat
+  menampilkan pesan Indonesia dengan tombol `Coba lagi`.
+- Penanda harian G6–G8 memakai awalan `refleks-`, `kata-`, dan `susun-`.
+  `S.getDaily()` masih menerima kunci lama G6 tanpa awalan. Batas rekor dan
+  label mode G6–G8 ada di [`docs/firebase-security-rules.md`](docs/firebase-security-rules.md);
+  rules **belum dipublish**.
 - Piksel Prix A1 + 10 sirkuit: `js/data/piksel-config.js`,
   `js/data/piksel-core.js`, `js/data/piksel-tracks.js`, `js/game-piksel.js`,
   `css/piksel.css`, token `--g9`, kartu/view `piksel`, filter “Balapan”, board

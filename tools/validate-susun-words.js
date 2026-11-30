@@ -21,12 +21,19 @@ var lines = [];
 function fail(message) { errors.push(message); }
 function warn(message) { warnings.push(message); }
 
-var BLOCK = [
-  'anjing', 'babi', 'bajingan', 'bangsat', 'bejad', 'bego', 'bodoh',
-  'brengsek', 'goblok', 'kampret', 'keparat', 'monyet', 'tolol', 'tai',
-  'sic', 'sialan', 'laknat', 'haram', 'kafir', 'setan', 'iblis', 'bunuh',
-  'perkosa', 'pembunuh', 'penjara', 'terpidana', 'mabuk', 'sawer',
-  'sundel', 'pelacur', 'homoseks', 'lesbi', 'gay'
+var VALID_BLOCK = (words.blokir && words.blokir.valid) || [];
+var KUNCI_BLOCK = (words.blokir && words.blokir.kunci) || [];
+var WAJIB_ADA = ['pantai', 'lantai', 'rantai', 'bodoh', 'anjing'];
+var MAKIAN = ['bangsat', 'brengsek', 'goblok', 'kampret', 'keparat', 'tolol',
+  'tai', 'perkosa', 'pembunuh', 'sundel', 'pelacur'];
+if (!VALID_BLOCK.length || !KUNCI_BLOCK.length) fail('blokir kata tidak diekspor dari js/data/susun-words.js');
+
+// 30 dari 172 entri yang sebelumnya gugur karena pencocokan substring.
+var CONTOH_KEMBALI = [
+  'anjing', 'babi', 'bantai', 'bodoh', 'detail', 'gaya', 'gayung', 'gontai',
+  'hantai', 'intai', 'lantai', 'monyet', 'pantai', 'partai', 'petai', 'rantai',
+  'retail', 'santai', 'satai', 'saweran', 'setang', 'taifun', 'taipan', 'teratai',
+  'untai', 'untaian', 'berantai', 'bergaya', 'beruntai', 'berbabil'
 ];
 
 function check(daftar, label, panjang) {
@@ -41,9 +48,7 @@ function check(daftar, label, panjang) {
     if (item.length !== panjang) { fail(label + ' panjang ' + item.length + ': ' + item); return; }
     if (seen[item]) { fail(label + ' duplikat: ' + item); return; }
     seen[item] = true;
-    for (var b = 0; b < BLOCK.length; b++) {
-      if (item.indexOf(BLOCK[b]) >= 0) { fail(label + ' kata blokir: ' + item); return; }
-    }
+    if (VALID_BLOCK.indexOf(item) >= 0) { fail(label + ' kata blokir kata utuh: ' + item); return; }
     clean.push(item);
   });
   return clean;
@@ -57,6 +62,16 @@ PANJANG.forEach(function (n) {
 });
 
 if (total < 30000) warn('Jumlah kata ' + total + ' di bawah target 30.000 (PRD 3.6).');
+
+// T2: kata utuh yang salah terbuang kini wajib ada di kamus validasi.
+WAJIB_ADA.forEach(function (word) {
+  if (!words.kamus[word]) fail('kata yang wajib ada tidak ada di kamus validasi: ' + word);
+});
+MAKIAN.forEach(function (word) {
+  if (words.kamus[word]) fail('makian sebenarnya masih ada di kamus validasi: ' + word);
+});
+if (typeof words.indeks !== 'object' || !words.indeks) fail('indeks sig tidak tersedia');
+
 if (!Array.isArray(words.kunci)) fail('kunci bukan larik');
 var kunci = (words.kunci || []).filter(function (item) {
   if (typeof item !== 'string' || !/^[a-z]+$/.test(item) || item.length < 6 || item.length > 8) {
@@ -68,6 +83,7 @@ var kunci = (words.kunci || []).filter(function (item) {
 if (kunci.length < 400) fail('Jumlah kata kunci ' + kunci.length + ' di bawah 400.');
 kunci.forEach(function (word) {
   if (!words.kamus[word]) fail('kata kunci tidak ada di kamus: ' + word);
+  if (KUNCI_BLOCK.indexOf(word) >= 0) fail('kata kunci rak memakai kata terblokir: ' + word);
 });
 
 // Simulasi ringkas memakai fungsi produksi yang sama dengan tools/simulate-racks.js.
@@ -103,6 +119,15 @@ PANJANG.forEach(function (n) { lines.push('| ' + n + ' huruf | ' + counts[n] + '
 lines.push('| **Total** | **' + total + '** |');
 lines.push('');
 lines.push('Kata kunci 6–8 huruf: **' + kunci.length + '** kata.');
+lines.push('');
+lines.push('Kamus validasi dan kata kunci rak memakai daftar blokir terpisah. Pencocokan');
+lines.push('blokir memakai kata utuh, sehingga `pantai`, `lantai`, dan `rantai` tidak');
+lines.push('lagi gugur karena mengandung `tai`. `anjing` dan `bodoh` boleh diketik,');
+lines.push('tetapi tidak dipakai sebagai kata kunci rak. Makian sebenarnya tetap diblokir.');
+lines.push('');
+lines.push('30 contoh kata yang kembali masuk kamus setelah perbaikan T2:');
+lines.push('');
+lines.push(CONTOH_KEMBALI.join(', '));
 lines.push('');
 lines.push('Sumber data: daftar entri KBBI yang disaring lewat');
 lines.push('`tools/build-susun-words.js` menjadi huruf `a–z`, panjang 3–8, tanpa duplikat');

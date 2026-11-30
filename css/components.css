@@ -639,3 +639,27 @@
   .ns-glass-exp::before { display: none; }
   .ns-glass-hpbar i, .ns-glass-dmgbar i { forced-color-adjust: none; }
 }
+
+/* Indikator pemuat skrip malas (T3). */
+.gh-loader-status {
+  display: flex;
+  justify-content: center;
+  padding: clamp(1.5rem, 5vh, 4rem) 1rem;
+}
+.gh-loader-status__box {
+  width: min(100%, 34rem);
+  padding: 1.25rem;
+  border: 1px solid var(--line, rgba(255, 255, 255, .16));
+  border-radius: 14px;
+  background: var(--surface, rgba(12, 16, 32, .85));
+  color: var(--text, #eef);
+  text-align: center;
+  line-height: 1.6;
+}
+.gh-loader-status__box--error { border-color: var(--danger, #ff7a7a); }
+.gh-loader-status__spin {
+  display: inline-block;
+  margin-right: .35rem;
+  animation: gh-loader-spin 1.1s linear infinite;
+}
+@keyframes gh-loader-spin { to { transform: rotate(360deg); } }

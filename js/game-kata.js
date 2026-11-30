@@ -488,13 +488,17 @@
       value: (won ? 'Selesai · ' : 'Gagal · ') + tries + ' percobaan'
     });
     if (K.wibDateKey(new Date()) !== state.harianKey) return;
-    if (state.mode !== 'harian' || !won) return;
+    if (state.mode !== 'harian') return;
     var dailyDates = (st.dailyDates || []).slice();
-    if (dailyDates.indexOf(state.harianKey) < 0) dailyDates.push(state.harianKey);
-    putStats({ dailyDates: dailyDates });
-    if (U.streakFromDates(dailyDates.map(function (d) {
-      return new Date(Date.UTC(Number(d.slice(0, 4)), Number(d.slice(4, 6)) - 1, Number(d.slice(6, 8))));
-    })) >= 7) grantBadge('streak7');
+    // Misi hanya boleh dimainkan sekali per hari, menang atau kalah. Streak
+    // tetap menghitung hari yang berhasil saja.
+    if (won && dailyDates.indexOf(state.harianKey) < 0) {
+      dailyDates.push(state.harianKey);
+      putStats({ dailyDates: dailyDates });
+      if (U.streakFromDates(dailyDates.map(function (d) {
+        return new Date(Date.UTC(Number(d.slice(0, 4)), Number(d.slice(4, 6)) - 1, Number(d.slice(6, 8))));
+      })) >= 7) grantBadge('streak7');
+    }
     S.markDaily('kata-' + state.harianKey, skor);
   }
 
@@ -832,7 +836,7 @@
     NET.createRoom({ mode: state.mode, extra: kataExtra(state.mode, epoch) }).then(function (res) {
       state.net = {
         code: res.code, seat: res.seat, epoch: epoch, attached: false,
-        papanLawan: [], progress: 0, kataList: [], diam: state.mode === 'coop' && !!prefs().diam
+        papanLawan: [], progress: 0, kataList: [], usulSaya: [], diam: state.mode === 'coop' && !!prefs().diam
       };
       attachNet();
       renderLobby(res.code);
@@ -850,7 +854,7 @@
       var doc = res.snapshot || {};
       state.net = {
         code: res.code, seat: res.seat, epoch: num(doc.epoch, Date.now()), attached: false,
-        papanLawan: [], progress: 0, kataList: [], diam: !!doc.diam
+        papanLawan: [], progress: 0, kataList: [], usulSaya: [], diam: !!doc.diam
       };
       attachNet();
       renderLobby(code);
@@ -1396,7 +1400,7 @@
     state.tebakan = [];
     state.net = {
       code: code, seat: seat, epoch: epoch, attached: false,
-      papanLawan: [], progress: 0, kataList: [], diam: mainMode === 'coop' && !!prefs().diam
+      papanLawan: [], progress: 0, kataList: [], usulSaya: [], diam: mainMode === 'coop' && !!prefs().diam
     };
     setGuard(false);
     NET.joinRoom(code).then(function (res) {
@@ -1478,8 +1482,15 @@
         UI.toast({ type: 'warning', title: 'Usul tidak valid', msg: 'Kata harus ada di daftar tebakan.' });
         return;
       }
-      if ((state.net.usul || []).length >= 2) return;
-      NET.send('usul', { epoch: state.net.epoch, id: U.uid('usul'), kata: usul, giliran: state.net.giliran }).catch(fail);
+      // Batas dua usul berlaku juga untuk pengirim, bukan hanya penerima.
+      state.net.usulSaya = state.net.usulSaya || [];
+      if (state.net.usulSaya.length >= 2) {
+        UI.toast({ type: 'info', title: 'Usul habis', msg: 'Kamu hanya bisa mengusulkan dua kata.' });
+        return;
+      }
+      var idUsul = U.uid('usul');
+      state.net.usulSaya.push(idUsul);
+      NET.send('usul', { epoch: state.net.epoch, id: idUsul, kata: usul, giliran: state.net.giliran }).catch(fail);
       if (inputUsul) inputUsul.value = '';
       return;
     }
@@ -1494,6 +1505,17 @@
   }
 
   function onKey(e) {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key === 'Enter' && e.target && e.target.id === 'kaKode') {
+      e.preventDefault();
+      return joinRoomInput();
+    }
+    if (e.key === 'Enter' && e.target && e.target.id === 'kaUsul') {
+      e.preventDefault();
+      var kirimUsul = $('[data-ka="usul"]');
+      if (kirimUsul) kirimUsul.click();
+      return;
+    }
     if (!state || !state.playing || state.layar !== 'play') return;
     var tag = e.target && e.target.tagName;
     if (tag === 'INPUT' || tag === 'TEXTAREA') return;

@@ -426,6 +426,95 @@
             return gradeGuess(rahasia, tebakan).join('');
         }
 
+        // T1: uji data kata. Data dibaca hanya oleh runner Node; runtime browser
+        // tetap memuat words.js secara malas lewat GH.loader.
+        var data = null;
+        if (typeof require === 'function') {
+            try { data = require('./words.js'); } catch (err) { data = null; }
+        }
+        var target = { 4: 250, 5: 700, 6: 250 };
+        var larangan = {
+            yang: 1, dan: 1, atau: 1, dengan: 1, untuk: 1, pada: 1, dalam: 1,
+            oleh: 1, tetapi: 1, karena: 1, lebih: 1, sangat: 1, sudah: 1,
+            belum: 1, masih: 1, akan: 1, telah: 1, anda: 1, mereka: 1,
+            juga: 1, saja: 1, mana: 1, maka: 1, tadi: 1, sini: 1, sana: 1,
+            para: 1, kali: 1, dulu: 1, lalu: 1, esok: 1, lusa: 1, saya: 1,
+            kita: 1, kami: 1, kamu: 1, dia: 1, ini: 1, itu: 1, jika: 1,
+            kepada: 1, daripada: 1
+        };
+        var kasar = {
+            anjing: 1, bangsat: 1, bego: 1, bodoh: 1, brengsek: 1,
+            goblok: 1, kampret: 1, keparat: 1, monyet: 1, tolol: 1,
+            tai: 1, sic: 1, mouse: 1
+        };
+
+        check('T1 jumlah jawaban minimal 250/700/250', function () {
+            if (!data) return false;
+            return [4, 5, 6].every(function (n) {
+                return Array.isArray(data.jawaban[n]) && data.jawaban[n].length >= target[n];
+            });
+        });
+        check('T1 jumlah tebakan valid dari kamus Susun', function () {
+            if (!data) return false;
+            return [4, 5, 6].every(function (n) {
+                return Array.isArray(data.valid[n]) && data.valid[n].length >= 3480;
+            });
+        });
+        check('T1 semua jawaban ada di daftar valid', function () {
+            if (!data) return false;
+            return [4, 5, 6].every(function (n) {
+                var set = {}, i;
+                (data.valid[n] || []).forEach(function (w) { set[w] = true; });
+                for (i = 0; i < (data.jawaban[n] || []).length; i++) {
+                    if (!set[data.jawaban[n][i]]) return false;
+                }
+                return true;
+            });
+        });
+        check('T1 tidak ada kata tugas/ganti di jawaban', function () {
+            if (!data) return false;
+            return [4, 5, 6].every(function (n) {
+                return (data.jawaban[n] || []).every(function (w) { return !larangan[w]; });
+            });
+        });
+        check('T1 tidak ada kata kasar atau "mouse" di jawaban', function () {
+            if (!data) return false;
+            return [4, 5, 6].every(function (n) {
+                return (data.jawaban[n] || []).every(function (w) { return !kasar[w]; });
+            });
+        });
+        check('T1 tidak ada duplikat di jawaban maupun valid', function () {
+            if (!data) return false;
+            return [4, 5, 6].every(function (n) {
+                var seen = {}, kind, i, list;
+                for (kind in data) {
+                    if (!Object.prototype.hasOwnProperty.call(data, kind)) continue;
+                    list = data[kind][n] || [];
+                    seen = {};
+                    for (i = 0; i < list.length; i++) {
+                        if (seen[list[i]]) return false;
+                        seen[list[i]] = true;
+                    }
+                }
+                return true;
+            });
+        });
+        check('T1 pickDailyWord 5 huruf tidak mengulang 365 hari', function () {
+            if (!data) return false;
+            var seen = {}, used = {}, i, d, key, item;
+            for (i = 0; i < 365; i++) {
+                d = new Date(Date.UTC(2026, 0, 1 + i));
+                key = String(d.getUTCFullYear()) +
+                    ('0' + (d.getUTCMonth() + 1)).slice(-2) +
+                    ('0' + d.getUTCDate()).slice(-2);
+                item = pickDailyWord(key, data, 5);
+                if (!item || seen[item]) return false;
+                seen[item] = true;
+                used[i] = item;
+            }
+            return Object.keys(seen).length === 365;
+        });
+
         // Tabel L1.3 wajib.
         check('L1.3 BALAP / PAPAN = K H A H A', function () {
             return grade('BALAP', 'PAPAN') === 'KHAHA';

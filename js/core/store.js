@@ -504,7 +504,20 @@
     state.daily[dateKey] = { score: score, date: new Date().toISOString() };
     scheduleSave();
   };
-  S.getDaily = function (dateKey) { return state.daily[dateKey] || null; };
+  // T4: semua penanda harian G6–G8 memakai awalan game. Kunci lama Refleks
+  // (tanggal polos YYYYMMDD) tetap diterima saat dibaca dengan awalan baru.
+  var DAILY_PREFIXES = ['refleks-', 'kata-', 'susun-'];
+
+  S.getDaily = function (dateKey) {
+    var key = String(dateKey || '');
+    if (state.daily[key]) return state.daily[key];
+    for (var i = 0; i < DAILY_PREFIXES.length; i++) {
+      if (key.indexOf(DAILY_PREFIXES[i]) !== 0) continue;
+      var lawas = state.daily[key.slice(DAILY_PREFIXES[i].length)];
+      if (lawas) return lawas;
+    }
+    return null;
+  };
 
   S.setMemoPrefs = function (patch) {
     state.memo = Object.assign({}, state.memo, patch || {});
