@@ -182,7 +182,7 @@ node --check js/path/file.js
 7. **Jangan lemahkan tes** agar lulus. Perbaiki akar masalah atau laporkan blocker apa adanya.
 8. **Jangan hapus aksesibilitas/performa yang sudah ada**: skip link, `lang="id"`, `aria-live`, focus-visible, reduced-motion, lazy loading data besar.
 9. **Jangan klaim terverifikasi** untuk hal yang belum diuji (dua klien nyata, sentuh fisik, keyboard virtual nyata, browser/device tertentu).
-10. **Jangan buat fitur yang menunggu keputusan pemilik** secara diam-diam (lihat PRD/AGENTS bagian keputusan tertunda).
+10. **Patuhi keputusan produk yang sudah ditetapkan.** Jangan buat fitur yang ditolak/ditunda tanpa instruksi baru pemilik. Keputusan aktif: Bonus Adik G6 **ditolak total**; Pemindai Kata G7 **tidak boleh menampilkan daftar kandidat/bocoran** (maks. metrik non-spoiler di latihan jika diminta); jeda solo G8 **tidak boleh mengubah timer/skor resmi**; fase lanjut Piksel **ditunda sampai rasa kemudi A1 solid**.
 
 ## 6. AI Workflow SOP
 

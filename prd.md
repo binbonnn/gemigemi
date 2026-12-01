@@ -335,11 +335,11 @@ Koleksi utama yang dipakai codebase/rules:
 - Fitur Piksel lanjut: sprite stacking penuh, ghost, slipstream, garasi, AI, cuaca, multiplayer.
 - Klaim verifikasi perangkat fisik/sentuh nyata, iOS Safari/Android Chrome nyata, notched devices nyata, keyboard virtual nyata.
 
-## 5.2 Keputusan pemilik yang masih menunggu
-- **Bonus Adik Duel Refleks (G6):** ada konflik dokumentasi lama; jangan dibangun tanpa keputusan.
-- **Pemindai Kata G7 menampilkan kandidat:** saat ini toast saja; menampilkan kandidat mengubah aturan Ekspedisi.
-- **Jeda solo Susun Kata (G8):** menambah jeda mengubah batas waktu 90/120 detik.
-- **Fase lanjut Piksel:** menunggu penilaian rasa kemudi Fase A1.
+## 5.2 Keputusan pemilik (diperbarui 2026-12-01)
+- **Bonus Adik Duel Refleks (G6): DITOLAK.** Jangan gunakan Bonus Adik sama sekali. Tidak ada implementasi, UI, aturan, atau dokumentasi yang memperkenalkan bonus ini.
+- **Pemindai Kata G7 menampilkan kandidat: JANGAN tampilkan daftar kandidat.** Pemindai Kata tetap bantuan terbatas/non-spoiler. Default aman: toast/status saja. Jika nanti dikembangkan, hanya boleh menampilkan metrik non-spoiler (mis. jumlah kecocokan) di mode latihan, **tidak pernah** menampilkan daftar kata kandidat dan **tidak pernah** memberi bocoran di Ekspedisi/harian/kompetitif.
+- **Jeda solo Susun Kata (G8): JANGAN ubah timer/skor resmi.** Batas waktu 90/120 detik tetap apa adanya. Tidak ada jeda otomatis. Jika jeda manual ditambahkan di masa depan, harus eksplisit, hanya mode latihan/non-papan, dan tidak boleh mempengaruhi skor/waktu papan, tantangan harian, kampanye, Race, atau Co-op.
+- **Fase lanjut Piksel: TUNDA sampai rasa kemudi A1 solid.** Jangan tambah ghost, slipstream, garasi, AI, cuaca, atau multiplayer sebelum Fase A1 (rasa kemudi/fisika/kontrol) dinilai memadai. Prioritas roadmap Piksel adalah polish A1, bukan ekspansi fitur.
 
 ## 5.3 Item belum ada (bukan keputusan pemilik, tapi belum diminta/diimplementasikan)
 - "Laporkan kata" di G7.
