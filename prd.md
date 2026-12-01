@@ -306,6 +306,9 @@ Koleksi utama yang dipakai codebase/rules:
 - Bahasa UI: **Indonesia**.
 - Tone visual: playful/arcade-modern, dark neon, font display Baloo 2 + body Plus Jakarta Sans.
 - Token warna/radius/shadow/motion terpusat di `css/tokens.css`.
+- Sejak 2026-12-01: seluruh UI memakai overlay glassmorphism dari `css/glass.css`
+  yang dimuat terakhir. Permukaan kaca memakai blur/saturate, border transparan,
+  inset highlight, dan latar aurora tanpa mengubah gameplay, state, atau rules.
 
 ## 4.2 Aksesibilitas
 - `html lang="id"`.
@@ -319,7 +322,10 @@ Koleksi utama yang dipakai codebase/rules:
 - Layout mendukung desktop dan ponsel.
 - Audit ponsel mencakup 6 viewport potret + 2 landscape, DPR 2, emulasi sentuh.
 - Game tertentu memiliki perilaku khusus: G5 gerbang/orientasi, G9 overlay potret/landscape.
-- Modal harus bisa digulir pada layar kecil; safe-area dipertimbangkan.
+- Modal harus bisa digulir pada layar kecil; safe-area dipertimbangkan. Animasi
+  modal bersifat fade-only agar geometri final stabil pada landscape pendek.
+- Warna state gameplay (benar/salah/terisi/terang/dll.) dikecualikan dari
+  overlay kaca supaya tetap terbaca; fallback `forced-colors` disediakan.
 
 ## 4.4 Performa
 - JS awal dibatasi: budget 1.258.291 byte; hasil terakhir 777.519 byte.
@@ -340,6 +346,7 @@ Koleksi utama yang dipakai codebase/rules:
 - **Pemindai Kata G7 menampilkan kandidat: JANGAN tampilkan daftar kandidat.** Pemindai Kata tetap bantuan terbatas/non-spoiler. Default aman: toast/status saja. Jika nanti dikembangkan, hanya boleh menampilkan metrik non-spoiler (mis. jumlah kecocokan) di mode latihan, **tidak pernah** menampilkan daftar kata kandidat dan **tidak pernah** memberi bocoran di Ekspedisi/harian/kompetitif.
 - **Jeda solo Susun Kata (G8): JANGAN ubah timer/skor resmi.** Batas waktu 90/120 detik tetap apa adanya. Tidak ada jeda otomatis. Jika jeda manual ditambahkan di masa depan, harus eksplisit, hanya mode latihan/non-papan, dan tidak boleh mempengaruhi skor/waktu papan, tantangan harian, kampanye, Race, atau Co-op.
 - **Fase lanjut Piksel: TUNDA sampai rasa kemudi A1 solid.** Jangan tambah ghost, slipstream, garasi, AI, cuaca, atau multiplayer sebelum Fase A1 (rasa kemudi/fisika/kontrol) dinilai memadai. Prioritas roadmap Piksel adalah polish A1, bukan ekspansi fitur.
+- **Glassmorphism 2026-12-01: DITERAPKAN ke seluruh UI.** `css/glass.css` menjadi stylesheet terakhir. Perubahan ini hanya kosmetik/visual; dilarang mengubah aturan game, state, Firestore rules, atau menambah dependency/build step. Bukti struktural ada di `docs/bukti-glassmorphism.md`.
 
 ## 5.3 Item belum ada (bukan keputusan pemilik, tapi belum diminta/diimplementasikan)
 - "Laporkan kata" di G7.
@@ -352,6 +359,7 @@ Koleksi utama yang dipakai codebase/rules:
 - `firestore.rules` besar (1.168 baris) dan butuh kehati-hatian tinggi saat perubahan.
 - Aturan Firestore hanya divalidasi oleh validator lokal dan penerjemah subset; Firebase Emulator belum dijalankan di lingkungan ini.
 - `console.log` masih ada di fungsi `runTests()` beberapa file core (bukan jalur produksi normal).
+- Bukti glassmorphism bersifat struktural (computed style + geometri modal), bukan penilaian estetika visual otomatis; tinjauan rasa/kecantikan masih manual.
 
 ## 5.5 Roadmap pengembangan yang aman (disarankan)
 1. **Konsistensi dokumentasi/naming**: putuskan strategi rename "Game Hub" -> "gemigemi" secara bertahap.

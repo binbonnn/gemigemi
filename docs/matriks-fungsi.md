@@ -4,7 +4,7 @@ Inventaris ini dibuat dengan menelusuri `js/game-*.js`, `index.html`, `js/app.js
 
 ## Cara baca
 
-- Status yang dipakai persis: **Berfungsi (dengan bukti)**, **Diperbaiki (sebelum dan sesudah)**, **Belum ada**, **Perlu keputusan pemilik**, **Belum terverifikasi (dengan alasan dan langkah uji manual)**.
+- Status yang dipakai persis: **Berfungsi (dengan bukti)**, **Diperbaiki (sebelum dan sesudah)**, **Belum ada**, **Belum terverifikasi (dengan alasan dan langkah uji manual)**, serta status keputusan pemilik yang sudah ditetapkan 2026-12-01: **Ditolak total**, **Tanpa daftar kandidat**, **Tidak mengubah timer/skor resmi**, **Ditunda**.
 - `B1` = [`docs/bukti-fitur-g6g9.md`](bukti-fitur-g6g9.md): 60 tombol beranda, 4 alur singkat, 4 navigasi hub, 4 toggle dua kali, 24 viewport, dan 2 orientasi Piksel; 0 error/warning console.
 - `B2` = [`docs/bukti-regresi-g1g5.md`](bukti-regresi-g1g5.md): G1–G5 dibuka, dimulai, diselesaikan; 0 error/warning.
 - `B3` = [`docs/bukti-t3-rute.md`](bukti-t3-rute.md): 9 rute dibuka langsung dan di-refresh; 0 error/warning.
@@ -13,6 +13,7 @@ Inventaris ini dibuat dengan menelusuri `js/game-*.js`, `index.html`, `js/app.js
 - `B7` = [`docs/firebase-security-rules.md`](firebase-security-rules.md): peta koleksi, batas G6–G8, status emulator.
 - `B8` = [`docs/bukti-mobile-usability.md`](bukti-mobile-usability.md): 80 route×viewport pada 6 potret + 2 landscape, 1.488 kontrol, 0 target <44 px, 0 teks <12 px, 0 overflow, 0 input tanpa label; modal, gerbang G5, overlay G9, dan fokus F2 lulus.
 - `B9` = [`docs/bukti-input-stabilitas.md`](bukti-input-stabilitas.md): 11 langkah mengetik/backspace/memilih ubin di G7/G8, identitas simpul utama tetap sama, 0 mutasi `childList` langsung di G7, 0 error/warning console.
+- `B10` = [`docs/bukti-glassmorphism.md`](bukti-glassmorphism.md): computed style kaca di 10/10 rute, header buram, latar gradien, modal 844×390 `fadeIn`/dalam layar/bisa digulir/Tutup 46 px, 0 error/warning console. Ini **bukan** penilaian estetika visual.
 - Nomor setelah `B1` adalah nomor baris tabel "Tombol beranda" di `B1` (# diambil dari `data-view`, bukan urutan absolut).
 - Browser otomatis memakai `harness-g1g3.html?registered=1&shared=1` dengan stub Firestore/Auth. Untuk Duel Refleks, fokus tab diemulasi lewat CDP `Emulation.setFocusEmulationEnabled` agar `requestAnimationFrame` berjalan; tanpa itu tab headless ditandai `hidden` dan tidak ada frame. Baris yang bergantung pada dua klien/waktu nyata tetap ditandai belum terverifikasi.
 
@@ -39,6 +40,9 @@ Inventaris ini dibuat dengan menelusuri `js/game-*.js`, `index.html`, `js/app.js
 | Hub/G1–G9 | Semua rute | Target sentuh ≥44×44 CSS px dan teks kontrol ≥12 px | `css/base.css`, `css/components.css`, `css/quiz.css`, `css/memo.css`, `css/nusantara.css`, `css/kata.css`, `css/susun.css`, `css/piksel.css` | 80 kombinasi route×viewport | Otomatis | **Diperbaiki (sebelum dan sesudah)** | B8 — 1.488 kontrol terlihat, 0 target <44 px, 0 teks <12 px; `touch-action: manipulation` pada kontrol |
 | Hub/G1–G9 | Semua rute | Atribut keyboard virtual pada input nama, kode room, dan usul kata | `js/core/profile-ui.js`, `js/game-{quiz,memo,nusantara,refleks,kata,susun}.js` | Inspeksi input terlihat | Otomatis | **Diperbaiki (sebelum dan sesudah)** | B8 — 0 input tanpa label; `inputmode`, `autocomplete`, dan `enterkeyhint` hadir; PIN tetap `inputmode="numeric"` |
 | Hub | Dialog | Modal setelan tetap dalam layar, body bisa digulir, Tutup 46×46 px | `css/components.css` | 320×568 dan 844×390 | Otomatis | **Diperbaiki (sebelum dan sesudah)** | B8 tabel Modal.setelan — 2/2 LULUS |
+| Hub/G1–G9 | Semua rute | Overlay glassmorphism: kaca buram, border transparan, inset highlight, latar aurora | `css/glass.css` (dimuat terakhir) | Computed style pada 10 rute | Otomatis | **Berfungsi (dengan bukti)** | B10 — 10/10 rute punya `backdrop-filter: blur()`, header buram, latar gradien, 0 error/warning console; bukan penilaian estetika |
+| Hub | Dialog | Modal landscape pendek memakai animasi fade-only, geometri final stabil | `css/glass.css`, `css/components.css` | 844×390, buka/tutup modal setelan | Otomatis | **Diperbaiki (sebelum dan sesudah)** | Sebelum: `modalIn` menggeser DIM 45×45 dan y+18, gagal di 844×390. Sesudah: `fadeIn`, `dalamLayar=true`, `bisaGulir=true`, Tutup 46 px — B10 + B8 |
+| Hub/G1–G9 | Semua rute | Warna state gameplay dikecualikan dari overlay kaca | `css/glass.css` | Inspeksi sumber + computed style | Otomatis | **Berfungsi (dengan bukti)** | B10 tabel pemeriksaan sumber: `is-correct`, `is-filled`, `is-lit`, dll. tidak ditimpa kaca; forced-colors fallback ada |
 | G5 | Beranda/Play | Gerbang ponsel "Layar terlalu kecil untuk G5" dengan tombol kembali ke hub | `css/nusantara.css`, `js/game-nusantara.js` | Klik tombol kembali dari gerbang pada ponsel | Otomatis | **Diperbaiki (sebelum dan sesudah)** | B8 — 2/2 tampak, tombol 137×44 px, klik memunculkan dialog keluar; sentuh fisik belum diuji |
 | G9 | Balapan | Overlay potret dan pengembalian fokus panel F2 | `css/piksel.css`, `js/game-piksel.js` | Buka/tutup F2; bandingkan potret dan landscape | Otomatis | **Diperbaiki (sebelum dan sesudah)** | B8 — potret 2/2 tampil, landscape sengaja tersembunyi; fokus Tutup → pembuka 2/2 |
 
@@ -64,7 +68,7 @@ Inventaris ini dibuat dengan menelusuri `js/game-*.js`, `index.html`, `js/app.js
 | G6 | Duel | Kartu Perisai/Kabut/Gandakan/Pembatal, pemasangan 5 detik | `js/game-refleks.js:24–30,1017–1039` | Pasang kartu pada ronde Taktis | Manual | **Belum terverifikasi (dengan alasan dan langkah uji manual)** | Manual: dua klien, ronde kartu, pilih tiap kartu, cek ikon terpakai dan efek pada hasil |
 | G6 | Duel | Hasil tiap ronde, ronde penentu, rematch, keluar room, WO 20 detik | `js/game-refleks.js` `onLeave()`, `leaveRoom()`, `bindHost()` | Siklus dua klien + putus | Manual | **Belum terverifikasi (dengan alasan dan langkah uji manual)** | Kode sudah diperbaiki: `stopSession()` diikuti `bindHost()` dan `renderDuelHome({skipAutoJoin:true})`, sehingga tombol tidak mati dan tidak auto-rejoin. Manual: 20 ronde berturut-turut, bandingkan pemenang di kedua tab; lalu tutup satu tab dan tunggu 20 detik, cek WO; cek tombol Rematch dan Keluar |
 | G6 | Duel | Tab disembunyikan saat ronde | `js/game-refleks.js:1385–1399` | Sembunyikan tab saat trial | Manual | **Belum terverifikasi (dengan alasan dan langkah uji manual)** | Manual: saat ronde berjalan, pindah tab; pastikan percobaan dibatalkan/dihitung tidak menekan dan ada toast |
-| G6 | Duel | Bonus Adik aktif/mati | — | Tidak ada tombol/kode | — | **Perlu keputusan pemilik** | README lama menyatakan fitur dihapus, daftar temuan menyebut aktif/mati. Tidak dibangun tanpa keputusan. Lihat laporan akhir §"Perlu keputusan pemilik" |
+| G6 | Duel | Bonus Adik aktif/mati | — | Tidak ada tombol/kode | — | **Belum ada** | Ditolak total oleh pemilik 2026-12-01; JANGAN gunakan Bonus Adik sama sekali. Tidak dibangun dan tidak didokumentasikan sebagai fitur. Lihat §7 |
 
 ## 3. Tebak Kata Angkasa (G7)
 
@@ -76,7 +80,7 @@ Inventaris ini dibuat dengan menelusuri `js/game-*.js`, `index.html`, `js/app.js
 | G7 | Beranda | Mode Sulit | `js/game-kata.js` `setChip()` | Klik chip Mode Sulit dua kali | Otomatis | **Diperbaiki (sebelum dan sesudah)** | Sebelum: `renderHome()` menggambar ulang seluruh layar. Sesudah: teks dan `aria-pressed` diperbarui in-place. B1 #10 + tabel "Toggle tanpa gambar ulang" — false→true→false, posisi stabil, console 0 |
 | G7 | Beranda | Ekspedisi 5 sektor + modifier + Energi + Integritas | `js/game-kata.js:247,266–360,671–707` | Klik Ekspedisi, cek panel sektor | Otomatis sebagian | **Berfungsi (dengan bukti)** | B1 #3 — 318 char, console 0. Lima sektor penuh belum dimainkan; manual: selesaikan 5 sektor, cek skor/bonus rantai dan layar hasil |
 | G7 | Ekspedisi | Modul Radar | `js/game-kata.js:352` | Klik modul Radar | Manual | **Belum terverifikasi (dengan alasan dan langkah uji manual)** | Manual: Ekspedisi dengan Energi cukup, klik Radar, cek petunjuk muncul dan Energi berkurang |
-| G7 | Ekspedisi | Modul Pemindai Kata | `js/game-kata.js:352` | Klik modul Pemindai | Manual | **Belum terverifikasi (dengan alasan dan langkah uji manual)** | Saat ini hanya memunculkan toast/Info (tidak mengungkap kata). Manual: klik Pemindai, cek toast dan Energi; bila diharapkan menampilkan kandidat kata, perlu keputusan desain |
+| G7 | Ekspedisi | Modul Pemindai Kata | `js/game-kata.js:352` | Klik modul Pemindai | Manual | **Belum terverifikasi (dengan alasan dan langkah uji manual)** | Saat ini hanya memunculkan toast/Info (tidak mengungkap kata). Manual: klik Pemindai, cek toast dan Energi. Sesuai §7, daftar kandidat/bocoran dilarang; maksimal metrik non-spoiler di latihan jika diminta |
 | G7 | Ekspedisi | Modul Cadangan Bahan Bakar | `js/game-kata.js:352` | Klik modul Cadangan | Manual | **Belum terverifikasi (dengan alasan dan langkah uji manual)** | Manual: klik saat Energi rendah, cek Energi bertambah dan modul tidak bisa dipakai dua kali |
 | G7 | Main | Keyboard virtual (huruf, ⌫, MASUK) dan warna status | `js/game-kata.js` `keyboardHTML()`; `css/kata.css` `.ka-keyrow` | Ketik 5 huruf + MASUK | Otomatis | **Diperbaiki (sebelum dan sesudah)** | Sebelum: 10 tombol dipaksa satu baris `nowrap` dan mengecil ≈26 px di 320 px. Sesudah: baris membungkus dengan minimal 44 px. B1 alur Kata + 24 viewport — 0 overflow, console 0 |
 | G7 | Main | Mengetik huruf dan Backspace tanpa kedip/gambar ulang penuh | `js/game-kata.js` `refreshTyping()` dari `typeLetter()`/`backspace()` | Tekan 5 huruf lalu Backspace 2× | Otomatis | **Diperbaiki (sebelum dan sesudah)** | Sebelum: setiap huruf memanggil `renderPlay()` dan mengganti seluruh `innerHTML`. Sesudah: hanya huruf pada baris aktif dan teks entri yang diperbarui. B9 — 7/7 langkah LULUS, 0 simpul hilang, 0 mutasi `childList` langsung, console 0; keyboard fisik nyata tetap belum terverifikasi |
@@ -146,20 +150,20 @@ Inventaris ini dibuat dengan menelusuri `js/game-*.js`, `index.html`, `js/app.js
 |---|---|---|---|
 | G7 | Tombol "Laporkan kata" | **Belum ada** | Tidak ada tombol atau handler di `js/game-kata.js`. Fitur serupa ada di G8 (`data-su="lapor"` di `game-susun.js:646`). Butuh keputusan apakah ditambahkan ke G7 |
 | G7 | Toggle reduced-motion khusus | **Belum ada** | Tidak ada toggle di UI G7; perilaku mengikuti CSS/preferensi OS bila ada |
-| G8 | Jeda solo (tombol jeda di Bebas/Harian/Level) | **Belum ada** | Yang ada hanya jeda saat tab disembunyikan pada mode online |
-| G6 | Bonus Adik aktif/mati | **Perlu keputusan pemilik** | Lihat bagian khusus di bawah (duplikat sengaja untuk inventaris G6) |
+| G8 | Jeda solo (tombol jeda di Bebas/Harian/Level) | **Belum ada** | Yang ada hanya jeda saat tab disembunyikan pada mode online. Sesuai §7, jeda tidak boleh mengubah timer/skor resmi 90/120 detik |
+| G6 | Bonus Adik aktif/mati | **Belum ada** | Ditolak total oleh pemilik 2026-12-01. Tidak ada kode, tombol, UI, atau aturan; jangan dibangun ulang |
 | G9 | Sprite stacking, ghost, slipstream, garasi, AI, cuaca, multiplayer | **Belum ada** | Sesuai prompt, di luar lingkup. Tidak dibangun |
 | G9 | Kenaikan resolusi ke 384×216 lagi | **Belum ada** | Perilaku saat ini tidak kembali ke resolusi tersebut setelah penurunan otomatis |
 
-## 7. Perlu keputusan pemilik
+## 7. Keputusan pemilik (sudah ditetapkan 2026-12-01)
 
 | Game | Butir | Status | Rincian |
 |---|---|---|---|
-| G6 | Bonus Adik Duel Refleks (aktif dan mati) | **Perlu keputusan pemilik** | README lama: "Toggle bonus adik sudah dihapus total". Daftar temuan prompt: "Bonus Adik (aktif dan mati)". Tidak ada kode/tombol. Pemilik perlu memilih: (a) tetap dihapus dan hapus dari daftar fitur, atau (b) dibangun ulang dengan aturan yang ditentukan |
-| G7 | Pemindai Kata sebagai petunjuk nyata | **Perlu keputusan pemilik** | Saat ini only toast; bila harus menampilkan kandidat kata, itu mengubah aturan Ekspedisi |
-| G8 | Jeda solo | **Perlu keputusan pemilik** | Menambah jeda mengubah aturan waktu 90/120 detik |
-| G9 | Fase lanjutan Piksel | **Perlu keputusan pemilik** | Sprite stacking, ghost, slipstream, garasi, AI, cuaca, multiplayer — eksplisit di luar lingkup, menunggu penilaian rasa kemudi A1 |
-| G6–G8 |Publish `firestore.rules` | **Berfungsi (dengan bukti)** | Dipublish ke Firebase pada 2026-11-30 tanpa error; validator lokal 31/31 lulus (bukan emulator) |
+| G6 | Bonus Adik Duel Refleks (aktif dan mati) | **Ditolak total** | JANGAN gunakan Bonus Adik sama sekali. Tidak ada implementasi, UI, aturan, atau dokumentasi yang memperkenalkan fitur ini |
+| G7 | Pemindai Kata sebagai petunjuk nyata | **Tanpa daftar kandidat** | Default aman: toast/status saja. Maksimal metrik non-spoiler di latihan jika diminta; tidak pernah menampilkan daftar kata kandidat atau bocoran di Ekspedisi/harian/kompetitif |
+| G8 | Jeda solo | **Tidak mengubah timer/skor resmi** | Batas 90/120 detik tetap apa adanya. Jika jeda manual ditambahkan kelak, hanya mode latihan/non-papan dan tidak boleh mempengaruhi skor/waktu resmi |
+| G9 | Fase lanjutan Piksel | **Ditunda** | Sprite stacking, ghost, slipstream, garasi, AI, cuaca, multiplayer menunggu rasa kemudi A1 solid. Prioritas roadmap adalah polish A1 |
+| G6–G8 | Publish `firestore.rules` | **Berfungsi (dengan bukti)** | Dipublish ke Firebase pada 2026-11-30 tanpa error; validator lokal 31/31 lulus (bukan emulator). Perubahan glassmorphism tidak menyentuh rules |
 
 ## 8. Belum terverifikasi — ringkasan dan langkah manual
 
@@ -170,19 +174,19 @@ Baris dengan status **Belum terverifikasi (dengan alasan dan langkah uji manual)
 3. **Input fisik/sentuh** (keyboard G7, G9; drag G8; tombol sentuh G9) — tata letak 24 viewport di B1 dan 80 route×viewport di B8 sudah diuji otomatis, tetapi event asli belum dikirim oleh runner; B8 memakai Edge headless dengan emulasi sentuh, bukan iOS Safari/Android Chrome atau perangkat ber-notch. B9 mengirim `KeyboardEvent` sintetis dan klik DOM untuk membuktikan stabilitas render, bukan penekanan tombol nyata. Langkah: gunakan perangkat/keyboard nyata sesuai langkah di baris.
 4. **Kualitas data kata** — validator lolos, tetapi ejaan/bakuan tetap perlu pembacaan manusia: 50 kata per panjang di `docs/laporan-kata.md` dan 30 kata yang kembali masuk di `docs/laporan-susun-kata.md`.
 5. **Firebase Emulator** — tidak tersedia (`java` absent, `npm`/`npx` diblokir). Uji aturan lokal 31 kasus adalah penerjemah subset Rules, bukan emulator. Langkah: pasang JDK 11+ dan Firebase CLI, jalankan `firebase emulators:start --only firestore`, lalu jalankan skenario di `docs/firebase-security-rules.md` §5.
-6. **Publish rules** — sudah dipublish ke Firebase pada 2026-11-30 dengan perintah eksplisit pemilik. Audit G6–G9 ini tidak mengubah `firestore.rules`, jadi tidak ada aturan baru yang perlu dipublish ulang.
+6. **Publish rules** — sudah dipublish ke Firebase pada 2026-11-30 dengan perintah eksplisit pemilik. Audit G6–G9 dan perubahan glassmorphism 2026-12-01 tidak mengubah `firestore.rules`, jadi tidak ada aturan baru yang perlu dipublish ulang.
 
 ---
 
 ## Ringkasan jumlah baris
 
-| Kategori | Berfungsi | Diperbaiki | Belum ada | Perlu keputusan | Belum terverifikasi | Total |
+| Kategori | Berfungsi | Diperbaiki | Belum ada | Keputusan diterapkan | Belum terverifikasi | Total |
 |---|---:|---:|---:|---:|---:|---:|
-| Hub (§1) | 6 | 6 | 0 | 0 | 6 | 18 |
-| G6 (§2) | 7 | 3 | 0 | 1 | 8 | 19 |
+| Hub (§1) | 8 | 7 | 0 | 0 | 6 | 21 |
+| G6 (§2) | 7 | 3 | 1 | 0 | 8 | 19 |
 | G7 (§3) | 5 | 5 | 2 | 0 | 9 | 21 |
 | G8 (§4) | 8 | 5 | 1 | 0 | 8 | 22 |
 | G9 (§5) | 8 | 2 | 0 | 0 | 6 | 16 |
-| Bagian khusus (§6–§8, duplikat sengaja) | 1 | 0 | 4 | 5 | 6 | 16 |
+| Bagian khusus (§6–§8, duplikat sengaja) | 1 | 0 | 6 | 4 | 6 | 17 |
 
-Catatan penghitungan: baris G7 "Misi Harian" dihitung sebagai **Berfungsi** karena itu status di kolom Hasil; keterangan **Diperbaiki**-nya ada di kolom Bukti. Butir yang sama di §6–§8 sengaja diduplikasi untuk inventaris dan ringkasan manual, sehingga tidak dihitung ulang di tabel utama. §6 memuat 4 baris **Belum ada** + 1 **Perlu keputusan**; §7 memuat 4 **Perlu keputusan** + 1 **Berfungsi**; §8 memuat 6 butir **Belum terverifikasi**. Enam baris kegunaan ponsel ditambahkan ke §1 pada audit 2026-11-30 dan dibuktikan di B8. Dua baris stabilitas input ditambahkan ke §3–§4 pada perbaikan kedip 2026-11-30 dan dibuktikan di B9. Tidak ada baris kosong; total entri unik di §1–§5 adalah 96 baris. Semua angka di atas dihitung dari tabel dan butir di dokumen ini.
+Catatan penghitungan: baris G7 "Misi Harian" dihitung sebagai **Berfungsi** karena itu status di kolom Hasil; keterangan **Diperbaiki**-nya ada di kolom Bukti. Butir yang sama di §6–§8 sengaja diduplikasi untuk inventaris dan ringkasan manual, sehingga tidak dihitung ulang di tabel utama. §6 memuat 6 baris **Belum ada** (termasuk Bonus Adik yang ditolak total); §7 memuat 4 **Keputusan diterapkan** + 1 **Berfungsi**; §8 memuat 6 butir **Belum terverifikasi**. Enam baris kegunaan ponsel ditambahkan ke §1 pada audit 2026-11-30 dan dibuktikan di B8. Dua baris stabilitas input ditambahkan ke §3–§4 pada perbaikan kedip 2026-11-30 dan dibuktikan di B9. Tiga baris glassmorphism ditambahkan ke §1 pada 2026-12-01 dan dibuktikan di B10. Kelima keputusan pemilik di §7 sudah ditetapkan 2026-12-01, bukan lagi "perlu keputusan". Tidak ada baris kosong; total entri unik di §1–§5 adalah 99 baris. Semua angka di atas dihitung dari tabel dan butir di dokumen ini.

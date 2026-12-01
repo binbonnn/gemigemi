@@ -16,6 +16,16 @@ Duel tersedia lewat **room online** (kode 5 karakter) untuk G1–G4, Duel
 Refleks, Balapan Sandi, dan Co-op Bergantian. Duel lokal sudah dihapus. Duel
 online mewajibkan profil terdaftar; mode solo tetap bisa dimainkan tamu.
 
+## Tampilan
+
+Seluruh hub dan sembilan game memakai overlay glassmorphism dari
+`css/glass.css` (dimuat terakhir): permukaan kaca buram, border transparan,
+highlight inset, dan latar aurora. Gaya ini tidak mengubah gameplay, state,
+atau aturan Firestore. Warna state gameplay sengaja dikecualikan agar tetap
+terbaca, dan modal memakai animasi fade-only agar pas di landscape pendek.
+Bukti pemasangan gaya ada di
+[`docs/bukti-glassmorphism.md`](docs/bukti-glassmorphism.md).
+
 ## Penyimpanan
 
 Firestore adalah **satu-satunya** tempat penyimpanan data user. Tidak ada
@@ -40,8 +50,8 @@ Aturan keamanan ada di [`firestore.rules`](firestore.rules). File tersebut
 **sudah dipublish ke Firebase** pada 2026-11-30 setelah sintaks `let` untuk
 `rules_version = '2'` diperbaiki. Uji batas lokal 31/31 lulus; Firebase
 Emulator masih belum tersedia di lingkungan ini. Audit kegunaan ponsel
-2026-11-30 **tidak mengubah aturan**, jadi tidak ada rules yang perlu
-di-update secara manual.
+2026-11-30 dan perubahan glassmorphism 2026-12-01 **tidak mengubah aturan**,
+jadi tidak ada rules yang perlu di-update secara manual.
 
 ## Menjalankan
 
@@ -83,7 +93,8 @@ node tools/test-ns-upgrade.js
 ```
 
 Uji browser (membutuhkan server statis di `http://127.0.0.1:4173/` dan Edge;
-kelimanya memakai profil sementara dan stub Firestore/Auth, bukan produksi):
+runner-runner berikut memakai profil sementara dan stub Firestore/Auth, bukan
+produksi):
 
 ```bash
 node tools/test-lazy-routes.js      # direct link + refresh sembilan rute
@@ -91,6 +102,7 @@ node tools/test-regresi-g1g5.js     # satu sesi penuh G1–G5
 node tools/test-fitur-g6g9.js       # tombol, hub, toggle, viewport, orientasi G6–G9
 node tools/test-mobile-usability.js # target sentuh, teks, input, modal, G5, G9, F2
 node tools/test-input-stabilitas.js # tidak ada gambar ulang saat mengetik di G7/G8
+node tools/test-glassmorphism.js    # computed style kaca di 10 rute + modal 844×390
 ```
 
 `tools/test-fitur-g6g9.js` juga menguji tombol kembali ke hub, toggle dua kali
@@ -115,6 +127,14 @@ Backspace (G8). Identitas simpul tetap sama; G7 juga mencatat 0 mutasi
 `childList` pada anak langsung konten. Hasil 11 langkah LULUS, console 0, di
 [`docs/bukti-input-stabilitas.md`](docs/bukti-input-stabilitas.md). Keyboard
 fisik dan sentuh nyata tetap belum terverifikasi.
+
+`tools/test-glassmorphism.js` memeriksa computed style pada 10 rute dan modal
+844×390. Hasilnya: 10/10 rute punya latar gradien, header buram, dan elemen
+dengan `backdrop-filter: blur()`; modal memakai animasi `fadeIn`, tetap dalam
+layar, bisa digulir, dengan tombol Tutup 46 px; konsol 0 error/warning. Bukti
+ada di [`docs/bukti-glassmorphism.md`](docs/bukti-glassmorphism.md). Ini adalah
+bukti pemasangan gaya, **bukan** penilaian estetika visual; screenshot lokal
+dipakai untuk tinjauan manual dan tidak disimpan di repo.
 
 `tools/test-rules-boundaries.js` menjalankan 31 kasus batas rekor G6–G8 dengan
 menerjemahkan subset sintaks Rules; ini **bukan** Firebase Emulator (Java/CLI
@@ -160,7 +180,7 @@ kata, dan kata yang tidak pantas. Daftar sampel dan asal datanya ada di
 
 - Duel Refleks: `js/game-refleks.js`, `js/data/refleks-core.js`,
   `css/refleks.css`, `js/core/net.js`, koleksi `refleks_*`, kartu/view `refleks`,
-  dan entri papan skor/filter/panduan. Tidak ada tombol “bonus adik”; README lama menyatakan fitur itu dihapus, sementara daftar temuan menyebutnya aktif — statusnya **perlu keputusan pemilik**.
+  dan entri papan skor/filter/panduan. **Bonus Adik tidak dipakai sama sekali** sesuai keputusan pemilik 2026-12-01; tidak ada tombol, UI, atau aturan untuk fitur itu.
 - Tebak Kata Angkasa: `js/game-kata.js`, `js/data/kata-core.js`,
   `js/data/words.js`, `css/kata.css`, token `--g7`, adapter `GH.kataNet`
   (`kata_rooms`), koleksi `kata_*`, kartu/view `kata`, filter “Kata”,
@@ -181,7 +201,8 @@ kata, dan kata yang tidak pantas. Daftar sampel dan asal datanya ada di
 - `js/core/cloud.js`: payload dan normalisasi rekor `kind: 'susun'`.
 - `firestore.rules`: validasi rekor, kemenangan, dan room susun. **Sudah dipublish.**
 - `index.html` dan `harness-g1g3.html`: stylesheet, kartu, view, dan script baru;
-  versi cache dinaikkan (`?v=44`, `?v=stub-1796051400000`).
+  versi cache dinaikkan (`?v=47`, `?v=stub-1796051400003`), dengan
+  `css/glass.css` sebagai stylesheet terakhir.
 - `js/core/loader.js`, `js/core/router.js`, dan `js/app.js`: G2/G3 malas memuat
   bank soal dan G6–G9 lengkap dengan core/data saat rute dibuka. `index.html`
   hanya memuat 28 skrip / 777.519 byte (0,74 MiB) sebelum interaksi; gagal muat

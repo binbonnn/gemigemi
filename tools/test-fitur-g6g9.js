@@ -77,6 +77,14 @@ async function buka(cdp, route) {
   await cdp.send('Page.navigate', { url: BASE + route });
   await waitFor(cdp, `document.body.dataset.route === '${route}' && document.readyState === 'complete' && !document.querySelector('.gh-loader-status')`, 15000, 'buka ' + route);
   try { await cdp.send('Page.setWebLifecycleState', { state: 'active' }); } catch (e) { /* abaikan */ }
+  // Tunggu font selesai dimuat sebelum mengukur geometri toggle; font yang
+  // datang belakangan bisa menggeser y beberapa piksel dan memicu gagal palsu.
+  try {
+    await ev(cdp, `(async function () {
+      if (document.fonts && document.fonts.ready) await document.fonts.ready;
+      return true;
+    })()`);
+  } catch (e) { /* abaikan bila API font tidak tersedia */ }
   await sleep(180);
 }
 

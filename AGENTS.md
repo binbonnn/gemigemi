@@ -8,7 +8,7 @@
 | Lapisan | Teknologi | Catatan |
 |---|---|---|
 | Markup | HTML5 statis (`index.html`, `harness-g1g3.html`) | Tidak ada templating/build HTML. |
-| Style | CSS3 vanilla, custom properties | Token di `css/tokens.css`; satu CSS per domain/game. |
+| Style | CSS3 vanilla, custom properties | Token di `css/tokens.css`; satu CSS per domain/game; `css/glass.css` sebagai overlay kaca terakhir. |
 | Script | JavaScript klasik, IIFE, `window.GH` namespace | **Bukan** ES modules, **bukan** TypeScript, **bukan** bundler. |
 | Runtime lokal | Node.js | Verifikasi terakhir memakai Node v24.21.0; repo tidak punya `package.json`. |
 | Server dev | `tools/serve-static.js` | Node `http` + `fs`, default port `8123`. |
@@ -43,7 +43,8 @@
 │   ├── refleks.css            # G6 Duel Refleks.
 │   ├── kata.css               # G7 Tebak Kata Angkasa.
 │   ├── susun.css              # G8 Susun Kata.
-│   └── piksel.css             # G9 Piksel Prix.
+│   ├── piksel.css             # G9 Piksel Prix.
+│   └── glass.css              # Overlay glassmorphism global, dimuat terakhir.
 ├── data/
 │   └── nusantara/             # Data statis Nusantara: arenas/bosses/characters/commanders/economy/rounds/rules/synergies.json.
 ├── docs/                      # Matriks, bukti uji, laporan, panduan rules/firebase, dokumen audit.
@@ -113,6 +114,10 @@
 - Target sentuh minimal 44x44 px pada kontrol interaktif utama.
 - Hindari overflow horizontal; periksa layout mobile portrait/landscape untuk perubahan UI.
 - Gunakan `dvh/svh` dan safe-area seperlunya, mengikuti pola yang sudah ada.
+- `css/glass.css` adalah overlay kaca global yang dimuat terakhir; jangan ubah selector gameplay/state di CSS domain saat mengubah gaya kaca.
+- Permukaan kaca memakai `backdrop-filter` + border transparan; warna state gameplay (`is-correct`, `is-filled`, `is-lit`, dll.) sengaja dikecualikan agar tetap terbaca.
+- Modal memakai animasi `fade-only` agar geometri final stabil di landscape pendek; jangan kembalikan animasi `modalIn` yang menggeser DIM.
+- Sertakan fallback `forced-colors` dan `prefers-reduced-motion` bila menambah efek kaca baru.
 
 ### 3.7 Error Handling & Logging
 - Tangani kegagalan cloud/network dengan pesan Indonesia yang bisa dipahami user.
@@ -164,7 +169,12 @@ node tools/test-fitur-g6g9.js
 node tools/test-mobile-usability.js
 node tools/test-memo-browser.js
 node tools/test-input-stabilitas.js
+node tools/test-glassmorphism.js
 ```
+
+Runner pengukuran geometri (`test-fitur-g6g9.js`) menunggu `document.fonts.ready`
+sebelum mengukur posisi toggle, agar font yang datang belakangan tidak
+menghasilkan gagal palsu.
 
 ### Verifikasi cepat file JS yang diubah
 ```powershell
@@ -215,8 +225,9 @@ Setiap tugas baru wajib mengikuti urutan ini:
 
 ## 7. Fakta Operasional Penting
 
-- **Cache version saat ini:** `index.html` `?v=44`, `js/core/loader.js` `GH_LOAD_VERSION = '44'`, `harness-g1g3.html` `?v=stub-1796051400000`.
+- **Cache version saat ini:** `index.html` `?v=47`, `js/core/loader.js` `GH_LOAD_VERSION = '47'`, `harness-g1g3.html` `?v=stub-1796051400003`.
+- **Gaya UI saat ini:** glassmorphism lewat `css/glass.css` (dimuat terakhir). Bukti computed style di `docs/bukti-glassmorphism.md`: 10/10 rute LULUS dan modal 844×390 LULUS; penilaian estetika visual belum diotomatisasi.
 - **Anggaran JS awal:** 1.258.291 byte; hasil terakhir 777.519 byte dari 28 skrip awal.
 - **Remote push yang diminta:** `gemigemi https://github.com/binbonnn/gemigemi.git`, branch `main`.
-- **Rules Firestore:** sudah dipublish 2026-11-30; perubahan dokumen ini tidak mengubah rules.
+- **Rules Firestore:** sudah dipublish 2026-11-30; perubahan gaya kaca ini tidak mengubah rules dan tidak memerlukan update manual.
 - **Known gaps:** `test-memo-browser.js` diketahui bisa menggantung; runner browser punya path Edge hardcoded; beberapa verifikasi fisik/device nyata belum dilakukan.

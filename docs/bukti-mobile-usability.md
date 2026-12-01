@@ -1,6 +1,6 @@
 # Bukti pengujian kegunaan ponsel (browser)
 
-Dihasilkan oleh `node tools/test-mobile-usability.js` dengan Edge headless + CDP pada 2026-11-30T14:40:00.327Z.
+Dihasilkan oleh `node tools/test-mobile-usability.js` dengan Edge headless + CDP pada 2026-12-01T08:59:59.302Z.
 Harness `harness-g1g3.html?registered=1&shared=1` memakai stub Firestore/Auth; tidak ada penulisan produksi.
 Enam viewport potret dan dua landscape ponsel diuji dengan DPR 2 serta emulasi sentuh.
 
