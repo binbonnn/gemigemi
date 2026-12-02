@@ -36,14 +36,14 @@
             best = row; best._count = n;
           }
         });
-        return best ? best._count + ' soal · ' + U.formatMs(best.timeMs) : 'Belum dimainkan';
+        return best ? best._count + ' soal · ' + U.formatMs(best.timeMs) : '';
       }
     },
     knowledge: {
       name: 'Pengetahuan Dasar', short: 'Pengetahuan', icon: '?', href: 'knowledge',
       stat: function () {
         var row = S.bestScore('knowledge');
-        return row ? U.formatNumber(row.score) + ' poin' : 'Belum dimainkan';
+        return row ? U.formatNumber(row.score) + ' poin' : '';
       }
     },
     advmath: {
@@ -56,42 +56,42 @@
             best = row; best._count = n;
           }
         });
-        return best ? best._count + ' soal · ' + U.formatMs(best.timeMs) : 'Belum dimainkan';
+        return best ? best._count + ' soal · ' + U.formatMs(best.timeMs) : '';
       }
     },
     memo: {
       name: 'Memo Mayhem', short: 'Memo', icon: '✦', href: 'memo',
       stat: function () {
         var row = S.bestScore('memo');
-        return row ? U.formatNumber(row.score) + ' poin' : 'Belum dimainkan';
+        return row ? U.formatNumber(row.score) + ' poin' : '';
       }
     },
     nusantara: {
       name: 'Nusantara Sirna', short: 'Nusantara', icon: '♜', href: 'nusantara',
       stat: function () {
         var row = S.bestScore('nusantara:solo');
-        return row ? U.formatNumber(row.score) + ' poin' : 'Belum dimainkan';
+        return row ? U.formatNumber(row.score) + ' poin' : '';
       }
     },
     refleks: {
       name: 'Duel Refleks', short: 'Refleks', icon: '⚡', href: 'refleks',
       stat: function () {
         var row = S.bestScore('refleks:solo');
-        return row ? U.formatNumber(row.score) + ' poin' : 'Belum dimainkan';
+        return row ? U.formatNumber(row.score) + ' poin' : '';
       }
     },
     kata: {
       name: 'Tebak Kata Angkasa', short: 'Kata', icon: '◇', href: 'kata',
       stat: function () {
         var row = S.bestScore('kata:solo');
-        return row ? U.formatNumber(row.score) + ' poin' : 'Belum dimainkan';
+        return row ? U.formatNumber(row.score) + ' poin' : '';
       }
     },
     susun: {
       name: 'Susun Kata', short: 'Susun', icon: '▤', href: 'susun',
       stat: function () {
         var row = S.bestScore('susun:bebas');
-        return row ? U.formatNumber(row.score) + ' poin' : 'Belum dimainkan';
+        return row ? U.formatNumber(row.score) + ' poin' : '';
       }
     },
     piksel: {
@@ -101,7 +101,7 @@
         var times = Object.keys(rekor).map(function (id) { return Number(rekor[id]) || 0; })
           .filter(function (ms) { return ms > 0; });
         var best = times.length ? Math.min.apply(null, times) : 0;
-        return best ? U.formatMs(best) + ' · rekor sirkuit' : 'Belum ada rekor';
+        return best ? U.formatMs(best) + ' · rekor sirkuit' : '';
       }
     }
   };
@@ -141,9 +141,9 @@
   function updateRecent() {
     var list = $('#recentList');
     if (!list) return;
-    var rows = S.getActivity().slice(0, 6);
+    var rows = S.getActivity().slice(0, 5);
     if (!rows.length) {
-      list.innerHTML = '<li class="empty-inline">Belum ada sesi. Pilih satu dunia di atas untuk mulai.</li>';
+      list.innerHTML = '<li class="empty-inline">Belum ada sesi. Pilih game di atas untuk mulai.</li>';
       return;
     }
     list.innerHTML = rows.map(function (item) {
@@ -157,11 +157,9 @@
 
   function updateDaily() {
     var dateEl = $('#dailyDate');
-    var seedEl = $('#dailySeed');
     var btn = $('[data-daily-memo]');
     var dateKey = U.dateKey();
     if (dateEl) dateEl.textContent = U.todayLong();
-    if (seedEl) seedEl.textContent = 'memo-daily-' + dateKey;
     if (btn) {
       var daily = S.getDaily(dateKey);
       btn.innerHTML = daily ? 'Main lagi · skor ' + fmt(daily.score) + ' <span aria-hidden="true">→</span>' : 'Mainkan tantangan <span aria-hidden="true">→</span>';
@@ -200,8 +198,6 @@
 
     var guestBanner = $('[data-guest-banner]');
     if (guestBanner) guestBanner.hidden = registered;
-    var registeredBanner = $('[data-registered-banner]');
-    if (registeredBanner) registeredBanner.hidden = !registered;
 
     $$('[data-gh-identity-name]').forEach(function (el) { el.textContent = name; });
     $$('[data-gh-identity-avatar]').forEach(function (el) { el.textContent = avatar; });
@@ -285,32 +281,32 @@
 
   var CLOUD_BANNER = {
     idle: {
-      title: 'Penyimpanan Firestore: menunggu',
-      desc: 'Koneksi Firebase akan diperiksa otomatis. Data pemain hanya tersimpan di Firestore.'
+      title: 'Penyimpanan sedang disiapkan',
+      desc: 'Kamu tetap bisa bermain sambil koneksi diperiksa.'
     },
     connecting: {
-      title: 'Penyimpanan Firestore: menghubungkan…',
-      desc: 'Sedang memuat Firebase dan memeriksa izin baca. Permainan bisa dimulai sekarang juga.'
+      title: 'Penyimpanan sedang diperiksa',
+      desc: 'Kamu tetap bisa bermain. Skor tersimpan begitu koneksi pulih.'
     },
     online: {
-      title: 'Penyimpanan Firestore aktif',
-      desc: 'Profil, preferensi, riwayat, rekor solo, kemenangan duel online, room duel G1–G4, Memo, Nusantara, Duel Refleks, Tebak Kata Angkasa, dan Susun Kata tersimpan di Firestore.'
+      title: 'Penyimpanan aktif',
+      desc: 'Progres dan skor profilmu tersimpan otomatis.'
     },
     degraded: {
-      title: 'Firestore belum terjangkau',
-      desc: 'Data pemain belum bisa dikirim. Permainan tetap berjalan, tetapi perubahan hanya ada di memori tab ini.'
+      title: 'Penyimpanan belum terhubung',
+      desc: 'Kamu tetap bisa bermain. Perubahan tersimpan begitu koneksi pulih.'
     },
     offline: {
-      title: 'Perangkat sedang offline',
-      desc: 'Kamu masih bisa bermain. Data belum bisa dikirim ke Firestore sampai internet kembali.'
+      title: 'Kamu sedang offline',
+      desc: 'Kamu tetap bisa bermain. Perubahan tersimpan saat internet kembali.'
     },
     disabled: {
-      title: 'Firestore tidak tersedia',
-      desc: 'Konfigurasi Firebase tidak ditemukan. Pendaftaran profil tidak bisa dilakukan; permainan tamu hanya berlangsung di memori tab.'
+      title: 'Penyimpanan tidak aktif',
+      desc: 'Profil tidak bisa disimpan sekarang. Permainan tamu tetap bisa dimainkan.'
     },
     error: {
-      title: 'Koneksi Firebase gagal',
-      desc: 'Data pemain tidak tersimpan permanen. Buka detail untuk melihat penyebabnya.'
+      title: 'Penyimpanan bermasalah',
+      desc: 'Kamu tetap bisa bermain. Buka Detail untuk melihat status.'
     }
   };
 

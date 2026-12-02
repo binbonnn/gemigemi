@@ -1,13 +1,13 @@
 # Bukti pengujian kegunaan ponsel (browser)
 
-Dihasilkan oleh `node tools/test-mobile-usability.js` dengan Edge headless + CDP pada 2026-12-01T08:59:59.302Z.
+Dihasilkan oleh `node tools/test-mobile-usability.js` dengan Edge headless + CDP pada 2026-12-02T06:01:49.442Z.
 Harness `harness-g1g3.html?registered=1&shared=1` memakai stub Firestore/Auth; tidak ada penulisan produksi.
 Enam viewport potret dan dua landscape ponsel diuji dengan DPR 2 serta emulasi sentuh.
 
 ## Ringkasan
 
 - Pemeriksaan route × viewport: **80**.
-- Total kontrol terlihat: **1488**.
+- Total kontrol terlihat: **1424**.
 - Target sentuh di bawah 44×44 CSS px: **0**.
 - Teks kontrol di bawah 12 px: **0**.
 - Kontrol keluar layar (horizontal): **0**.
@@ -19,83 +19,83 @@ Enam viewport potret dan dua landscape ponsel diuji dengan DPR 2 serta emulasi s
 
 | Viewport | Route | Kontrol | <44 px | <12 px | Overflow | Label input | Status |
 |---|---|---:|---:|---:|---|---:|---|
-| 320×568 | hub | 31 | 0 | 0 | tidak | 0 | LULUS |
-| 320×568 | multiply | 14 | 0 | 0 | tidak | 0 | LULUS |
-| 320×568 | knowledge | 8 | 0 | 0 | tidak | 0 | LULUS |
-| 320×568 | advmath | 14 | 0 | 0 | tidak | 0 | LULUS |
-| 320×568 | memo | 29 | 0 | 0 | tidak | 0 | LULUS |
-| 320×568 | nusantara | 24 | 0 | 0 | tidak | 0 | LULUS |
-| 320×568 | refleks | 16 | 0 | 0 | tidak | 0 | LULUS |
+| 320×568 | hub | 29 | 0 | 0 | tidak | 0 | LULUS |
+| 320×568 | multiply | 13 | 0 | 0 | tidak | 0 | LULUS |
+| 320×568 | knowledge | 7 | 0 | 0 | tidak | 0 | LULUS |
+| 320×568 | advmath | 13 | 0 | 0 | tidak | 0 | LULUS |
+| 320×568 | memo | 28 | 0 | 0 | tidak | 0 | LULUS |
+| 320×568 | nusantara | 23 | 0 | 0 | tidak | 0 | LULUS |
+| 320×568 | refleks | 15 | 0 | 0 | tidak | 0 | LULUS |
 | 320×568 | kata | 16 | 0 | 0 | tidak | 0 | LULUS |
 | 320×568 | susun | 16 | 0 | 0 | tidak | 0 | LULUS |
 | 320×568 | piksel | 18 | 0 | 0 | tidak | 0 | LULUS |
-| 360×640 | hub | 31 | 0 | 0 | tidak | 0 | LULUS |
-| 360×640 | multiply | 14 | 0 | 0 | tidak | 0 | LULUS |
-| 360×640 | knowledge | 8 | 0 | 0 | tidak | 0 | LULUS |
-| 360×640 | advmath | 14 | 0 | 0 | tidak | 0 | LULUS |
-| 360×640 | memo | 29 | 0 | 0 | tidak | 0 | LULUS |
-| 360×640 | nusantara | 24 | 0 | 0 | tidak | 0 | LULUS |
-| 360×640 | refleks | 16 | 0 | 0 | tidak | 0 | LULUS |
+| 360×640 | hub | 29 | 0 | 0 | tidak | 0 | LULUS |
+| 360×640 | multiply | 13 | 0 | 0 | tidak | 0 | LULUS |
+| 360×640 | knowledge | 7 | 0 | 0 | tidak | 0 | LULUS |
+| 360×640 | advmath | 13 | 0 | 0 | tidak | 0 | LULUS |
+| 360×640 | memo | 28 | 0 | 0 | tidak | 0 | LULUS |
+| 360×640 | nusantara | 23 | 0 | 0 | tidak | 0 | LULUS |
+| 360×640 | refleks | 15 | 0 | 0 | tidak | 0 | LULUS |
 | 360×640 | kata | 16 | 0 | 0 | tidak | 0 | LULUS |
 | 360×640 | susun | 16 | 0 | 0 | tidak | 0 | LULUS |
 | 360×640 | piksel | 18 | 0 | 0 | tidak | 0 | LULUS |
-| 375×667 | hub | 31 | 0 | 0 | tidak | 0 | LULUS |
-| 375×667 | multiply | 14 | 0 | 0 | tidak | 0 | LULUS |
-| 375×667 | knowledge | 8 | 0 | 0 | tidak | 0 | LULUS |
-| 375×667 | advmath | 14 | 0 | 0 | tidak | 0 | LULUS |
-| 375×667 | memo | 29 | 0 | 0 | tidak | 0 | LULUS |
-| 375×667 | nusantara | 24 | 0 | 0 | tidak | 0 | LULUS |
-| 375×667 | refleks | 16 | 0 | 0 | tidak | 0 | LULUS |
+| 375×667 | hub | 29 | 0 | 0 | tidak | 0 | LULUS |
+| 375×667 | multiply | 13 | 0 | 0 | tidak | 0 | LULUS |
+| 375×667 | knowledge | 7 | 0 | 0 | tidak | 0 | LULUS |
+| 375×667 | advmath | 13 | 0 | 0 | tidak | 0 | LULUS |
+| 375×667 | memo | 28 | 0 | 0 | tidak | 0 | LULUS |
+| 375×667 | nusantara | 23 | 0 | 0 | tidak | 0 | LULUS |
+| 375×667 | refleks | 15 | 0 | 0 | tidak | 0 | LULUS |
 | 375×667 | kata | 16 | 0 | 0 | tidak | 0 | LULUS |
 | 375×667 | susun | 16 | 0 | 0 | tidak | 0 | LULUS |
 | 375×667 | piksel | 18 | 0 | 0 | tidak | 0 | LULUS |
-| 390×844 | hub | 31 | 0 | 0 | tidak | 0 | LULUS |
-| 390×844 | multiply | 14 | 0 | 0 | tidak | 0 | LULUS |
-| 390×844 | knowledge | 8 | 0 | 0 | tidak | 0 | LULUS |
-| 390×844 | advmath | 14 | 0 | 0 | tidak | 0 | LULUS |
-| 390×844 | memo | 29 | 0 | 0 | tidak | 0 | LULUS |
-| 390×844 | nusantara | 24 | 0 | 0 | tidak | 0 | LULUS |
-| 390×844 | refleks | 16 | 0 | 0 | tidak | 0 | LULUS |
+| 390×844 | hub | 29 | 0 | 0 | tidak | 0 | LULUS |
+| 390×844 | multiply | 13 | 0 | 0 | tidak | 0 | LULUS |
+| 390×844 | knowledge | 7 | 0 | 0 | tidak | 0 | LULUS |
+| 390×844 | advmath | 13 | 0 | 0 | tidak | 0 | LULUS |
+| 390×844 | memo | 28 | 0 | 0 | tidak | 0 | LULUS |
+| 390×844 | nusantara | 23 | 0 | 0 | tidak | 0 | LULUS |
+| 390×844 | refleks | 15 | 0 | 0 | tidak | 0 | LULUS |
 | 390×844 | kata | 16 | 0 | 0 | tidak | 0 | LULUS |
 | 390×844 | susun | 16 | 0 | 0 | tidak | 0 | LULUS |
 | 390×844 | piksel | 18 | 0 | 0 | tidak | 0 | LULUS |
-| 412×915 | hub | 31 | 0 | 0 | tidak | 0 | LULUS |
-| 412×915 | multiply | 14 | 0 | 0 | tidak | 0 | LULUS |
-| 412×915 | knowledge | 8 | 0 | 0 | tidak | 0 | LULUS |
-| 412×915 | advmath | 14 | 0 | 0 | tidak | 0 | LULUS |
-| 412×915 | memo | 29 | 0 | 0 | tidak | 0 | LULUS |
-| 412×915 | nusantara | 24 | 0 | 0 | tidak | 0 | LULUS |
-| 412×915 | refleks | 16 | 0 | 0 | tidak | 0 | LULUS |
+| 412×915 | hub | 29 | 0 | 0 | tidak | 0 | LULUS |
+| 412×915 | multiply | 13 | 0 | 0 | tidak | 0 | LULUS |
+| 412×915 | knowledge | 7 | 0 | 0 | tidak | 0 | LULUS |
+| 412×915 | advmath | 13 | 0 | 0 | tidak | 0 | LULUS |
+| 412×915 | memo | 28 | 0 | 0 | tidak | 0 | LULUS |
+| 412×915 | nusantara | 23 | 0 | 0 | tidak | 0 | LULUS |
+| 412×915 | refleks | 15 | 0 | 0 | tidak | 0 | LULUS |
 | 412×915 | kata | 16 | 0 | 0 | tidak | 0 | LULUS |
 | 412×915 | susun | 16 | 0 | 0 | tidak | 0 | LULUS |
 | 412×915 | piksel | 18 | 0 | 0 | tidak | 0 | LULUS |
-| 430×932 | hub | 31 | 0 | 0 | tidak | 0 | LULUS |
-| 430×932 | multiply | 14 | 0 | 0 | tidak | 0 | LULUS |
-| 430×932 | knowledge | 8 | 0 | 0 | tidak | 0 | LULUS |
-| 430×932 | advmath | 14 | 0 | 0 | tidak | 0 | LULUS |
-| 430×932 | memo | 29 | 0 | 0 | tidak | 0 | LULUS |
-| 430×932 | nusantara | 24 | 0 | 0 | tidak | 0 | LULUS |
-| 430×932 | refleks | 16 | 0 | 0 | tidak | 0 | LULUS |
+| 430×932 | hub | 29 | 0 | 0 | tidak | 0 | LULUS |
+| 430×932 | multiply | 13 | 0 | 0 | tidak | 0 | LULUS |
+| 430×932 | knowledge | 7 | 0 | 0 | tidak | 0 | LULUS |
+| 430×932 | advmath | 13 | 0 | 0 | tidak | 0 | LULUS |
+| 430×932 | memo | 28 | 0 | 0 | tidak | 0 | LULUS |
+| 430×932 | nusantara | 23 | 0 | 0 | tidak | 0 | LULUS |
+| 430×932 | refleks | 15 | 0 | 0 | tidak | 0 | LULUS |
 | 430×932 | kata | 16 | 0 | 0 | tidak | 0 | LULUS |
 | 430×932 | susun | 16 | 0 | 0 | tidak | 0 | LULUS |
 | 430×932 | piksel | 18 | 0 | 0 | tidak | 0 | LULUS |
-| 667×375 | hub | 31 | 0 | 0 | tidak | 0 | LULUS |
-| 667×375 | multiply | 14 | 0 | 0 | tidak | 0 | LULUS |
-| 667×375 | knowledge | 8 | 0 | 0 | tidak | 0 | LULUS |
-| 667×375 | advmath | 14 | 0 | 0 | tidak | 0 | LULUS |
-| 667×375 | memo | 29 | 0 | 0 | tidak | 0 | LULUS |
-| 667×375 | nusantara | 24 | 0 | 0 | tidak | 0 | LULUS |
-| 667×375 | refleks | 16 | 0 | 0 | tidak | 0 | LULUS |
+| 667×375 | hub | 29 | 0 | 0 | tidak | 0 | LULUS |
+| 667×375 | multiply | 13 | 0 | 0 | tidak | 0 | LULUS |
+| 667×375 | knowledge | 7 | 0 | 0 | tidak | 0 | LULUS |
+| 667×375 | advmath | 13 | 0 | 0 | tidak | 0 | LULUS |
+| 667×375 | memo | 28 | 0 | 0 | tidak | 0 | LULUS |
+| 667×375 | nusantara | 23 | 0 | 0 | tidak | 0 | LULUS |
+| 667×375 | refleks | 15 | 0 | 0 | tidak | 0 | LULUS |
 | 667×375 | kata | 16 | 0 | 0 | tidak | 0 | LULUS |
 | 667×375 | susun | 16 | 0 | 0 | tidak | 0 | LULUS |
 | 667×375 | piksel | 18 | 0 | 0 | tidak | 0 | LULUS |
-| 844×390 | hub | 31 | 0 | 0 | tidak | 0 | LULUS |
-| 844×390 | multiply | 14 | 0 | 0 | tidak | 0 | LULUS |
-| 844×390 | knowledge | 8 | 0 | 0 | tidak | 0 | LULUS |
-| 844×390 | advmath | 14 | 0 | 0 | tidak | 0 | LULUS |
-| 844×390 | memo | 29 | 0 | 0 | tidak | 0 | LULUS |
-| 844×390 | nusantara | 24 | 0 | 0 | tidak | 0 | LULUS |
-| 844×390 | refleks | 16 | 0 | 0 | tidak | 0 | LULUS |
+| 844×390 | hub | 29 | 0 | 0 | tidak | 0 | LULUS |
+| 844×390 | multiply | 13 | 0 | 0 | tidak | 0 | LULUS |
+| 844×390 | knowledge | 7 | 0 | 0 | tidak | 0 | LULUS |
+| 844×390 | advmath | 13 | 0 | 0 | tidak | 0 | LULUS |
+| 844×390 | memo | 28 | 0 | 0 | tidak | 0 | LULUS |
+| 844×390 | nusantara | 23 | 0 | 0 | tidak | 0 | LULUS |
+| 844×390 | refleks | 15 | 0 | 0 | tidak | 0 | LULUS |
 | 844×390 | kata | 16 | 0 | 0 | tidak | 0 | LULUS |
 | 844×390 | susun | 16 | 0 | 0 | tidak | 0 | LULUS |
 | 844×390 | piksel | 18 | 0 | 0 | tidak | 0 | LULUS |

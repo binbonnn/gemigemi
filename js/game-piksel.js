@@ -130,7 +130,7 @@
             '<div class="pk-debug__inner">' +
             '<div class="pk-debug__head"><strong>Setelan kemudi (F2)</strong>' +
             '<button class="text-btn" type="button" data-pk="debug-tutup">Tutup</button></div>' +
-            '<p class="pk-debug__note">Ubah angka lalu tekan Terapkan konstanta; untuk slider, tekan Terapkan tuning. Semua konstanta berasal dari <code>config.js</code>.' +
+            '<p class="pk-debug__note">Ubah angka lalu tekan Terapkan konstanta atau Terapkan tuning. Setelan ini hanya untuk penyesuaian kemudi A1.' +
             ' Ekspor/impor JSON memakai textarea ini, tanpa berkas eksternal.</p>' +
             '<div class="pk-debug__grid">' + fields + '</div>' +
             '<h4>Tuning 12 poin</h4><p class="pk-debug__note" data-pk-tune-total>Total 12/12.</p>' +
@@ -206,8 +206,7 @@
             '<span class="pk-track__no">' + (T.DAFTAR.indexOf(def) + 1) + '</span>' +
             '<span class="pk-track__isi">' +
             '<span class="pk-track__nama">' + esc(def.nama) + '</span>' +
-            '<span class="pk-track__meta">' + Math.round(track.panjang) + ' px · ' +
-            track.gerbangS.length + ' checkpoint · ' + esc(def.tema) + '</span>' +
+            '<span class="pk-track__meta">' + esc(def.tema) + ' · ' + track.gerbangS.length + ' checkpoint</span>' +
             '</span>' +
             '<span class="pk-track__kanan">' +
             '<span class="pk-track__bintang" aria-label="Kesulitan ' + def.kesulitan + ' dari 4">' + bintang(def.kesulitan) + '</span>' +
@@ -227,32 +226,24 @@
             '<section class="pk-hero">' +
             '<span class="eyebrow">10 sirkuit · 3 lap</span>' +
             '<h1>Pilih sirkuit, lalu bakar aspalnya.</h1>' +
-            '<p>Sepuluh lintasan panjang 2.400–3.400 px dengan tikungan, checkpoint, dan dinding. ' +
-            'Fisika penuh, keyboard dan sentuh, serta panel F2 untuk menyetel rasa kemudi.</p>' +
+            '<p>Sepuluh sirkuit dengan tikungan dan checkpoint. Main dengan keyboard atau sentuh.</p>' +
             '<div class="row pk-hero__actions">' +
             '<button class="btn btn--primary" type="button" data-pk="drive">Mulai balapan <span aria-hidden="true">→</span></button>' +
             '<button class="btn" type="button" data-pk="latihan">Latihan A1</button>' +
-            '<button class="btn" type="button" data-pk="debug">Setelan F2</button>' +
             '<button class="btn btn--ghost" type="button" data-pk="gas-manual" aria-pressed="' + !!p.gasManual + '">Gas Manual: ' + (p.gasManual ? 'aktif' : 'mati') + '</button>' +
             '</div></section>' +
             '<section class="pk-pick" aria-label="Pemilih sirkuit">' +
             '<div class="pk-pick__head"><h2>Pilih sirkuit</h2>' +
-            '<p class="small muted">Semua sirkuit lebih dari dua kali panjang arena latihan A1.</p></div>' +
+            '<p class="small muted">Pilih lintasan yang ingin kamu kuasai.</p></div>' +
             '<div class="pk-track-list">' + kartu + '</div>' +
             '</section>' +
-            '<div class="pk-info-grid">' +
             '<article class="pk-info"><h2>Kontrol</h2><p><b>W/↑</b> gas · <b>S/↓</b> rem dan mundur · ' +
             '<b>A/D</b> atau <b>←/→</b> belok · <b>Spasi</b> drift · <b>Shift</b> nitro · ' +
-            '<b>R</b> reset · <b>P</b> jeda · <b>F2</b> setelan.</p>' +
+            '<b>R</b> reset · <b>P</b> jeda.</p>' +
             '<p class="small muted">Di layar sentuh: belok di kiri, Rem/Drift/Nitro di kanan. ' +
             'Gas otomatis <span data-pk-gas-info>' + (p.gasManual ? 'mati (Gas Manual aktif)' : 'aktif') + '</span>.</p></article>' +
-            '<article class="pk-info"><h2>Titik awal L4.1</h2><p>Puncak <b>' + cfg.fisika.kecepatanPuncak + ' px/s</b>, ' +
-            'akselerasi <b>' + cfg.fisika.akselerasi + ' px/s²</b>, rem <b>' + cfg.fisika.rem + ' px/s²</b>. ' +
-            'Target A1: 90% puncak ≈1,8 detik dan berhenti ≈0,8 detik.</p>' +
-            '<p class="small muted">Semua angka bisa diubah di panel F2. Sesi latihan: ' + (stats.sesiA1 || 0) + ' · balapan: ' + (stats.balapan || 0) + '.</p></article>' +
-            '</div>' +
-            '<p class="pk-warning">Catatan: rasa kemudi belum dinilai pemilik. Panel F2 sengaja ' +
-            'disediakan supaya konstanta bisa disetel tanpa membaca kode.</p>' +
+            '<p class="small muted pk-session-note">Sesi latihan: ' + (stats.sesiA1 || 0) + ' · balapan: ' + (stats.balapan || 0) + '.</p>' +
+            '<p><button class="text-btn" type="button" data-pk="debug">Setelan kemudi (F2)</button></p>' +
             '</div>';
     }
 
@@ -272,7 +263,6 @@
             '<span class="pk-hud__item">Waktu <b data-pk-time>0.0</b> s</span>' +
             '</div>' +
             '<div class="pk-nitro"><span>Nitro</span><div class="pk-nitro__track"><i data-pk-nitro></i></div></div>' +
-            '<div class="pk-meter" data-pk-meter>FPS — · drawImage 0/' + K.FISIKA.maksDrawImage + '</div>' +
             '<div class="pk-pause" data-pk-pause hidden><strong>Dijeda</strong><span>Tekan P atau tombol Lanjut.</span>' +
             '<button class="btn btn--primary" type="button" data-pk="jeda">Lanjut</button></div>' +
             '</div>' +
@@ -324,8 +314,7 @@
             (latihan ? '' : '<div><span>Rekor sirkuit</span><b>' + detik((prefs().rekor || {})[state.track.id]) + '</b></div>') +
             '</div>' +
             (h.baru ? '<p class="pk-info">Rekor baru untuk sirkuit ini!</p>' : '') +
-            '<p class="pk-warning">Rasa kemudi perlu dinilai manusia. Buka F2, ubah konstanta, ' +
-            'lalu coba lagi sampai terasa pas. Catat setelan akhirmu untuk dimasukkan ke <code>config.js</code>.</p>' +
+            '<p class="pk-warning">Atur kemudi lewat Setelan, lalu coba lagi sampai terasa pas. Setelan tersimpan bersama profilmu.</p>' +
             '<div class="row">' +
             '<button class="btn btn--primary" type="button" data-pk="ulang">' + (latihan ? 'Coba lagi' : 'Ulangi sirkuit') + '</button>' +
             '<button class="btn" type="button" data-pk="debug">Setelan F2</button>' +
@@ -519,7 +508,11 @@
             if (tutup && typeof tutup.focus === 'function') tutup.focus();
         } else {
             panel.hidden = true;
-            if (debugOpener && typeof debugOpener.focus === 'function' && document.contains(debugOpener)) debugOpener.focus();
+            if (debugOpener && typeof debugOpener.focus === 'function' && document.contains(debugOpener)) {
+                var detail = debugOpener.closest ? debugOpener.closest('details') : null;
+                if (detail && !detail.open) detail.open = true;
+                debugOpener.focus();
+            }
             debugOpener = null;
         }
     }
@@ -794,8 +787,6 @@
             var kapasitas = K.FISIKA.nitro.kapasitas * state.statsMobil.nitro;
             nitro.style.width = clamp(state.mobil.nitro / kapasitas * 100, 0, 100) + '%';
         }
-        var meter = $('[data-pk-meter]');
-        if (meter) meter.textContent = 'FPS ' + state.waktu.fps + ' · drawImage 0/' + K.FISIKA.maksDrawImage;
         var df = $('[data-pk-debug-fps]');
         if (df) df.textContent = state.waktu.fps;
         var dd = $('[data-pk-debug-draw]');

@@ -337,19 +337,19 @@
       if (num(st.level[n], 0) > 0) levelTertinggi = Math.max(levelTertinggi, num(n, 0));
     });
     var modes = [
-      { id: 'bebas', icon: '✦', name: 'Latihan Bebas', desc: '90 detik, rak 6–8 huruf, tanpa batas. Skor terbaik masuk papan.', cls: '' },
-      { id: 'harian', icon: '◷', name: 'Tantangan Harian', desc: harian ? 'Sudah dimainkan hari ini · lihat hasilmu.' : 'Rak sama untuk semua pemain, sekali per hari WIB.', cls: 'su-mode--daily' },
-      { id: 'level', icon: '⬡', name: '30 Level', desc: 'Rak deterministik dan aturan bertingkat. Tertinggi: ' + levelTertinggi + '/30.', cls: 'su-mode--level' },
-      { id: 'panjang', icon: '↗', name: 'Kata Panjang', desc: '120 detik, hanya kata 5+ huruf yang dihitung.', cls: 'su-mode--long' },
-      { id: 'race', icon: '⚔', name: 'Race Unik', desc: 'Tiga ronde, kata Unik ×1,5. Perlu profil terdaftar.', cls: 'su-mode--duel' },
-      { id: 'coop', icon: '♟', name: 'Co-op Bersama', desc: '120 detik, satu daftar kata untuk berdua. Perlu profil terdaftar.', cls: 'su-mode--coop' },
-      { id: 'stats', icon: '◫', name: 'Statistik', desc: 'Rekor, lencana, kata terpanjang, dan streak harian.', cls: 'su-mode--stats' }
+      { id: 'bebas', icon: '✦', name: 'Latihan Bebas', desc: '90 detik, rak 6–8 huruf, tanpa batas.', cls: '' },
+      { id: 'harian', icon: '◷', name: 'Tantangan Harian', desc: harian ? 'Sudah dimainkan hari ini.' : 'Rak sama untuk semua, sekali per hari.', cls: 'su-mode--daily' },
+      { id: 'level', icon: '⬡', name: '30 Level', desc: 'Rak bertingkat. Tertinggi: ' + levelTertinggi + '/30.', cls: 'su-mode--level' },
+      { id: 'panjang', icon: '↗', name: 'Kata Panjang', desc: '120 detik, hanya kata 5+ huruf.', cls: 'su-mode--long' },
+      { id: 'race', icon: '⚔', name: 'Race Unik', desc: 'Tiga ronde, kata Unik ×1,5. Perlu profil.', cls: 'su-mode--duel' },
+      { id: 'coop', icon: '♟', name: 'Co-op Bersama', desc: '120 detik, satu daftar kata berdua. Perlu profil.', cls: 'su-mode--coop' },
+      { id: 'stats', icon: '◫', name: 'Statistik', desc: 'Rekor, lencana, dan streak harian.', cls: 'su-mode--stats' }
     ];
     paint(shell(
       '<section class="su-hero">' +
         '<span class="eyebrow">Anagram Race</span>' +
         '<h2>Susun kata sebelum raknya dingin.</h2>' +
-        '<p>Tujuh ubin, 90 detik. Setiap kata memakai nilai huruf dan pengali panjang; kata kunci yang memakai semua huruf memberi bonus 50. Huruf Emas berpindah di detik 30 dan 60.</p>' +
+        '<p>Tujuh ubin, 90 detik. Kata yang memakai semua huruf memberi bonus 50.</p>' +
       '</section>' +
       '<div class="su-modes">' + modes.map(function (m) {
         return '<button class="su-mode ' + m.cls + '" type="button" data-su="mode" data-v="' + m.id + '"' + (m.off ? ' disabled' : '') + '>' +
@@ -367,9 +367,8 @@
           '<button class="su-toggle" type="button" data-su="toggle" data-v="colorBlind" aria-pressed="' + (!!prefs().colorBlind) + '">Penanda buta warna</button>' +
         '</div>' +
       '</section>' +
-      '<p class="su-note">Ronde selesai: ' + totalRonde(st) + ' · Skor terbaik Bebas: ' + (st.bebasBest || 0) +
-        ' · Streak harian: ' + harianStreak(st) + ' · Lencana: ' + (st.badges || []).length + '/' + BADGES.length +
-        ' · Kata terpanjang: ' + esc(st.longest || '—') + '</p>'
+      '<p class="su-note">Terbaik Bebas: ' + (st.bebasBest || 0) +
+        ' · Lencana: ' + (st.badges || []).length + '/' + BADGES.length + '</p>'
     ));
   }
 

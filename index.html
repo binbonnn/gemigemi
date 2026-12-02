@@ -9,18 +9,18 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/tokens.css?v=47">
-  <link rel="stylesheet" href="css/base.css?v=47">
-  <link rel="stylesheet" href="css/components.css?v=47">
-  <link rel="stylesheet" href="css/hub.css?v=47">
-  <link rel="stylesheet" href="css/quiz.css?v=47">
-  <link rel="stylesheet" href="css/memo.css?v=47">
-  <link rel="stylesheet" href="css/nusantara.css?v=47">
-  <link rel="stylesheet" href="css/refleks.css?v=47">
-  <link rel="stylesheet" href="css/kata.css?v=47">
-  <link rel="stylesheet" href="css/susun.css?v=47">
-  <link rel="stylesheet" href="css/piksel.css?v=47">
-  <link rel="stylesheet" href="css/glass.css?v=47">
+  <link rel="stylesheet" href="css/tokens.css?v=48">
+  <link rel="stylesheet" href="css/base.css?v=48">
+  <link rel="stylesheet" href="css/components.css?v=48">
+  <link rel="stylesheet" href="css/hub.css?v=48">
+  <link rel="stylesheet" href="css/quiz.css?v=48">
+  <link rel="stylesheet" href="css/memo.css?v=48">
+  <link rel="stylesheet" href="css/nusantara.css?v=48">
+  <link rel="stylesheet" href="css/refleks.css?v=48">
+  <link rel="stylesheet" href="css/kata.css?v=48">
+  <link rel="stylesheet" href="css/susun.css?v=48">
+  <link rel="stylesheet" href="css/piksel.css?v=48">
+  <link rel="stylesheet" href="css/glass.css?v=48">
 </head>
 <body>
   <a class="skip-link" href="#main">Lewati ke konten utama</a>
@@ -81,69 +81,38 @@
     <section class="view view--hub" id="view-hub" data-view="hub" aria-labelledby="hubTitle">
       <div class="hub-hero">
         <div class="hub-hero__copy">
-          <div class="eyebrow"><span class="eyebrow__pulse"></span> Ruang main pribadi · 9 game</div>
           <h1 id="hubTitle">Sembilan dunia.<br><span class="text-gradient">Satu ruang main.</span></h1>
-          <p class="hub-hero__lead">Latih perkalian, uji pengetahuan, asah memori kosmik, adu refleks, tebak kata angkasa, lalu pimpin pertahanan Nusantara. Semua dalam satu tempat — tanpa unduh, tanpa iklan.</p>
+          <p class="hub-hero__lead">Pilih game, main, dan simpan progresmu dalam satu tempat.</p>
           <div class="hub-hero__actions">
             <button class="btn btn--primary btn--lg" type="button" data-resume>
               <span class="btn__icon" aria-hidden="true">▶</span>
               <span data-resume-label>Mulai bermain</span>
             </button>
-            <button class="btn btn--ghost btn--lg" type="button" data-open="leaderboards">Lihat papan skor</button>
           </div>
           <dl class="hero-stats" id="heroStats">
-            <div><dt>Total sesi</dt><dd>0</dd></div>
-            <div><dt>Game dimainkan</dt><dd>0 / 7</dd></div>
-            <div><dt>Streak harian</dt><dd>0 hari</dd></div>
+            <div><dt>Sesi</dt><dd>0</dd></div>
+            <div><dt>Game</dt><dd>0 / 9</dd></div>
+            <div><dt>Streak</dt><dd>0 hari</dd></div>
           </dl>
         </div>
         <div class="hub-hero__stage" aria-hidden="true">
-          <div class="orbit orbit--a"><span class="orbit__dot"></span></div>
-          <div class="orbit orbit--b"><span class="orbit__dot"></span></div>
           <div class="hero-console">
             <div class="hero-console__top">
               <span class="hero-console__lights"><i></i><i></i><i></i></span>
-              <span class="hero-console__tag">SESI HARI INI</span>
+              <span class="hero-console__tag">SATU RUANG MAIN</span>
             </div>
             <div class="hero-console__screen">
-              <div class="hero-console__step" data-stage="1">
+              <div class="hero-console__step">
                 <span class="hero-console__num">7 × 8</span>
                 <span class="hero-console__hint">= ?</span>
               </div>
-              <div class="hero-console__step" data-stage="2">
-                <div class="mini-memory">
-                  <i class="mini-memory__cell" style="--c:#ff8a5b">◆</i>
-                  <i class="mini-memory__cell" style="--c:#7ee0c2">●</i>
-                  <i class="mini-memory__cell" style="--c:#9b7bff">▲</i>
-                  <i class="mini-memory__cell" style="--c:#ffd166">★</i>
-                </div>
-              </div>
-              <div class="hero-console__step" data-stage="3">
-                <div class="mini-board">
-                  <i></i><i class="mini-board__path"></i><i></i>
-                  <i class="mini-board__path"></i><i class="mini-board__unit">S</i><i class="mini-board__path"></i>
-                  <i></i><i class="mini-board__path"></i><i class="mini-board__core">♜</i>
-                </div>
-              </div>
-            </div>
-            <div class="hero-console__pad">
-              <span></span><span></span><span></span><span></span><span></span><span></span>
-            </div>
-            <div class="hero-console__marquee">
-              <span>✦ PERKALIAN</span><span>✦ MEMORI</span><span>✦ NUSANTARA</span>
             </div>
           </div>
-          <div class="floating-token floating-token--one">+10</div>
-          <div class="floating-token floating-token--two">★</div>
-          <div class="floating-token floating-token--three">♛</div>
         </div>
       </div>
 
       <div class="hub-section-head">
-        <div>
-          <h2>Pilih duniamu</h2>
-          <p>Setiap game punya ritme dan identitasnya sendiri. Mulai dari yang paling kamu suka.</p>
-        </div>
+        <h2>Pilih duniamu</h2>
         <div class="filter-tabs" role="group" aria-label="Filter game">
           <button class="chip is-active" type="button" data-filter="all" aria-pressed="true">Semua</button>
           <button class="chip" type="button" data-filter="kuis" aria-pressed="false">Kuis</button>
@@ -158,11 +127,6 @@
 
       <div class="game-grid" id="gameGrid">
         <button class="game-card game-card--multiply" type="button" data-game="multiply" data-category="kuis">
-          <span class="game-card__glow" aria-hidden="true"></span>
-          <span class="game-card__top">
-            <span class="game-card__index">01</span>
-            <span class="badge">Kuis &amp; Duel</span>
-          </span>
           <span class="game-card__art game-card__art--multiply" aria-hidden="true">
             <span class="num-tile num-tile--a">7</span>
             <span class="num-tile num-tile--b">×</span>
@@ -171,20 +135,15 @@
           </span>
           <span class="game-card__body">
             <span class="game-card__title">Perkalian 1–10</span>
-            <span class="game-card__desc">Kuis 10, 20, atau 30 soal dengan keypad, hint, dan penalti waktu.</span>
+            <span class="game-card__desc">Kuis perkalian dengan keypad dan hint.</span>
             <span class="game-card__meta">
-              <span class="game-card__stat" data-stat="multiply">Belum dimainkan</span>
+              <span class="game-card__stat" data-stat="multiply"></span>
               <span class="game-card__cta">Mainkan <span aria-hidden="true">→</span></span>
             </span>
           </span>
         </button>
 
         <button class="game-card game-card--knowledge" type="button" data-game="knowledge" data-category="kuis">
-          <span class="game-card__glow" aria-hidden="true"></span>
-          <span class="game-card__top">
-            <span class="game-card__index">02</span>
-            <span class="badge">Ronde 60 detik</span>
-          </span>
           <span class="game-card__art game-card__art--knowledge" aria-hidden="true">
             <span class="globe"><span class="globe__ring"></span><span class="globe__mark">?</span></span>
             <span class="orbit-chip orbit-chip--one">A</span>
@@ -193,20 +152,15 @@
           </span>
           <span class="game-card__body">
             <span class="game-card__title">Pengetahuan Dasar</span>
-            <span class="game-card__desc">Jawab sebanyak mungkin dalam 60 detik. Streak dan hint menentukan skor.</span>
+            <span class="game-card__desc">Jawab sebanyak mungkin dalam 60 detik.</span>
             <span class="game-card__meta">
-              <span class="game-card__stat" data-stat="knowledge">Belum dimainkan</span>
+              <span class="game-card__stat" data-stat="knowledge"></span>
               <span class="game-card__cta">Mainkan <span aria-hidden="true">→</span></span>
             </span>
           </span>
         </button>
 
         <button class="game-card game-card--advmath" type="button" data-game="advmath" data-category="kuis">
-          <span class="game-card__glow" aria-hidden="true"></span>
-          <span class="game-card__top">
-            <span class="game-card__index">03</span>
-            <span class="badge">Level lanjutan</span>
-          </span>
           <span class="game-card__art game-card__art--advmath" aria-hidden="true">
             <span class="rocket">
               <span class="rocket__body"></span>
@@ -221,20 +175,15 @@
           </span>
           <span class="game-card__body">
             <span class="game-card__title">Perkalian Lanjutan</span>
-            <span class="game-card__desc">Soal perkalian yang lebih besar, aturan waktu yang sama.</span>
+            <span class="game-card__desc">Soal perkalian yang lebih besar.</span>
             <span class="game-card__meta">
-              <span class="game-card__stat" data-stat="advmath">Belum dimainkan</span>
+              <span class="game-card__stat" data-stat="advmath"></span>
               <span class="game-card__cta">Mainkan <span aria-hidden="true">→</span></span>
             </span>
           </span>
         </button>
 
         <button class="game-card game-card--memo" type="button" data-game="memo" data-category="memori">
-          <span class="game-card__glow" aria-hidden="true"></span>
-          <span class="game-card__top">
-            <span class="game-card__index">04</span>
-            <span class="badge">6 mode memori</span>
-          </span>
           <span class="game-card__art game-card__art--memo" aria-hidden="true">
             <span class="mimo mimo--card">
               <span class="mimo__antenna"></span>
@@ -247,20 +196,15 @@
           </span>
           <span class="game-card__body">
             <span class="game-card__title">Memo Mayhem</span>
-            <span class="game-card__desc">Enam mode memori kosmik, boss lima fase, dan tantangan harian.</span>
+            <span class="game-card__desc">Enam mode memori kosmik dan tantangan harian.</span>
             <span class="game-card__meta">
-              <span class="game-card__stat" data-stat="memo">Belum dimainkan</span>
+              <span class="game-card__stat" data-stat="memo"></span>
               <span class="game-card__cta">Mainkan <span aria-hidden="true">→</span></span>
             </span>
           </span>
         </button>
 
         <button class="game-card game-card--nusantara" type="button" data-game="nusantara" data-category="strategi">
-          <span class="game-card__glow" aria-hidden="true"></span>
-          <span class="game-card__top">
-            <span class="game-card__index">05</span>
-            <span class="badge">Solo · Duel · Party</span>
-          </span>
           <span class="game-card__art game-card__art--nusantara" aria-hidden="true">
             <span class="gate">
               <span class="gate__roof gate__roof--top"></span>
@@ -275,20 +219,15 @@
           </span>
           <span class="game-card__body">
             <span class="game-card__title">Nusantara Sirna</span>
-            <span class="game-card__desc">Auto-chess + tower defense. Pilih Senapati, susun Titisan, bertahan.</span>
+            <span class="game-card__desc">Auto-chess dan tower defense Nusantara.</span>
             <span class="game-card__meta">
-              <span class="game-card__stat" data-stat="nusantara">Belum dimainkan</span>
+              <span class="game-card__stat" data-stat="nusantara"></span>
               <span class="game-card__cta">Mainkan <span aria-hidden="true">→</span></span>
             </span>
           </span>
         </button>
 
         <button class="game-card game-card--refleks" type="button" data-game="refleks" data-category="refleks">
-          <span class="game-card__glow" aria-hidden="true"></span>
-          <span class="game-card__top">
-            <span class="game-card__index">06</span>
-            <span class="badge">Adu refleks</span>
-          </span>
           <span class="game-card__art game-card__art--refleks" aria-hidden="true">
             <span class="refleks-target">
               <span class="refleks-target__line refleks-target__line--h"></span>
@@ -302,20 +241,15 @@
           </span>
           <span class="game-card__body">
             <span class="game-card__title">Duel Refleks</span>
-            <span class="game-card__desc">Empat tantangan reaksi, maraton 60 detik, dan duel online dengan kartu taktik.</span>
+            <span class="game-card__desc">Empat tantangan reaksi dan duel online.</span>
             <span class="game-card__meta">
-              <span class="game-card__stat" data-stat="refleks">Belum dimainkan</span>
+              <span class="game-card__stat" data-stat="refleks"></span>
               <span class="game-card__cta">Mainkan <span aria-hidden="true">→</span></span>
             </span>
           </span>
         </button>
 
         <button class="game-card game-card--kata" type="button" data-game="kata" data-category="kata">
-          <span class="game-card__glow" aria-hidden="true"></span>
-          <span class="game-card__top">
-            <span class="game-card__index">07</span>
-            <span class="badge">Tebak kata</span>
-          </span>
           <span class="game-card__art game-card__art--kata" aria-hidden="true">
             <span class="kata-card-orbit"></span>
             <span class="kata-card-tile kata-card-tile--hit">K</span>
@@ -325,20 +259,15 @@
           </span>
           <span class="game-card__body">
             <span class="game-card__title">Tebak Kata Angkasa</span>
-            <span class="game-card__desc">Wordle luar angkasa: harian, ekspedisi, Balapan Sandi, dan Co-op Bergantian.</span>
+            <span class="game-card__desc">Tebak kata bergaya Wordle, harian dan ekspedisi.</span>
             <span class="game-card__meta">
-              <span class="game-card__stat" data-stat="kata">Belum dimainkan</span>
+              <span class="game-card__stat" data-stat="kata"></span>
               <span class="game-card__cta">Mainkan <span aria-hidden="true">→</span></span>
             </span>
           </span>
         </button>
 
         <button class="game-card game-card--susun" type="button" data-game="susun" data-category="susun">
-          <span class="game-card__glow" aria-hidden="true"></span>
-          <span class="game-card__top">
-            <span class="game-card__index">08</span>
-            <span class="badge">Anagram race</span>
-          </span>
           <span class="game-card__art game-card__art--susun" aria-hidden="true">
             <span class="susun-card-tile">K</span>
             <span class="susun-card-tile susun-card-tile--gold">A</span>
@@ -347,20 +276,15 @@
           </span>
           <span class="game-card__body">
             <span class="game-card__title">Susun Kata</span>
-            <span class="game-card__desc">Tujuh ubin, nilai huruf, Huruf Emas, kata kunci, dan kombo kecepatan.</span>
+            <span class="game-card__desc">Susun ubin jadi kata, kejar skor dan kombo.</span>
             <span class="game-card__meta">
-              <span class="game-card__stat" data-stat="susun">Belum dimainkan</span>
+              <span class="game-card__stat" data-stat="susun"></span>
               <span class="game-card__cta">Mainkan <span aria-hidden="true">→</span></span>
             </span>
           </span>
         </button>
 
         <button class="game-card game-card--piksel" type="button" data-game="piksel" data-category="balapan">
-          <span class="game-card__glow" aria-hidden="true"></span>
-          <span class="game-card__top">
-            <span class="game-card__index">09</span>
-            <span class="badge">Pixel racing</span>
-          </span>
           <span class="game-card__art game-card__art--piksel" aria-hidden="true">
             <span class="pk-card-road"></span>
             <span class="pk-card-car"></span>
@@ -368,9 +292,9 @@
           </span>
           <span class="game-card__body">
             <span class="game-card__title">Piksel Prix</span>
-            <span class="game-card__desc">Balapan top-down 2.5D: drift, nitro, trek harian, dan ghost.</span>
+            <span class="game-card__desc">Balapan piksel dengan drift dan nitro.</span>
             <span class="game-card__meta">
-              <span class="game-card__stat" data-stat="piksel">Belum ada rekor</span>
+              <span class="game-card__stat" data-stat="piksel"></span>
               <span class="game-card__cta">Mainkan <span aria-hidden="true">→</span></span>
             </span>
           </span>
@@ -380,32 +304,22 @@
       <div class="hub-lower">
         <section class="panel panel--daily" aria-labelledby="dailyTitle">
           <div class="panel__head">
-            <div>
-              <span class="eyebrow">Tantangan hari ini</span>
-              <h3 id="dailyTitle">Satu ronde singkat, setiap hari.</h3>
-            </div>
+            <h3 id="dailyTitle">Tantangan harian</h3>
             <span class="daily-date" id="dailyDate">—</span>
           </div>
           <div class="daily-body">
-            <div class="daily-seed">
-              <span class="daily-seed__label">Seed harian</span>
-              <strong id="dailySeed">—</strong>
-              <span class="daily-seed__note">Tantangan Memo Mayhem dengan urutan yang sama untuk semua orang hari ini.</span>
-            </div>
+            <p class="daily-seed__note">Satu ronde Memo Mayhem dengan urutan yang sama untuk semua pemain.</p>
             <button class="btn btn--accent" type="button" data-daily-memo>Mainkan tantangan <span aria-hidden="true">→</span></button>
           </div>
         </section>
 
         <section class="panel panel--recent" aria-labelledby="recentTitle">
           <div class="panel__head">
-            <div>
-              <span class="eyebrow">Aktivitas</span>
-              <h3 id="recentTitle">Sesi terakhir</h3>
-            </div>
+            <h3 id="recentTitle">Sesi terakhir</h3>
             <button class="text-btn" type="button" data-open="leaderboards">Semua skor</button>
           </div>
           <ul class="recent-list" id="recentList">
-            <li class="empty-inline">Belum ada sesi. Pilih satu dunia di atas untuk mulai.</li>
+            <li class="empty-inline">Belum ada sesi. Pilih game di atas untuk mulai.</li>
           </ul>
         </section>
       </div>
@@ -413,28 +327,17 @@
       <section class="hub-note guest-banner" aria-label="Profil pemain" data-guest-banner hidden>
         <div class="hub-note__icon guest-banner__icon" aria-hidden="true">!</div>
         <div>
-          <strong>Belum punya profil pemain</strong>
-          <p>You're currently playing as a guest. Create a player profile to save your progress, scores, and achievements across all games.</p>
-          <p class="tiny muted">Data sesi tamu hanya tersimpan sementara di tab ini dan tidak dikirim ke server.</p>
+          <strong>Bermain sebagai tamu</strong>
+          <p>Skor dan progres belum tersimpan. Buat profil supaya tidak hilang.</p>
         </div>
-        <button class="btn btn--primary btn--sm" type="button" data-open="create-profile" data-gh-create-profile>Create Profile</button>
+        <button class="btn btn--primary btn--sm" type="button" data-open="create-profile" data-gh-create-profile>Buat profil</button>
       </section>
 
-      <section class="hub-note identity-banner" aria-label="Profil aktif" data-registered-banner hidden>
-        <div class="hub-note__icon identity-banner__avatar" aria-hidden="true" data-gh-identity-avatar>🦊</div>
-        <div>
-          <strong>Profil aktif · <span data-gh-identity-name>Pemain</span></strong>
-          <p class="tiny muted">Identitas ini dipakai otomatis di semua game, papan skor, dan statistik.</p>
-        </div>
-        <button class="text-btn" type="button" data-open="profile">Kelola profil</button>
-      </section>
-
-      <section class="hub-note cloud-banner" aria-label="Status penyimpanan global" data-cloud-banner data-state="connecting">
+      <section class="hub-note cloud-banner" aria-label="Status penyimpanan" data-cloud-banner data-state="connecting">
         <div class="hub-note__icon" aria-hidden="true"><span class="cloud-banner__dot"></span></div>
         <div>
-          <strong data-cloud-title>Penyimpanan global: menghubungkan…</strong>
-          <p data-cloud-desc>Skor tamu hanya tersimpan sementara di memori tab ini. Koneksi ke Firestore sedang diperiksa.</p>
-          <p class="tiny muted cloud-banner__meta" data-cloud-meta>Proyek multgame-9f7e6 · Firebase Firestore</p>
+          <strong data-cloud-title>Penyimpanan sedang diperiksa</strong>
+          <p data-cloud-desc>Kamu tetap bisa bermain. Skor tersimpan begitu koneksi pulih.</p>
         </div>
         <button class="text-btn" type="button" data-open="cloud-status">Detail</button>
       </section>
@@ -454,50 +357,50 @@
 
   <footer class="site-foot">
     <div class="site-foot__inner">
-      <span class="brand brand--small">
-        <span class="brand__mark" aria-hidden="true">✦</span>
-        <span class="brand__type"><strong>Game Hub</strong><small>Rebuild v2.0 · Bahasa Indonesia</small></span>
-      </span>
-      <p>Dibuat untuk lingkup privat. Tanpa iklan, pembelian, atau pay-to-win.</p>
-      <div class="site-foot__links">
-        <button class="text-btn" type="button" data-open="lontar">Panduan</button>
-        <button class="text-btn" type="button" data-open="about">Tentang</button>
-        <button class="text-btn" type="button" data-open="cloud-status">Penyimpanan</button>
+        <span class="brand brand--small">
+          <span class="brand__mark" aria-hidden="true">✦</span>
+          <span class="brand__type"><strong>Game Hub</strong></span>
+        </span>
+        <p>Tanpa iklan, tanpa pembelian.</p>
+        <div class="site-foot__links">
+          <button class="text-btn" type="button" data-open="lontar">Panduan</button>
+          <button class="text-btn" type="button" data-open="about">Tentang</button>
+          <button class="text-btn" type="button" data-open="cloud-status">Penyimpanan</button>
+        </div>
       </div>
-    </div>
-  </footer>
+    </footer>
 
   <div class="toast-stack" id="toastStack" role="status" aria-live="polite"></div>
   <div id="modalRoot"></div>
 
-  <script src="js/core/util.js?v=47"></script>
-  <script src="js/core/audio.js?v=47"></script>
-  <script src="js/core/firebase-config.js?v=47"></script>
-  <script src="js/core/cloud.js?v=47"></script>
-  <script src="js/core/store.js?v=47"></script>
-  <script src="js/core/identity.js?v=47"></script>
-  <script src="js/core/ui.js?v=47"></script>
-  <script src="js/core/profile-ui.js?v=47"></script>
-  <script src="js/core/room.js?v=47"></script>
-  <script src="js/core/net.js?v=47"></script>
-  <script src="js/core/router.js?v=47"></script>
-  <script>window.GH_LOAD_VERSION = '47';</script>
-  <script src="js/core/loader.js?v=47"></script>
-  <script src="js/data/memo-core.js?v=47"></script>
-  <script src="js/data/memo-data.js?v=47"></script>
-  <script src="js/data/ns-schema.js?v=47"></script>
-  <script src="js/data/ns-data.js?v=47"></script>
-  <script src="js/data/ns-rng.js?v=47"></script>
-  <script src="js/data/ns-core.js?v=47"></script>
-  <script src="js/data/ns-battle.js?v=47"></script>
-  <script src="js/data/ns-synergy.js?v=47"></script>
-  <script src="js/data/ns-match.js?v=47"></script>
-  <script src="js/data/ns-id.js?v=47"></script>
-  <script src="js/data/nusantara-data.js?v=47"></script>
-  <script src="js/data/ns-view.js?v=47"></script>
-  <script src="js/game-quiz.js?v=47"></script>
-  <script src="js/game-memo.js?v=47"></script>
-  <script src="js/game-nusantara.js?v=47"></script>
-  <script src="js/app.js?v=47"></script>
+  <script src="js/core/util.js?v=48"></script>
+  <script src="js/core/audio.js?v=48"></script>
+  <script src="js/core/firebase-config.js?v=48"></script>
+  <script src="js/core/cloud.js?v=48"></script>
+  <script src="js/core/store.js?v=48"></script>
+  <script src="js/core/identity.js?v=48"></script>
+  <script src="js/core/ui.js?v=48"></script>
+  <script src="js/core/profile-ui.js?v=48"></script>
+  <script src="js/core/room.js?v=48"></script>
+  <script src="js/core/net.js?v=48"></script>
+  <script src="js/core/router.js?v=48"></script>
+  <script>window.GH_LOAD_VERSION = '48';</script>
+  <script src="js/core/loader.js?v=48"></script>
+  <script src="js/data/memo-core.js?v=48"></script>
+  <script src="js/data/memo-data.js?v=48"></script>
+  <script src="js/data/ns-schema.js?v=48"></script>
+  <script src="js/data/ns-data.js?v=48"></script>
+  <script src="js/data/ns-rng.js?v=48"></script>
+  <script src="js/data/ns-core.js?v=48"></script>
+  <script src="js/data/ns-battle.js?v=48"></script>
+  <script src="js/data/ns-synergy.js?v=48"></script>
+  <script src="js/data/ns-match.js?v=48"></script>
+  <script src="js/data/ns-id.js?v=48"></script>
+  <script src="js/data/nusantara-data.js?v=48"></script>
+  <script src="js/data/ns-view.js?v=48"></script>
+  <script src="js/game-quiz.js?v=48"></script>
+  <script src="js/game-memo.js?v=48"></script>
+  <script src="js/game-nusantara.js?v=48"></script>
+  <script src="js/app.js?v=48"></script>
 </body>
 </html>

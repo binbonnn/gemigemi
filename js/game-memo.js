@@ -1671,7 +1671,6 @@
     var best = S.bestScore('memo');
     var bestDaily = S.bestScore('memo:daily');
     var dailyDone = S.getDaily(dateKey());
-    var seed = dailySeed();
     var registered = isRegistered();
 
     host.innerHTML = '<div class="game-shell memo-shell">' +
@@ -1681,8 +1680,7 @@
           '<div class="memo-hero__copy">' +
             '<span class="eyebrow">Memori kosmik · 6 mode</span>' +
             '<h1>Ingat. Kenali.<br><span class="text-gradient">Kalahkan lupa.</span></h1>' +
-            '<p>Inti tantangan mengikuti aturan ZIP: enam mode, modifier, Daily, Endless, dan Boss lima fase. Tampilan tetap memakai desain rebuild.</p>' +
-            '<div class="row"><span class="badge badge--theme">6 mode</span><span class="badge">5 modifier</span><span class="badge">Seed deterministik</span></div>' +
+            '<p>Enam mode memori, modifier, tantangan harian, endless, dan bos lima fase.</p>' +
           '</div>' +
           '<div class="mimo-stage" aria-hidden="true"><div class="mimo-orbit mimo-orbit--a"></div><div class="mimo-orbit mimo-orbit--b"></div>' +
             '<div class="mimo"><span class="mimo__antenna"></span><span class="mimo__body"><i class="mimo__eye"></i><i class="mimo__eye"></i><i class="mimo__mouth"></i></span><span class="mimo__badge">MIMO</span></div>' +
@@ -1691,7 +1689,6 @@
         '<div class="memo-stats">' +
           '<div class="stat"><div class="stat__label">Rekor lokal</div><div class="stat__value">' + (best ? fmt(best.score) : '—') + ' <small>poin</small></div></div>' +
           '<div class="stat"><div class="stat__label">Harian lokal</div><div class="stat__value">' + (bestDaily ? fmt(bestDaily.score) : '—') + ' <small>poin</small></div></div>' +
-          '<div class="stat"><div class="stat__label">Seed hari ini</div><div class="stat__value mono memo-seed-mini">' + esc(seed.slice(-12)) + '</div></div>' +
         '</div>' +
         '<div class="memo-dash">' +
           '<section class="panel memo-config">' +
@@ -1721,23 +1718,15 @@
               '<p class="tiny muted" data-memo-mod-note>' + esc(modifierNote()) + '</p>' +
               '<div class="memo-actions">' +
                 '<button class="btn btn--primary btn--lg" type="button" data-memo-start>▶ Mulai latihan</button>' +
-                '<button class="btn btn--accent" type="button" data-memo-daily>◈ Tantangan harian</button>' +
+                '<button class="btn btn--accent" type="button" data-memo-daily>' + (dailyDone ? '◈ Harian · ' + fmt(dailyDone.score) : '◈ Tantangan harian') + '</button>' +
                 '<button class="btn btn--ghost" type="button" data-memo-endless>∞ Endless</button>' +
                 '<button class="btn btn--ghost" type="button" data-memo-boss>☠ Boss 5 fase</button>' +
                 '<button class="btn btn--accent" type="button" data-memo-online>◈ Duel online</button>' +
               '</div>' +
-              '<div class="notice"><strong>Aturan ZIP.</strong> Daily 10 ronde, Boss 5 fase × 2 ronde, Endless naik tiap 4 ronde. Modifier otomatis muncul sesuai aturan core.</div>' +
+              '<details class="rules-details"><summary>Aturan mode</summary><p class="tiny muted">Daily 10 ronde, Boss 5 fase × 2 ronde, Endless naik tiap 4 ronde. Modifier mengikuti aturan core.</p></details>' +
             '</div>' +
           '</section>' +
           '<aside class="memo-side">' +
-            '<section class="panel">' +
-              '<div class="panel__head"><div><span class="eyebrow">Hari ini</span><h3>Tantangan harian</h3></div></div>' +
-              '<div class="panel__body stack">' +
-                '<div><span class="label">Status</span><strong>' + (dailyDone ? 'Sudah dimainkan · ' + fmt(dailyDone.score) + ' poin' : 'Belum dimainkan') + '</strong></div>' +
-                '<div class="daily-seed"><span class="daily-seed__label">Seed</span><strong class="mono memo-seed">' + esc(seed) + '</strong><span class="daily-seed__note">10 ronde · Normal then Hard</span></div>' +
-                '<button class="btn btn--theme btn--block" type="button" data-memo-daily>Mainkan tantangan</button>' +
-              '</div>' +
-            '</section>' +
             '<section class="panel">' +
               '<div class="panel__head"><div><span class="eyebrow">Profil Memo</span><h3 data-memo-profile>' + (registered ? 'Terhubung dengan profil pemain' : 'Mode tamu') + '</h3></div>' +
                 (registered ? '<button class="text-btn" type="button" data-memo-register>Ubah nama</button>' : '') + '</div>' +

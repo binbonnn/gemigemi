@@ -26,6 +26,14 @@ terbaca, dan modal memakai animasi fade-only agar pas di landscape pendek.
 Bukti pemasangan gaya ada di
 [`docs/bukti-glassmorphism.md`](docs/bukti-glassmorphism.md).
 
+Penyederhanaan UI 2026-12-02 memakai prinsip content-first dan progressive
+disclosure: hub dan lobby game hanya menampilkan informasi yang dibutuhkan
+untuk mulai bermain, sedangkan aturan detail, statistik teknis, dan setelan
+lanjutan dipindah ke `<details>` atau dialog. Badge berulang, indeks/glow
+kartu, panel rekor duplikat, kartu aturan duplikat, panel seed harian, toggle
+debug G6, dan meter FPS G9 dihapus dari tampilan. Fitur, progres, profil,
+papan skor, duel, dan penyimpanan tetap utuh.
+
 ## Penyimpanan
 
 Firestore adalah **satu-satunya** tempat penyimpanan data user. Tidak ada
@@ -201,7 +209,7 @@ kata, dan kata yang tidak pantas. Daftar sampel dan asal datanya ada di
 - `js/core/cloud.js`: payload dan normalisasi rekor `kind: 'susun'`.
 - `firestore.rules`: validasi rekor, kemenangan, dan room susun. **Sudah dipublish.**
 - `index.html` dan `harness-g1g3.html`: stylesheet, kartu, view, dan script baru;
-  versi cache dinaikkan (`?v=47`, `?v=stub-1796051400003`), dengan
+  versi cache dinaikkan (`?v=48`, `?v=stub-1796051400048`), dengan
   `css/glass.css` sebagai stylesheet terakhir.
 - `js/core/loader.js`, `js/core/router.js`, dan `js/app.js`: G2/G3 malas memuat
   bank soal dan G6–G9 lengkap dengan core/data saat rute dibuka. `index.html`

@@ -22,6 +22,7 @@
 - Tanpa instalasi/build untuk pengguna akhir; cukup buka halaman statis.
 - Progres terdaftar tersinkron lewat Firestore.
 - UI Indonesia, ringan, dan dapat dipakai di berbagai ukuran layar.
+- Presentasi content-first: layar utama hanya memuat informasi untuk mulai bermain; aturan detail, statistik teknis, dan setelan lanjutan memakai progressive disclosure (`<details>`/dialog) agar beban kognitif rendah di ponsel.
 
 ## 2. Inventaris Fitur Saat Ini
 
@@ -347,6 +348,7 @@ Koleksi utama yang dipakai codebase/rules:
 - **Jeda solo Susun Kata (G8): JANGAN ubah timer/skor resmi.** Batas waktu 90/120 detik tetap apa adanya. Tidak ada jeda otomatis. Jika jeda manual ditambahkan di masa depan, harus eksplisit, hanya mode latihan/non-papan, dan tidak boleh mempengaruhi skor/waktu papan, tantangan harian, kampanye, Race, atau Co-op.
 - **Fase lanjut Piksel: TUNDA sampai rasa kemudi A1 solid.** Jangan tambah ghost, slipstream, garasi, AI, cuaca, atau multiplayer sebelum Fase A1 (rasa kemudi/fisika/kontrol) dinilai memadai. Prioritas roadmap Piksel adalah polish A1, bukan ekspansi fitur.
 - **Glassmorphism 2026-12-01: DITERAPKAN ke seluruh UI.** `css/glass.css` menjadi stylesheet terakhir. Perubahan ini hanya kosmetik/visual; dilarang mengubah aturan game, state, Firestore rules, atau menambah dependency/build step. Bukti struktural ada di `docs/bukti-glassmorphism.md`.
+- **Penyederhanaan UI 2026-12-02: DITERAPKAN.** Hub dan lobby G1–G9 dirapikan dengan content-first + progressive disclosure. Badge berulang, indeks/glow kartu, panel rekor duplikat, kartu aturan duplikat, panel seed harian, toggle debug G6, meter FPS G9, dan banner profil aktif di hub dihapus dari presentasi. Aturan detail/setelan lanjutan dipindah ke `<details>`/dialog. Fitur, progres, profil, papan skor, duel, dan penyimpanan tidak berubah; tidak ada perubahan Firestore rules. Bukti regresi browser ada di `docs/bukti-*.md`.
 
 ## 5.3 Item belum ada (bukan keputusan pemilik, tapi belum diminta/diimplementasikan)
 - "Laporkan kata" di G7.

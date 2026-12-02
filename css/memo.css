@@ -124,7 +124,7 @@
 /* ---------- Stats ---------- */
 .memo-stats {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.7rem;
   margin-bottom: 1rem;
 }
@@ -802,7 +802,6 @@
   .memo-mode-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .memo-options { grid-template-columns: minmax(0, 1fr); }
   .memo-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .memo-stats .stat:last-child { grid-column: 1 / -1; }
   .memo-hud { grid-template-columns: minmax(0, 1fr) auto; }
   .memo-hud__center { order: -1; }
   .memo-hud__left { grid-column: 1; }

@@ -444,11 +444,10 @@
 
   /* ---------------- Beranda ---------------- */
   function bestT1() { return num(prefs().bestT1, 0); }
-  function modeButton(mode, glyph, title, desc, badge) {
+  function modeButton(mode, glyph, title, desc) {
     return '<button class="rf-mode" type="button" data-rf-mode="' + mode + '">' +
       '<span class="rf-mode__glyph" aria-hidden="true">' + glyph + '</span>' +
-      '<span class="rf-mode__body"><strong>' + esc(title) + '</strong><small>' + esc(desc) + '</small></span>' +
-      '<span class="rf-mode__badge">' + esc(badge) + '</span></button>';
+      '<span class="rf-mode__body"><strong>' + esc(title) + '</strong><small>' + esc(desc) + '</small></span></button>';
   }
   function renderHome() {
     state.mode = null;
@@ -467,23 +466,21 @@
           '<div class="rf-hero__chips">' +
             '<span>⚡ ' + esc(bestT1() ? K.rankTitle(bestT1()) : 'Belum ada gelar') + '</span>' +
             '<span>◈ ' + totalWins + ' kemenangan duel</span>' +
-            '<span>⌁ offset ' + num(p.calibration) + ' ms</span>' +
           '</div>' +
         '</div>' +
         '<div class="rf-modes">' +
-          modeButton('uji', '◎', 'Uji Reaksi', '5 percobaan dari satu tantangan. Rata-rata, median, dan konsistensi.', 'SOLO') +
-          modeButton('maraton', '∞', 'Maraton 60 Detik', 'Keempat tantangan bergilir. Kombo sampai ×5.', 'SOLO') +
-          modeButton('harian', '◷', 'Harian', '7 percobaan dari benih WIB yang sama untuk semua.', 'HARIAN') +
-          modeButton('duel', '⚔', 'Duel Online', 'Klasik, Campur, atau Taktis dengan kartu rahasia.', 'ONLINE') +
-          modeButton('stat', '▤', 'Statistik', 'Rekor per tantangan, konsistensi, dan rasio kemenangan.', 'DATA') +
+          modeButton('uji', '◎', 'Uji Reaksi', '5 percobaan dari satu tantangan.') +
+          modeButton('maraton', '∞', 'Maraton 60 Detik', 'Keempat tantangan bergilir. Kombo sampai ×5.') +
+          modeButton('harian', '◷', 'Harian', '7 percobaan dari benih WIB yang sama.') +
+          modeButton('duel', '⚔', 'Duel Online', 'Klasik, Campur, atau Taktis dengan kartu rahasia.') +
+          modeButton('stat', '▤', 'Statistik', 'Rekor, konsistensi, dan rasio kemenangan.') +
         '</div>' +
         '<div class="rf-toggles">' +
           '<button class="chip' + (p.colorBlind ? ' is-active' : '') + '" type="button" data-rf-toggle="colorBlind" aria-pressed="' + !!p.colorBlind + '">◐ Buta warna</button>' +
           '<button class="chip' + (p.haptics ? ' is-active' : '') + '" type="button" data-rf-toggle="haptics" aria-pressed="' + !!p.haptics + '">≋ Getar</button>' +
-          '<button class="chip' + (p.debug ? ' is-active' : '') + '" type="button" data-rf-toggle="debug" aria-pressed="' + !!p.debug + '">⌗ Debug t0</button>' +
           '<button class="chip" type="button" data-rf-calibrate>⌁ Kalibrasi</button>' +
         '</div>' +
-        '<p class="rf-note tiny muted">Latensi layar dan perangkat menambah sekitar 20–60 ms. Angka di sini tidak untuk dibandingkan antar perangkat.</p>' +
+        '<p class="rf-note tiny muted">Latensi perangkat menambah sekitar 20–60 ms. Bandingkan hasil di perangkat yang sama.</p>' +
       '</div>'
     );
   }
@@ -566,7 +563,6 @@
           '<div><small>Konsistensi</small><strong>' + dev.toFixed(1) + ' ms</strong></div>' +
         '</div>' +
         bars(state.trials.map(function (t) { return t.effective; })) +
-        debugBox() +
         '<div class="rf-actions"><button class="btn btn--primary" type="button" data-rf-again>Ulangi ' + esc(state.type) + '</button>' +
         '<button class="btn btn--ghost" type="button" data-rf-home>Kembali</button></div>' +
       '</div>'
@@ -577,11 +573,6 @@
     return '<div class="rf-bars" aria-label=' + '"Grafik percobaan">' + values.map(function (v, i) {
       return '<div class="rf-bar"><span style="height:' + Math.max(4, Math.round(100 * num(v) / max)) + '%"></span><small>' + (i + 1) + '</small></div>';
     }).join('') + '</div>';
-  }
-  function debugBox() {
-    if (!prefs().debug || !state.debug) return '';
-    var d = state.debug;
-    return '<p class="rf-debug">t0 ' + esc(d.t0) + ' · event.timeStamp ' + esc(d.eventTs) + ' · selisih ' + esc(d.delta) + ' ms · ' + esc(d.timeStampAsal) + '</p>';
   }
   function showTrialResult(res, label, buttonLabel, next) {
     var detail = [];
@@ -594,7 +585,6 @@
         '<span class="eyebrow">' + esc(label) + '</span>' +
         '<h2>' + textMs(res.effective) + '</h2>' +
         '<p class="rf-reason">' + esc(detail.length ? detail.join(' · ') : 'Bersih, tanpa penalti') + '</p>' +
-        debugBox() +
         '<button class="btn btn--primary btn--block" type="button" data-rf-next>' + esc(buttonLabel) + '</button>' +
       '</div>'
     );
@@ -653,7 +643,6 @@
         '<h2>' + num(state.score) + ' poin</h2>' +
         '<p class="rf-reason">' + state.trials.length + ' percobaan · kombo akhir ×' + state.combo + '</p>' +
         bars(state.trials.slice(-12).map(function (t) { return t.effective; })) +
-        debugBox() +
         '<div class="rf-actions"><button class="btn btn--primary" type="button" data-rf-again>Ulangi</button>' +
         '<button class="btn btn--ghost" type="button" data-rf-home>Kembali</button></div>' +
       '</div>'
@@ -714,7 +703,6 @@
         '<h2>' + num(state.score) + ' poin</h2>' +
         '<p class="rf-reason">Benih WIB yang sama untuk semua pemain hari ini.</p>' +
         bars(state.trials.map(function (t) { return t.effective; })) +
-        debugBox() +
         '<div class="rf-actions"><button class="btn btn--primary" type="button" data-rf-share>Bagikan teks</button>' +
         '<button class="btn btn--ghost" type="button" data-rf-home>Kembali</button></div>' +
       '</div>'

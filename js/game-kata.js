@@ -846,7 +846,7 @@
           '<button class="btn btn--primary" type="button" data-ka="buat-room">Buat room</button>' +
           '<div class="ka-lobby__join"><label for="kaKode">Kode room</label><input id="kaKode" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="text" enterkeyhint="go" placeholder="AB12C"><button class="btn btn--ghost" type="button" data-ka="gabung-room">Gabung</button></div>' +
         '</div>' +
-        '<p class="tiny muted">Progres duel online tersimpan sementara di Firestore; kode room terdiri dari 5 karakter.</p>' +
+        '<p class="tiny muted">Progres duel online tersimpan sementara; kode room terdiri dari 5 karakter.</p>' +
       '</div>'
     ));
   }

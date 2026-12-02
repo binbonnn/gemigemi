@@ -532,11 +532,7 @@
           '<div class="game-hero__copy">' +
             '<span class="eyebrow">Auto-battler &amp; pertahanan jalur</span>' +
             '<h1>Nusantara Sirna</h1>' +
-            '<p>Pilih Senapati, kumpulkan Titisan, dan susun Warisan sebelum Sunyi menembus Lawang. Setiap pupuh adalah taruhan antara emas, formasi, dan nyawa.</p>' +
-            '<div class="row">' +
-              '<span class="badge badge--theme">9 × 7 Sasana</span>' +
-              '<span class="badge">Penjaga tiap 5 pupuh</span>' +
-            '</div>' +
+            '<p>Pilih Senapati, kumpulkan Titisan, dan pertahankan Lawang.</p>' +
             '<div class="row">' +
               '<button class="btn btn--primary btn--lg" type="button" data-ns-start' + startDisabled + '><span class="btn__icon" aria-hidden="true">⚔</span> Mulai pertandingan</button>' +
               '<button class="btn btn--ghost" type="button" data-open="lontar">Buka Lontar</button>' +
@@ -598,24 +594,8 @@
               '</div>' +
             '</section>' +
             nsIdentityHtml() +
-            '<section class="panel ns-side-guide">' +
-              '<div class="panel__head"><div><span class="eyebrow">Lontar singkat</span><h3>Alur satu pupuh</h3></div></div>' +
-              '<div class="panel__body"><ol class="ns-steps">' +
-                '<li><span>1</span><div><strong>Persiapan</strong><small>Beli Titisan, atur formasi, beli XP.</small></div></li>' +
-                '<li><span>2</span><div><strong>Pertempuran</strong><small>Sunyi berjalan menuju Senapati. Skill keluar saat mana penuh.</small></div></li>' +
-                '<li><span>3</span><div><strong>Upah</strong><small>Emas, bunga, dan XP pasif masuk. Penjaga jatuh memberi Pusaka.</small></div></li>' +
-              '</ol>' +
-              '<button class="text-btn" type="button" data-open="lontar">Baca Lontar Sangkala</button></div>' +
-            '</section>' +
           '</aside>' +
         '</div>' +
-
-        '<section class="rule-cards ns-rule-cards">' +
-          '<article class="rule-card"><span class="rule-card__icon">◈</span><h3>Warisan Asal</h3><p>Aktif pada 2 / 3 / 5 Titisan unik dengan Asal sama. Dwi memperkuat semua Warisan lain.</p></article>' +
-          '<article class="rule-card"><span class="rule-card__icon">⚒</span><h3>Warisan Laku</h3><p>Aktif pada 2 / 3 / 4 Titisan unik dengan Laku sama. Formasi menentukan kekuatan akhir.</p></article>' +
-          '<article class="rule-card"><span class="rule-card__icon">♜</span><h3>Pusaka</h3><p>Penjaga menjatuhkan Pusaka. Maksimal 12 dimiliki, 3 terpasang per Titisan.</p></article>' +
-          '<article class="rule-card"><span class="rule-card__icon">✦</span><h3>Bintang</h3><p>Tiga Titisan sama bergabung otomatis. Bintang 2 ×1,8 dan bintang 3 ×3,24.</p></article>' +
-        '</section>' +
       '</div>' +
     '</div>';
 

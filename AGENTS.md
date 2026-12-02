@@ -225,9 +225,10 @@ Setiap tugas baru wajib mengikuti urutan ini:
 
 ## 7. Fakta Operasional Penting
 
-- **Cache version saat ini:** `index.html` `?v=47`, `js/core/loader.js` `GH_LOAD_VERSION = '47'`, `harness-g1g3.html` `?v=stub-1796051400003`.
+- **Cache version saat ini:** `index.html` `?v=48`, `js/core/loader.js` `GH_LOAD_VERSION = '48'`, `harness-g1g3.html` `?v=stub-1796051400048`.
 - **Gaya UI saat ini:** glassmorphism lewat `css/glass.css` (dimuat terakhir). Bukti computed style di `docs/bukti-glassmorphism.md`: 10/10 rute LULUS dan modal 844×390 LULUS; penilaian estetika visual belum diotomatisasi.
+- **Penyederhanaan UI 2026-12-02:** hub dan lobby G1–G9 dirapikan dengan prinsip content-first + progressive disclosure. Yang dihapus hanya presentasi berulang/teknis (badge hero, indeks/glow kartu, panel rekor duplikat, kartu aturan duplikat, panel seed harian, toggle debug G6, meter FPS G9, banner profil aktif di hub). Fitur, progres, papan skor, profil, duel, dan penyimpanan tetap utuh; aturan detail dipindah ke `<details>`/dialog. Bukti regresi: `test-lazy-routes`, `test-regresi-g1g5`, `test-fitur-g6g9`, `test-mobile-usability`, `test-input-stabilitas`, `test-glassmorphism` semua LULUS.
 - **Anggaran JS awal:** 1.258.291 byte; hasil terakhir 777.519 byte dari 28 skrip awal.
 - **Remote push yang diminta:** `gemigemi https://github.com/binbonnn/gemigemi.git`, branch `main`.
-- **Rules Firestore:** sudah dipublish 2026-11-30; perubahan gaya kaca ini tidak mengubah rules dan tidak memerlukan update manual.
+- **Rules Firestore:** sudah dipublish 2026-11-30; perubahan gaya kaca dan penyederhanaan UI ini tidak mengubah rules dan tidak memerlukan update manual.
 - **Known gaps:** `test-memo-browser.js` diketahui bisa menggantung; runner browser punya path Edge hardcoded; beberapa verifikasi fisik/device nyata belum dilakukan.

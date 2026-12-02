@@ -1,12 +1,12 @@
 # Bukti glassmorphism (browser)
 
-Dihasilkan oleh `node tools/test-glassmorphism.js` dengan Edge headless + CDP pada 2026-12-01T09:02:40.224Z.
+Dihasilkan oleh `node tools/test-glassmorphism.js` dengan Edge headless + CDP pada 2026-12-02T06:02:17.209Z.
 Harness `harness-g1g3.html?registered=1&shared=1` memakai stub Firestore/Auth; tidak ada penulisan produksi.
 Bukti ini memeriksa **pemasangan gaya kaca** (computed style), bukan penilaian estetika visual.
 
 ## Ringkasan
 
-- Versi pemuat: `stub-1796051400003`.
+- Versi pemuat: `stub-1796051400048`.
 - Overlay kaca terpasang di 10/10 rute; latar bergradien dan header buram di semua rute.
 - Modal landscape pendek memakai animasi `fadeIn`, tetap dalam layar, bisa digulir, tombol Tutup ≥44 px.
 - Pengecualian state gameplay, reduced-motion, dan forced-colors hadir di sumber CSS.
@@ -16,16 +16,16 @@ Bukti ini memeriksa **pemasangan gaya kaca** (computed style), bukan penilaian e
 
 | Rute | Label | Siap | Elemen dengan `backdrop-filter: blur()` | Header buram | Latar gradien | Sheen tombol | Error/warning console |
 |---|---|---|---:|---|---|---|---:|
-| `#/hub` | Beranda | LULUS | 30 | ya | ya | ya | 0 |
-| `#/multiply` | Perkalian 1–10 | LULUS | 12 | ya | ya | ya | 0 |
-| `#/knowledge` | Pengetahuan Dasar | LULUS | 13 | ya | ya | ya | 0 |
-| `#/advmath` | Perkalian Lanjutan | LULUS | 12 | ya | ya | ya | 0 |
-| `#/memo` | Memo Mayhem | LULUS | 13 | ya | ya | ya | 0 |
-| `#/nusantara` | Nusantara Sirna | LULUS | 18 | ya | ya | ya | 0 |
-| `#/refleks` | Duel Refleks | LULUS | 5 | ya | ya | ya | 0 |
+| `#/hub` | Beranda | LULUS | 20 | ya | ya | ya | 0 |
+| `#/multiply` | Perkalian 1–10 | LULUS | 6 | ya | ya | ya | 0 |
+| `#/knowledge` | Pengetahuan Dasar | LULUS | 7 | ya | ya | ya | 0 |
+| `#/advmath` | Perkalian Lanjutan | LULUS | 6 | ya | ya | ya | 0 |
+| `#/memo` | Memo Mayhem | LULUS | 9 | ya | ya | ya | 0 |
+| `#/nusantara` | Nusantara Sirna | LULUS | 15 | ya | ya | ya | 0 |
+| `#/refleks` | Duel Refleks | LULUS | 4 | ya | ya | ya | 0 |
 | `#/kata` | Tebak Kata Angkasa | LULUS | 5 | ya | ya | ya | 0 |
 | `#/susun` | Susun Kata | LULUS | 2 | ya | ya | ya | 0 |
-| `#/piksel` | Piksel Prix | LULUS | 5 | ya | ya | ya | 0 |
+| `#/piksel` | Piksel Prix | LULUS | 4 | ya | ya | ya | 0 |
 
 Contoh permukaan yang teramati: .site-head → blur(20px) saturate(1.5); .panel → blur(18px) saturate(1.45).
 

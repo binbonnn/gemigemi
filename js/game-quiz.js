@@ -371,8 +371,6 @@
   /* ---------------- Dashboard ---------------- */
   function renderDashboard(cfg, host) {
     var state = getState(cfg.id);
-    var p = player();
-    var best = bestFor(cfg, cfg.kind === 'rapid' ? 1 : state.countChoice);
     var countPicker = '';
     if (cfg.kind === 'timed') {
       countPicker = '<div class="quiz-count">' +
@@ -398,11 +396,6 @@
             '<span class="eyebrow">' + U.esc(cfg.kicker) + '</span>' +
             '<h1>' + U.esc(cfg.title) + '</h1>' +
             '<p>' + U.esc(cfg.tagline) + '</p>' +
-            '<div class="row">' +
-              '<span class="badge badge--theme">' + U.esc(cfg.bankLabel) + '</span>' +
-              '<span class="badge">' + (cfg.kind === 'rapid' ? 'Ronde 60 detik' : '10 / 20 / 30 soal') + '</span>' +
-              '<span class="badge">Kuis & Duel online</span>' +
-            '</div>' +
           '</div>' +
           '<div class="game-hero__art" aria-hidden="true">' +
             (cfg.id === 'multiply' ? '<div class="quiz-art quiz-art--multiply"><span>7</span><i>×</i><span>8</span><b>= ?</b></div>' :
@@ -413,7 +406,7 @@
         statCards(heroStats(cfg)) +
         '<div class="quiz-dash">' +
           '<section class="panel quiz-start">' +
-            '<div class="panel__head"><div><span class="eyebrow">Siap bermain</span><h2>' + (cfg.kind === 'rapid' ? 'Mulai ronde 60 detik' : 'Mulai kuis') + '</h2></div><span class="badge badge--theme"><span data-gh-identity-avatar>' + (p.avatar) + '</span> <span data-gh-identity-name>' + U.esc(p.name) + '</span></span></div>' +
+            '<div class="panel__head"><div><span class="eyebrow">Siap bermain</span><h2>' + (cfg.kind === 'rapid' ? 'Mulai ronde 60 detik' : 'Mulai kuis') + '</h2></div></div>' +
             '<div class="panel__body stack">' +
               identityPanel() +
               countPicker +
@@ -421,7 +414,7 @@
                 '<button class="btn btn--primary btn--lg" type="button" data-start-quiz><span class="btn__icon" aria-hidden="true">▶</span> Mulai ' + (cfg.kind === 'rapid' ? 'ronde' : 'kuis') + '</button>' +
                 '<button class="btn btn--ghost" type="button" data-start-room>◈ Duel online</button>' +
               '</div>' +
-              '<p class="tiny muted">Duel online: dua perangkat, satu kode room, balapan langsung dengan soal identik. Memerlukan profil terdaftar.</p>' +
+              '<p class="tiny muted">Duel online butuh profil dan lawan di perangkat lain.</p>' +
               '<details class="rules-details">' +
                 '<summary>Aturan dan penalti</summary>' +
                 '<ul>' + cfg.rules.map(function (r) { return '<li>' + U.esc(r) + '</li>'; }).join('') + '</ul>' +
@@ -429,16 +422,6 @@
             '</div>' +
           '</section>' +
           '<aside class="quiz-side">' +
-            '<section class="panel best-card">' +
-              '<div class="panel__head"><div><span class="eyebrow">Target berikutnya</span><h3>Rekor terbaik</h3></div></div>' +
-              '<div class="panel__body">' +
-                (best ?
-                  '<div class="best-card__main"><span class="best-card__value">' + (cfg.kind === 'rapid' ? formatScore(best.score) : formatDuration(best.timeMs / 1000)) + '</span>' +
-                  '<div class="best-card__meta">' + U.esc(best.name) + ' · ' + U.formatDate(best.date) + '</div></div>' :
-                  '<div class="best-card__main"><span class="best-card__value">—</span><div class="best-card__meta">Belum ada rekor. Sesi pertamamu akan muncul di sini.</div></div>') +
-                '<button class="btn btn--ghost btn--block btn--sm" type="button" data-open="leaderboards">Lihat semua papan skor</button>' +
-              '</div>' +
-            '</section>' +
             '<section class="panel lb-card">' +
               '<div class="panel__head"><div><span class="eyebrow">Peringkat</span><h3>' + (cfg.kind === 'rapid' ? '10 teratas' : '7 teratas') + '</h3></div></div>' +
               '<div class="panel__body">' +
@@ -451,9 +434,6 @@
             '</section>' +
           '</aside>' +
         '</div>' +
-        '<section class="rule-cards">' +
-          (cfg.kind === 'timed' ? timedRuleCards(cfg) : rapidRuleCards()) +
-        '</section>' +
       '</div>' +
     '</div>';
 
@@ -516,23 +496,6 @@
         return (row.meta && row.meta.label) ? row.meta.label : U.formatDate(row.date);
       }
     });
-  }
-
-  function timedRuleCards(cfg) {
-    if (cfg.id === 'multiply') {
-      return '<article class="rule-card"><span class="rule-card__icon">➜</span><div><h3>Murni kecepatan</h3><p>Tidak ada penalti waktu. Jawaban salah hanya menambah jumlah kesalahan dan soal tetap bisa dijawab lagi.</p></div></article>' +
-        '<article class="rule-card"><span class="rule-card__icon">✦</span><div><h3>Tabel perkalian</h3><p>Hint membuka seluruh tabel 1–10 kapan saja tanpa penalti.</p></div></article>' +
-        '<article class="rule-card"><span class="rule-card__icon">◷</span><div><h3>Waktu akhir</h3><p>Stopwatch berhenti saat soal terakhir benar. Peringkat: waktu, lalu kesalahan.</p></div></article>';
-    }
-    return '<article class="rule-card"><span class="rule-card__icon">➜</span><div><h3>Penalti kumulatif</h3><p>Salah ke-1 +60, ke-2 +180, ke-3 +300 detik dan soal hangus.</p></div></article>' +
-      '<article class="rule-card"><span class="rule-card__icon">✦</span><div><h3>Hint berjendela</h3><p>Hint 1 +100/30 dtk, hint 2 +200/30 dtk, hint 3 +300/45 dtk. Buka ulang tanpa penalti baru selama jendela aktif.</p></div></article>' +
-      '<article class="rule-card"><span class="rule-card__icon">◷</span><div><h3>Waktu akhir</h3><p>Dikunci saat soal terakhir selesai. Peringkat: waktu, hangus, hint, lalu kesalahan.</p></div></article>';
-  }
-
-  function rapidRuleCards() {
-    return '<article class="rule-card rule-card--wide"><span class="rule-card__icon">▣</span><div><h3>Skor per jawaban</h3><p>Klik pertama 1,0; klik kedua 0,7; klik ketiga 0,3. Hint membatasi poin maksimum menjadi 0,3.</p></div></article>' +
-      '<article class="rule-card"><span class="rule-card__icon">✧</span><div><h3>Pembahasan opsi</h3><p>Opsi salah bisa diklik lagi untuk membuka penjelasannya. Hint menyisakan satu pengecoh dan berhenti setelah dua klik salah.</p></div></article>' +
-      '<article class="rule-card"><span class="rule-card__icon">⌁</span><div><h3>Hangus & bonus</h3><p>Soal hangus hanya bila tak ada pengecoh tersisa (−1,0). Bonus: 5 +3,0; 10 +7,0; kelipatan 5 berikutnya +10,0.</p></div></article>';
   }
 
   /* ---------------- Countdown / timer helpers ---------------- */
