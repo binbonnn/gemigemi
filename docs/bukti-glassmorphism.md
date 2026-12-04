@@ -1,12 +1,12 @@
 # Bukti glassmorphism (browser)
 
-Dihasilkan oleh `node tools/test-glassmorphism.js` dengan Edge headless + CDP pada 2026-12-02T06:02:17.209Z.
+Dihasilkan oleh `node tools/test-glassmorphism.js` dengan Edge headless + CDP pada 2026-12-03T04:35:03.605Z.
 Harness `harness-g1g3.html?registered=1&shared=1` memakai stub Firestore/Auth; tidak ada penulisan produksi.
 Bukti ini memeriksa **pemasangan gaya kaca** (computed style), bukan penilaian estetika visual.
 
 ## Ringkasan
 
-- Versi pemuat: `stub-1796051400048`.
+- Versi pemuat: `stub-1796272131260`.
 - Overlay kaca terpasang di 10/10 rute; latar bergradien dan header buram di semua rute.
 - Modal landscape pendek memakai animasi `fadeIn`, tetap dalam layar, bisa digulir, tombol Tutup ≥44 px.
 - Pengecualian state gameplay, reduced-motion, dan forced-colors hadir di sumber CSS.

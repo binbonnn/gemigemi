@@ -39,11 +39,12 @@
 │   ├── hub.css                # Tata letak beranda/hub.
 │   ├── quiz.css               # G1-G3 kuis.
 │   ├── memo.css               # G4 Memo Mayhem.
-│   ├── ns.css                 # G5 Nusantara Sirna.
+│   ├── nusantara.css          # G5 Nusantara Sirna.
 │   ├── refleks.css            # G6 Duel Refleks.
 │   ├── kata.css               # G7 Tebak Kata Angkasa.
 │   ├── susun.css              # G8 Susun Kata.
 │   ├── piksel.css             # G9 Piksel Prix.
+│   ├── play-fit.css           # Fit-to-screen khusus state bermain, dimuat sebelum glass.css.
 │   └── glass.css              # Overlay glassmorphism global, dimuat terakhir.
 ├── data/
 │   └── nusantara/             # Data statis Nusantara: arenas/bosses/characters/commanders/economy/rounds/rules/synergies.json.
@@ -170,11 +171,15 @@ node tools/test-mobile-usability.js
 node tools/test-memo-browser.js
 node tools/test-input-stabilitas.js
 node tools/test-glassmorphism.js
+node tools/test-single-screen.js
 ```
 
 Runner pengukuran geometri (`test-fitur-g6g9.js`) menunggu `document.fonts.ready`
 sebelum mengukur posisi toggle, agar font yang datang belakangan tidak
-menghasilkan gagal palsu.
+menghasilkan gagal palsu. `tools/test-single-screen.js` juga menunggu font siap
+dan animasi masuk (260 ms) selesai sebelum mengukur, lalu memeriksa scroll
+halaman, kontrol di luar viewport, dan isi shell yang terpotong pada 9 game ×
+8 viewport.
 
 ### Verifikasi cepat file JS yang diubah
 ```powershell
@@ -225,10 +230,11 @@ Setiap tugas baru wajib mengikuti urutan ini:
 
 ## 7. Fakta Operasional Penting
 
-- **Cache version saat ini:** `index.html` `?v=48`, `js/core/loader.js` `GH_LOAD_VERSION = '48'`, `harness-g1g3.html` `?v=stub-1796051400048`.
+- **Cache version saat ini:** `index.html` `?v=49`, `js/core/loader.js` `GH_LOAD_VERSION = '49'`, `harness-g1g3.html` `?v=stub-1796272131260`.
 - **Gaya UI saat ini:** glassmorphism lewat `css/glass.css` (dimuat terakhir). Bukti computed style di `docs/bukti-glassmorphism.md`: 10/10 rute LULUS dan modal 844×390 LULUS; penilaian estetika visual belum diotomatisasi.
 - **Penyederhanaan UI 2026-12-02:** hub dan lobby G1–G9 dirapikan dengan prinsip content-first + progressive disclosure. Yang dihapus hanya presentasi berulang/teknis (badge hero, indeks/glow kartu, panel rekor duplikat, kartu aturan duplikat, panel seed harian, toggle debug G6, meter FPS G9, banner profil aktif di hub). Fitur, progres, papan skor, profil, duel, dan penyimpanan tetap utuh; aturan detail dipindah ke `<details>`/dialog. Bukti regresi: `test-lazy-routes`, `test-regresi-g1g5`, `test-fitur-g6g9`, `test-mobile-usability`, `test-input-stabilitas`, `test-glassmorphism` semua LULUS.
+- **Single-screen gameplay 2026-12-03:** state bermain G1–G9 memakai lapisan `css/play-fit.css` (dimuat setelah CSS domain, sebelum `glass.css`) agar shell setinggi satu viewport, area bermain terbesar, dan kontrol utama terlihat tanpa scroll pada 320×568–1280×800. Lobby tetap bisa digulir; gerbang rotasi G5/G9 tetap. Bukti `docs/bukti-single-screen.md`: 72/72 kombinasi LULUS. G5 tetap memakai panggung tetap 1280×720 yang diskalakan, jadi gameplay portrait G5 masih ditunda.
 - **Anggaran JS awal:** 1.258.291 byte; hasil terakhir 777.519 byte dari 28 skrip awal.
 - **Remote push yang diminta:** `gemigemi https://github.com/binbonnn/gemigemi.git`, branch `main`.
-- **Rules Firestore:** sudah dipublish 2026-11-30; perubahan gaya kaca dan penyederhanaan UI ini tidak mengubah rules dan tidak memerlukan update manual.
-- **Known gaps:** `test-memo-browser.js` diketahui bisa menggantung; runner browser punya path Edge hardcoded; beberapa verifikasi fisik/device nyata belum dilakukan.
+- **Rules Firestore:** sudah dipublish 2026-11-30; perubahan gaya kaca, penyederhanaan UI, dan tata letak single-screen tidak mengubah rules dan tidak memerlukan update manual.
+- **Known gaps:** `test-memo-browser.js` diketahui bisa menggantung; runner browser punya path Edge hardcoded; deteksi tumpang-tindih/teks terpotong otomatis masih terbatas; beberapa verifikasi fisik/device nyata (sentuh, iOS/Android, notch, keyboard virtual, dua klien) belum dilakukan.

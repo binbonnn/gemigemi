@@ -796,7 +796,7 @@
 
   function fitGlassStage() {
     if (!glassFitCleanup || !glassFitCleanup.stage.isConnected) return;
-    var s = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+    var s = Math.min((window.innerWidth - 2) / 1280, (window.innerHeight - 2) / 720);
     glassFitCleanup.stage.style.transform = 'translate(-50%, -50%) scale(' + s + ')';
   }
 

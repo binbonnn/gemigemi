@@ -1218,7 +1218,7 @@ body.ns-glass-active .site-head { display: none; }
   z-index: 3;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 7px;
 }
 .ns-glass-boardhead { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 0 4px; }
 .ns-glass-boardhead strong { font-size: 16px; font-weight: 800; }

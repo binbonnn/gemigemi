@@ -34,6 +34,14 @@ kartu, panel rekor duplikat, kartu aturan duplikat, panel seed harian, toggle
 debug G6, dan meter FPS G9 dihapus dari tampilan. Fitur, progres, profil,
 papan skor, duel, dan penyimpanan tetap utuh.
 
+Sejak 2026-12-03, state bermain G1–G9 memakai tata letak fit-to-screen
+(`css/play-fit.css`, dimuat setelah CSS domain dan sebelum `css/glass.css`):
+shell setinggi satu viewport, area bermain mendapat ruang terbesar, dan
+kontrol utama tetap terlihat tanpa scroll halaman dari 320×568 sampai
+1280×800. Lobby tetap bisa digulir, dan gerbang rotasi G5/G9 tetap berlaku.
+Bukti: [`docs/bukti-single-screen.md`](docs/bukti-single-screen.md) — 72/72
+kombinasi game × viewport LULUS.
+
 ## Penyimpanan
 
 Firestore adalah **satu-satunya** tempat penyimpanan data user. Tidak ada
@@ -58,8 +66,9 @@ Aturan keamanan ada di [`firestore.rules`](firestore.rules). File tersebut
 **sudah dipublish ke Firebase** pada 2026-11-30 setelah sintaks `let` untuk
 `rules_version = '2'` diperbaiki. Uji batas lokal 31/31 lulus; Firebase
 Emulator masih belum tersedia di lingkungan ini. Audit kegunaan ponsel
-2026-11-30 dan perubahan glassmorphism 2026-12-01 **tidak mengubah aturan**,
-jadi tidak ada rules yang perlu di-update secara manual.
+2026-11-30, perubahan glassmorphism 2026-12-01, dan tata letak single-screen
+2026-12-03 **tidak mengubah aturan**, jadi tidak ada rules yang perlu
+di-update secara manual.
 
 ## Menjalankan
 
@@ -111,6 +120,7 @@ node tools/test-fitur-g6g9.js       # tombol, hub, toggle, viewport, orientasi G
 node tools/test-mobile-usability.js # target sentuh, teks, input, modal, G5, G9, F2
 node tools/test-input-stabilitas.js # tidak ada gambar ulang saat mengetik di G7/G8
 node tools/test-glassmorphism.js    # computed style kaca di 10 rute + modal 844×390
+node tools/test-single-screen.js    # 9 game × 8 viewport, state bermain tanpa scroll
 ```
 
 `tools/test-fitur-g6g9.js` juga menguji tombol kembali ke hub, toggle dua kali

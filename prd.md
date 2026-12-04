@@ -322,6 +322,10 @@ Koleksi utama yang dipakai codebase/rules:
 ## 4.3 Responsivitas
 - Layout mendukung desktop dan ponsel.
 - Audit ponsel mencakup 6 viewport potret + 2 landscape, DPR 2, emulasi sentuh.
+- Sejak 2026-12-03, state bermain G1–G9 wajib fit-to-screen: tanpa scroll
+  halaman, area bermain terbesar, kontrol utama terlihat, teks tetap terbaca,
+  dan target sentuh tetap nyaman. Lobby tetap boleh menggulir. Bukti
+  `docs/bukti-single-screen.md`: 72/72 kombinasi game × viewport LULUS.
 - Game tertentu memiliki perilaku khusus: G5 gerbang/orientasi, G9 overlay potret/landscape.
 - Modal harus bisa digulir pada layar kecil; safe-area dipertimbangkan. Animasi
   modal bersifat fade-only agar geometri final stabil pada landscape pendek.
@@ -349,6 +353,7 @@ Koleksi utama yang dipakai codebase/rules:
 - **Fase lanjut Piksel: TUNDA sampai rasa kemudi A1 solid.** Jangan tambah ghost, slipstream, garasi, AI, cuaca, atau multiplayer sebelum Fase A1 (rasa kemudi/fisika/kontrol) dinilai memadai. Prioritas roadmap Piksel adalah polish A1, bukan ekspansi fitur.
 - **Glassmorphism 2026-12-01: DITERAPKAN ke seluruh UI.** `css/glass.css` menjadi stylesheet terakhir. Perubahan ini hanya kosmetik/visual; dilarang mengubah aturan game, state, Firestore rules, atau menambah dependency/build step. Bukti struktural ada di `docs/bukti-glassmorphism.md`.
 - **Penyederhanaan UI 2026-12-02: DITERAPKAN.** Hub dan lobby G1–G9 dirapikan dengan content-first + progressive disclosure. Badge berulang, indeks/glow kartu, panel rekor duplikat, kartu aturan duplikat, panel seed harian, toggle debug G6, meter FPS G9, dan banner profil aktif di hub dihapus dari presentasi. Aturan detail/setelan lanjutan dipindah ke `<details>`/dialog. Fitur, progres, profil, papan skor, duel, dan penyimpanan tidak berubah; tidak ada perubahan Firestore rules. Bukti regresi browser ada di `docs/bukti-*.md`.
+- **Single-screen gameplay 2026-12-03: DITERAPKAN.** State bermain G1–G9 memakai lapisan `css/play-fit.css` agar satu layar penuh tanpa scroll halaman, dengan area bermain terbesar dan kontrol utama selalu terlihat. Lobby tetap menggulir. Mekanik, kontrol, skor, timer, progres, profil, papan skor, duel, dan Firestore tidak berubah. G5 tetap memakai panggung tetap 1280×720 yang diskalakan (gameplay portrait G5 masih ditunda), dan gerbang rotasi G5/G9 dipertahankan. Bukti `docs/bukti-single-screen.md`: 72/72 kombinasi LULUS.
 
 ## 5.3 Item belum ada (bukan keputusan pemilik, tapi belum diminta/diimplementasikan)
 - "Laporkan kata" di G7.

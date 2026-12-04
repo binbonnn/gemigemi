@@ -1,0 +1,1168 @@
+/* =========================================================
+   Game Hub · Play fit-to-screen
+   Lapisan tata letak khusus state bermain. Dimuat setelah CSS
+   domain dan sebelum glass.css. Tujuannya: shell setinggi satu
+   viewport, area bermain mendapat ruang terbesar, dan kontrol
+   utama tetap terlihat tanpa scroll halaman.
+   ========================================================= */
+
+/* ---------- Kontrak shell saat bermain ---------- */
+body:is([data-route="multiply"]:has(.quiz-play-grid), [data-route="knowledge"]:has(.rapid-grid), [data-route="advmath"]:has(.quiz-play-grid), [data-route="memo"]:has(.memo-shell--play)),
+body[data-route="refleks"]:has(.rf-play),
+body[data-route="kata"]:has(.ka-board),
+body[data-route="susun"]:has([data-su-board]),
+body[data-route="piksel"]:has(.pk-drive) {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+
+body:is([data-route="multiply"]:has(.quiz-play-grid), [data-route="knowledge"]:has(.rapid-grid), [data-route="advmath"]:has(.quiz-play-grid), [data-route="memo"]:has(.memo-shell--play)) main,
+body[data-route="refleks"]:has(.rf-play) main,
+body[data-route="kata"]:has(.ka-board) main,
+body[data-route="susun"]:has([data-su-board]) main,
+body[data-route="piksel"]:has(.pk-drive) main {
+  min-height: 0;
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+}
+
+body:is([data-route="multiply"]:has(.quiz-play-grid), [data-route="knowledge"]:has(.rapid-grid), [data-route="advmath"]:has(.quiz-play-grid), [data-route="memo"]:has(.memo-shell--play)) main > .view:not([hidden]),
+body[data-route="refleks"]:has(.rf-play) main > .view:not([hidden]),
+body[data-route="kata"]:has(.ka-board) main > .view:not([hidden]),
+body[data-route="susun"]:has([data-su-board]) main > .view:not([hidden]),
+body[data-route="piksel"]:has(.pk-drive) main > .view:not([hidden]) {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  overflow: hidden;
+}
+
+body:is([data-route="multiply"]:has(.quiz-play-grid), [data-route="knowledge"]:has(.rapid-grid), [data-route="advmath"]:has(.quiz-play-grid), [data-route="memo"]:has(.memo-shell--play)) .game-shell,
+body[data-route="refleks"]:has(.rf-play) .game-shell,
+body[data-route="kata"]:has(.ka-board) .game-shell,
+body[data-route="susun"]:has([data-su-board]) .game-shell {
+  flex: 1;
+  min-height: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* G9 memakai .pk-shell, bukan .game-shell. */
+body[data-route="piksel"]:has(.pk-drive) .pk-shell {
+  flex: 1;
+  min-height: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 0 0 max(0.35rem, var(--safe-bottom));
+  max-width: none;
+}
+
+/* ---------- Header ringkas di semua state bermain ---------- */
+body:is([data-route="multiply"]:has(.quiz-play-grid), [data-route="knowledge"]:has(.rapid-grid), [data-route="advmath"]:has(.quiz-play-grid), [data-route="memo"]:has(.memo-shell--play)) .game-head,
+body[data-route="refleks"]:has(.rf-play) .game-head,
+body[data-route="kata"]:has(.ka-board) .game-head,
+body[data-route="susun"]:has([data-su-board]) .game-head,
+body[data-route="piksel"]:has(.pk-drive) .game-head {
+  position: relative;
+  top: auto;
+  flex: 0 0 auto;
+  min-height: 0;
+  gap: 0.4rem;
+  padding: max(0.3rem, var(--safe-top)) clamp(0.55rem, 2.5vw, 1.1rem) 0.3rem;
+}
+
+body:is([data-route="multiply"]:has(.quiz-play-grid), [data-route="knowledge"]:has(.rapid-grid), [data-route="advmath"]:has(.quiz-play-grid), [data-route="memo"]:has(.memo-shell--play)) .game-head__mark,
+body[data-route="refleks"]:has(.rf-play) .game-head__mark,
+body[data-route="kata"]:has(.ka-board) .game-head__mark,
+body[data-route="susun"]:has([data-su-board]) .game-head__mark,
+body[data-route="piksel"]:has(.pk-drive) .game-head__mark {
+  width: 30px;
+  height: 30px;
+  font-size: 1.05rem;
+}
+
+body:is([data-route="multiply"]:has(.quiz-play-grid), [data-route="knowledge"]:has(.rapid-grid), [data-route="advmath"]:has(.quiz-play-grid), [data-route="memo"]:has(.memo-shell--play)) .game-head__id strong,
+body[data-route="refleks"]:has(.rf-play) .game-head__id strong,
+body[data-route="kata"]:has(.ka-board) .game-head__id strong,
+body[data-route="susun"]:has([data-su-board]) .game-head__id strong,
+body[data-route="piksel"]:has(.pk-drive) .game-head__id strong {
+  font-size: 0.94rem;
+}
+
+body:is([data-route="multiply"]:has(.quiz-play-grid), [data-route="knowledge"]:has(.rapid-grid), [data-route="advmath"]:has(.quiz-play-grid), [data-route="memo"]:has(.memo-shell--play)) .game-head__id small,
+body[data-route="refleks"]:has(.rf-play) .game-head__id small,
+body[data-route="kata"]:has(.ka-board) .game-head__id small,
+body[data-route="susun"]:has([data-su-board]) .game-head__id small,
+body[data-route="piksel"]:has(.pk-drive) .game-head__id small {
+  font-size: 0.62rem;
+}
+
+body:is([data-route="multiply"]:has(.quiz-play-grid), [data-route="knowledge"]:has(.rapid-grid), [data-route="advmath"]:has(.quiz-play-grid), [data-route="memo"]:has(.memo-shell--play)) .game-head__actions .icon-btn,
+body[data-route="refleks"]:has(.rf-play) .game-head__actions .icon-btn,
+body[data-route="kata"]:has(.ka-board) .game-head__actions .icon-btn,
+body[data-route="susun"]:has([data-su-board]) .game-head__actions .icon-btn,
+body[data-route="piksel"]:has(.pk-drive) .game-head__actions .icon-btn {
+  width: 44px;
+  height: 44px;
+}
+
+body:is([data-route="multiply"]:has(.quiz-play-grid), [data-route="knowledge"]:has(.rapid-grid), [data-route="advmath"]:has(.quiz-play-grid), [data-route="memo"]:has(.memo-shell--play)) .game-wrap--play,
+body[data-route="refleks"]:has(.rf-play) .game-wrap,
+body[data-route="kata"]:has(.ka-board) .game-wrap,
+body[data-route="susun"]:has([data-su-board]) .game-wrap {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  max-width: none;
+  margin-inline: auto;
+  padding: 0.3rem clamp(0.5rem, 2.5vw, 1.2rem) max(0.4rem, var(--safe-bottom));
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+body[data-route="piksel"]:has(.pk-drive) .pk-content {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 0.3rem clamp(0.5rem, 2.5vw, 1.2rem) 0;
+  overflow: hidden;
+}
+
+/* ---------- G1/G3: kuis waktu ---------- */
+body[data-route="multiply"]:has(.quiz-play-grid) .quiz-play-top,
+body[data-route="advmath"]:has(.quiz-play-grid) .quiz-play-top {
+  flex: 0 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.2rem 0.45rem;
+  margin-bottom: 0.15rem;
+}
+
+body[data-route="multiply"]:has(.quiz-play-grid) .quiz-progress,
+body[data-route="advmath"]:has(.quiz-play-grid) .quiz-progress {
+  flex: 1 1 100%;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0 0.4rem;
+}
+
+body[data-route="multiply"]:has(.quiz-play-grid) .quiz-progress__label,
+body[data-route="advmath"]:has(.quiz-play-grid) .quiz-progress__label {
+  font-size: 0.56rem;
+}
+
+body[data-route="multiply"]:has(.quiz-play-grid) .quiz-dots,
+body[data-route="advmath"]:has(.quiz-play-grid) .quiz-dots {
+  grid-column: 1 / -1;
+  flex-wrap: nowrap;
+  gap: 2px;
+  margin: 0.15rem 0;
+  overflow: hidden;
+}
+
+body[data-route="multiply"]:has(.quiz-play-grid) .quiz-dot,
+body[data-route="advmath"]:has(.quiz-play-grid) .quiz-dot {
+  flex: 0 0 auto;
+  width: 6px;
+  height: 6px;
+  border-radius: 2px;
+}
+
+body[data-route="multiply"]:has(.quiz-play-grid) .quiz-progress__count,
+body[data-route="advmath"]:has(.quiz-play-grid) .quiz-progress__count {
+  font-size: 0.64rem;
+}
+
+body[data-route="multiply"]:has(.quiz-play-grid) .quiz-live-stats,
+body[data-route="advmath"]:has(.quiz-play-grid) .quiz-live-stats {
+  flex: 1 1 100%;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.25rem;
+}
+
+body[data-route="multiply"]:has(.quiz-play-grid) .live-stat,
+body[data-route="advmath"]:has(.quiz-play-grid) .live-stat {
+  min-width: 0;
+  padding: 0.2rem 0.32rem;
+}
+
+body[data-route="multiply"]:has(.quiz-play-grid) .live-stat__label,
+body[data-route="advmath"]:has(.quiz-play-grid) .live-stat__label {
+  font-size: 0.5rem;
+}
+
+body[data-route="multiply"]:has(.quiz-play-grid) .live-stat strong,
+body[data-route="advmath"]:has(.quiz-play-grid) .live-stat strong {
+  font-size: 0.82rem;
+}
+
+body[data-route="multiply"]:has(.quiz-play-grid) .quiz-timebar,
+body[data-route="advmath"]:has(.quiz-play-grid) .quiz-timebar {
+  flex: 0 0 auto;
+  margin-bottom: 0.2rem;
+}
+
+body[data-route="multiply"]:has(.quiz-play-grid) .quiz-play-grid,
+body[data-route="advmath"]:has(.quiz-play-grid) .quiz-play-grid {
+  flex: 1;
+  min-height: 0;
+  gap: 0.35rem;
+}
+
+body[data-route="multiply"]:has(.quiz-play-grid) .question-panel,
+body[data-route="advmath"]:has(.quiz-play-grid) .question-panel {
+  min-height: 0;
+  padding: 0.55rem;
+  display: flex;
+  flex-direction: column;
+}
+
+body[data-route="multiply"]:has(.quiz-play-grid) .question-panel__top,
+body[data-route="advmath"]:has(.quiz-play-grid) .question-panel__top {
+  gap: 0.25rem;
+}
+
+body[data-route="multiply"]:has(.quiz-play-grid) .question-panel__top .badge,
+body[data-route="advmath"]:has(.quiz-play-grid) .question-panel__top .badge {
+  font-size: 0.58rem;
+  padding: 0.15rem 0.4rem;
+}
+
+body[data-route="multiply"]:has(.quiz-play-grid) .question-panel__warn,
+body[data-route="advmath"]:has(.quiz-play-grid) .question-panel__warn {
+  font-size: 0.58rem;
+}
+
+body[data-route="multiply"]:has(.quiz-play-grid) .question-expression {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 0.2rem;
+  font-size: clamp(1.7rem, 9vw, 3rem);
+}
+
+body[data-route="multiply"]:has(.quiz-play-grid) .feedback-line,
+body[data-route="advmath"]:has(.quiz-play-grid) .feedback-line {
+  min-height: 1.1em;
+  font-size: 0.7rem;
+}
+
+body[data-route="multiply"]:has(.quiz-play-grid) .question-actions {
+  margin-top: 0.2rem;
+}
+
+body[data-route="multiply"]:has(.quiz-play-grid) .question-actions .tiny,
+body[data-route="advmath"]:has(.quiz-play-grid) .hint-note {
+  display: none;
+}
+
+body[data-route="multiply"]:has(.quiz-play-grid) .keypad-panel {
+  flex: 0 0 auto;
+  padding: 0.35rem;
+}
+
+body[data-route="multiply"]:has(.quiz-play-grid) .keypad {
+  gap: 0.25rem;
+}
+
+body[data-route="multiply"]:has(.quiz-play-grid) .key {
+  min-height: 44px;
+  border-radius: 9px;
+  font-size: 1.1rem;
+}
+
+body[data-route="multiply"]:has(.quiz-play-grid) .keypad-note,
+body[data-route="multiply"]:has(.quiz-play-grid) .quiz-mini-side {
+  display: none;
+}
+
+body[data-route="advmath"]:has(.quiz-play-grid) .question-panel--choice {
+  width: 100%;
+  max-width: none;
+  margin-inline: 0;
+}
+
+body[data-route="advmath"]:has(.quiz-play-grid) .timed-question {
+  flex: 0 0 auto;
+  padding: 0.25rem 0;
+}
+
+body[data-route="advmath"]:has(.quiz-play-grid) .timed-question h2 {
+  font-size: clamp(1rem, 2.5vw, 1.25rem);
+  line-height: 1.35;
+}
+
+body[data-route="advmath"]:has(.quiz-play-grid) .timed-options {
+  flex: 1 1 auto;
+  min-height: 0;
+  margin-bottom: 0.3rem;
+  align-content: start;
+}
+
+body[data-route="advmath"]:has(.quiz-play-grid) .timed-options .option {
+  min-height: 44px;
+  font-size: 0.82rem;
+}
+
+body[data-route="advmath"]:has(.quiz-play-grid) .hint-actions {
+  flex: 0 0 auto;
+  margin-top: 0.2rem;
+  gap: 0.25rem;
+}
+
+body[data-route="advmath"]:has(.quiz-play-grid) .advmath-hint-btn {
+  min-height: 44px;
+}
+
+@media (max-height: 520px) {
+  body[data-route="advmath"]:has(.quiz-play-grid) .timed-options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---------- G2: kuis cepat ---------- */
+body[data-route="knowledge"]:has(.rapid-grid) .rapid-top {
+  flex: 0 0 auto;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0.2rem 0.4rem;
+  margin-bottom: 0.1rem;
+}
+
+body[data-route="knowledge"]:has(.rapid-grid) .rapid-timer {
+  width: 48px;
+  height: 48px;
+}
+
+body[data-route="knowledge"]:has(.rapid-grid) .rapid-timer::before {
+  inset: 4px;
+}
+
+body[data-route="knowledge"]:has(.rapid-grid) .rapid-timer__inner strong {
+  font-size: 1rem;
+}
+
+body[data-route="knowledge"]:has(.rapid-grid) .rapid-timer__inner small {
+  font-size: 0.44rem;
+}
+
+body[data-route="knowledge"]:has(.rapid-grid) .rapid-scores {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+body[data-route="knowledge"]:has(.rapid-grid) .rapid-scores .live-stat {
+  min-width: 0;
+  padding: 0.18rem 0.22rem;
+}
+
+body[data-route="knowledge"]:has(.rapid-grid) .rapid-scores .live-stat__label {
+  font-size: 0.46rem;
+}
+
+body[data-route="knowledge"]:has(.rapid-grid) .rapid-scores .live-stat strong {
+  font-size: 0.74rem;
+}
+
+body[data-route="knowledge"]:has(.rapid-grid) .rapid-progress {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
+body[data-route="knowledge"]:has(.rapid-grid) .rapid-gain {
+  flex: 0 0 auto;
+  min-height: 0;
+  height: 1.1rem;
+  margin: 0;
+  font-size: 0.7rem;
+}
+
+body[data-route="knowledge"]:has(.rapid-grid) .rapid-grid {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+body[data-route="knowledge"]:has(.rapid-grid) .rapid-question {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 0.55rem;
+  display: flex;
+  flex-direction: column;
+}
+
+body[data-route="knowledge"]:has(.rapid-grid) .rapid-question__top .badge {
+  font-size: 0.56rem;
+  padding: 0.12rem 0.35rem;
+}
+
+body[data-route="knowledge"]:has(.rapid-grid) .rapid-question h2 {
+  min-height: 0;
+  margin: 0.25rem 0 0.35rem;
+  font-size: clamp(1rem, 4vw, 1.3rem);
+  line-height: 1.3;
+}
+
+body[data-route="knowledge"]:has(.rapid-grid) .rapid-options {
+  flex: 0 0 auto;
+  gap: 0.28rem;
+}
+
+body[data-route="knowledge"]:has(.rapid-grid) .option {
+  min-height: 44px;
+  padding: 0.35rem 0.5rem;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+}
+
+body[data-route="knowledge"]:has(.rapid-grid) .rapid-feedback {
+  min-height: 1.1rem;
+  margin-top: 0.15rem;
+  font-size: 0.7rem;
+}
+
+body[data-route="knowledge"]:has(.rapid-grid) .rapid-helpers {
+  flex: 0 0 auto;
+  margin-top: 0.2rem;
+}
+
+body[data-route="knowledge"]:has(.rapid-grid) .rapid-helpers .tiny {
+  display: none;
+}
+
+body[data-route="knowledge"]:has(.rapid-grid) .rapid-side {
+  flex: 0 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 0.2rem;
+}
+
+body[data-route="knowledge"]:has(.rapid-grid) .rapid-side .panel__head {
+  padding: 0.2rem 0.35rem 0;
+}
+
+body[data-route="knowledge"]:has(.rapid-grid) .rapid-side .panel__head .eyebrow {
+  display: none;
+}
+
+body[data-route="knowledge"]:has(.rapid-grid) .rapid-side .panel__head h3 {
+  font-size: 0.64rem;
+  margin: 0;
+}
+
+body[data-route="knowledge"]:has(.rapid-grid) .rapid-side .panel__body {
+  padding: 0.15rem 0.35rem 0.25rem;
+}
+
+body[data-route="knowledge"]:has(.rapid-grid) .streak-steps {
+  display: none;
+}
+
+body[data-route="knowledge"]:has(.rapid-grid) .streak-panel .tiny,
+body[data-route="knowledge"]:has(.rapid-grid) .rapid-tip {
+  display: none;
+}
+
+body[data-route="knowledge"]:has(.rapid-grid) .streak-panel .panel__body {
+  padding-top: 0;
+}
+
+body[data-route="knowledge"]:has(.rapid-grid) .explanation-panel .panel__body {
+  max-height: 2.2rem;
+  overflow: hidden;
+  font-size: 0.68rem;
+}
+
+body[data-route="knowledge"]:has(.rapid-grid) .explanation-panel .panel__body p,
+body[data-route="knowledge"]:has(.rapid-grid) .explanation-panel .panel__body .tiny {
+  font-size: 0.66rem;
+  margin: 0;
+  line-height: 1.3;
+}
+
+@media (max-height: 520px) and (min-width: 560px) {
+  body[data-route="knowledge"]:has(.rapid-grid) .rapid-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(210px, 0.8fr);
+    align-items: stretch;
+  }
+  body[data-route="knowledge"]:has(.rapid-grid) .rapid-gain {
+    height: 12px;
+    min-height: 0;
+    margin: 0;
+    overflow: hidden;
+    font-size: 0.64rem;
+    line-height: 1;
+  }
+  body[data-route="knowledge"]:has(.rapid-grid) .rapid-question {
+    padding: 0.4rem 0.5rem;
+  }
+  body[data-route="knowledge"]:has(.rapid-grid) .rapid-question h2 {
+    flex: 0 0 auto;
+    min-height: 0;
+    max-height: 2.6em;
+    margin: 0.2rem 0 0.3rem;
+    font-size: 0.92rem;
+    line-height: 1.25;
+    overflow: hidden;
+  }
+  body[data-route="knowledge"]:has(.rapid-grid) .rapid-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.25rem;
+  }
+  body[data-route="knowledge"]:has(.rapid-grid) .rapid-options .option {
+    min-height: 44px;
+    padding: 0.28rem 0.45rem;
+    gap: 0.4rem;
+    font-size: 0.74rem;
+  }
+  body[data-route="knowledge"]:has(.rapid-grid) .rapid-options .option__key {
+    width: 26px;
+    height: 26px;
+    font-size: 0.66rem;
+  }
+  body[data-route="knowledge"]:has(.rapid-grid) .rapid-feedback {
+    min-height: 1.1rem;
+    margin-top: 0.15rem;
+    padding: 0.2rem 0.4rem;
+    font-size: 0.66rem;
+  }
+  body[data-route="knowledge"]:has(.rapid-grid) .rapid-helpers {
+    margin-top: 0.15rem;
+  }
+  body[data-route="knowledge"]:has(.rapid-grid) .rapid-side {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+  }
+  body[data-route="knowledge"]:has(.rapid-grid) .rapid-side .rapid-tip {
+    display: block;
+  }
+}
+
+/* ---------- G4: Memo Mayhem ---------- */
+body[data-route="memo"]:has(.memo-shell--play) .memo-hud {
+  flex: 0 0 auto;
+  padding: 0.35rem 0.45rem;
+  gap: 0.3rem;
+}
+
+body[data-route="memo"]:has(.memo-shell--play) .memo-hud__left .badge,
+body[data-route="memo"]:has(.memo-shell--play) .memo-hud__center .memo-combo span,
+body[data-route="memo"]:has(.memo-shell--play) .memo-hud__center .memo-score span {
+  font-size: 0.58rem;
+  padding: 0.14rem 0.4rem;
+}
+
+body[data-route="memo"]:has(.memo-shell--play) .memo-combo,
+body[data-route="memo"]:has(.memo-shell--play) .memo-score {
+  min-width: 0;
+}
+
+body[data-route="memo"]:has(.memo-shell--play) .memo-combo strong,
+body[data-route="memo"]:has(.memo-shell--play) .memo-score strong {
+  font-size: 1rem;
+}
+
+body[data-route="memo"]:has(.memo-shell--play) .memo-ring {
+  width: 46px;
+  height: 46px;
+}
+
+body[data-route="memo"]:has(.memo-shell--play) .memo-ring__inner strong {
+  font-size: 0.78rem;
+}
+
+body[data-route="memo"]:has(.memo-shell--play) .memo-ring__inner small {
+  font-size: 0.55rem;
+}
+
+body[data-route="memo"]:has(.memo-shell--play) .memo-timebar {
+  flex: 0 0 auto;
+  margin: 0.15rem 0 0.3rem;
+}
+
+body[data-route="memo"]:has(.memo-shell--play) .memo-play {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+body[data-route="memo"]:has(.memo-shell--play) .memo-stage {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 0.5rem;
+  overflow: hidden;
+}
+
+body[data-route="memo"]:has(.memo-shell--play) .memo-play-side {
+  flex: 0 0 auto;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr 1fr;
+  gap: 0.25rem;
+}
+
+body[data-route="memo"]:has(.memo-shell--play) .memo-play-side .panel {
+  min-height: 0;
+}
+
+body[data-route="memo"]:has(.memo-shell--play) .memo-play-side .panel__head {
+  padding: 0.3rem 0.4rem 0;
+}
+
+body[data-route="memo"]:has(.memo-shell--play) .memo-play-side .panel__head h3 {
+  font-size: 0.7rem;
+}
+
+body[data-route="memo"]:has(.memo-shell--play) .memo-play-side .panel__body {
+  padding: 0.25rem 0.4rem 0.3rem;
+}
+
+body[data-route="memo"]:has(.memo-shell--play) .memo-round-stats {
+  gap: 0.2rem;
+}
+
+body[data-route="memo"]:has(.memo-shell--play) .memo-round-stats > div {
+  padding: 0.22rem 0.3rem;
+}
+
+body[data-route="memo"]:has(.memo-shell--play) .memo-round-stats .label {
+  font-size: 0.5rem;
+}
+
+body[data-route="memo"]:has(.memo-shell--play) .memo-round-stats strong {
+  font-size: 0.8rem;
+}
+
+body[data-route="memo"]:has(.memo-shell--play) .memo-play-side .tiny,
+body[data-route="memo"]:has(.memo-shell--play) .memo-hint-panel p {
+  display: none;
+}
+
+body[data-route="memo"]:has(.memo-shell--play) .memo-hint-panel .btn {
+  width: 100%;
+  min-height: 44px;
+  margin-bottom: 0;
+}
+
+body[data-route="memo"]:has(.memo-shell--play) .memo-active-mods .badge {
+  font-size: 0.55rem;
+  padding: 0.12rem 0.35rem;
+}
+
+body[data-route="memo"]:has(.memo-shell--play) .memo-stimulus__head {
+  margin-bottom: 0.35rem;
+}
+
+body[data-route="memo"]:has(.memo-shell--play) .memo-stimulus__head h2 {
+  font-size: clamp(1rem, 2.5vw, 1.35rem);
+  margin: 0.15rem 0;
+}
+
+body[data-route="memo"]:has(.memo-shell--play) .memo-grid {
+  width: min(100%, calc((100dvh - 220px) * var(--cols) / var(--rows)));
+  max-width: 100%;
+}
+
+body[data-route="memo"]:has(.memo-shell--play) .memo-cell {
+  min-height: 0;
+  padding: 0.2rem;
+}
+
+body[data-route="memo"]:has(.memo-shell--play) .memo-cell > span {
+  font-size: clamp(1rem, 4vw, 1.8rem);
+}
+
+body[data-route="memo"]:has(.memo-shell--play) .memo-cell > small {
+  font-size: 0.58rem;
+}
+
+/* ---------- G6: Duel Refleks ---------- */
+body[data-route="refleks"]:has(.rf-play) .rf-play {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+body[data-route="refleks"]:has(.rf-play) .rf-hud {
+  flex: 0 0 auto;
+  gap: 0.25rem;
+}
+
+body[data-route="refleks"]:has(.rf-play) .rf-hud > span {
+  flex: 1 1 60px;
+  padding: 0.25rem 0.4rem;
+}
+
+body[data-route="refleks"]:has(.rf-play) .rf-hud small {
+  font-size: 0.5rem;
+}
+
+body[data-route="refleks"]:has(.rf-play) .rf-hud strong {
+  font-size: 0.92rem;
+}
+
+body[data-route="refleks"]:has(.rf-play) .rf-arena {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+body[data-route="refleks"]:has(.rf-play) .rf-footnote {
+  flex: 0 0 auto;
+  min-height: 1em;
+  font-size: 0.7rem;
+}
+
+body[data-route="refleks"]:has(.rf-play) .rf-used {
+  flex: 0 0 auto;
+  margin-top: 0;
+  gap: 0.25rem 0.5rem;
+}
+
+body[data-route="refleks"]:has(.rf-play) .rf-used i {
+  min-width: 26px;
+  height: 26px;
+}
+
+/* ---------- G7: Tebak Kata Angkasa ---------- */
+body[data-route="kata"]:has(.ka-board) .game-wrap {
+  padding-top: 0;
+}
+
+body[data-route="kata"]:has(.ka-board) .game-head {
+  padding-top: max(0rem, var(--safe-top));
+  padding-bottom: 0;
+}
+
+body[data-route="kata"]:has(.ka-board) .ka-content {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 0;
+  overflow: visible;
+}
+
+body[data-route="kata"]:has(.ka-board) .ka-playhead {
+  flex: 0 0 auto;
+  align-items: center;
+  margin-bottom: 0.1rem;
+}
+
+body[data-route="kata"]:has(.ka-board) .ka-playhead h2 {
+  font-size: clamp(1rem, 4vw, 1.3rem);
+  line-height: 1.2;
+  margin: 0;
+}
+
+body[data-route="kata"]:has(.ka-board) .ka-playhead .eyebrow {
+  font-size: 0.54rem;
+}
+
+body[data-route="kata"]:has(.ka-board) .ka-pill {
+  font-size: 0.58rem;
+  padding: 0.15rem 0.4rem;
+}
+
+body[data-route="kata"]:has(.ka-board) .ka-status {
+  flex: 0 0 auto;
+  margin: 0.1rem 0 0.2rem;
+}
+
+body[data-route="kata"]:has(.ka-board) .ka-progress__label {
+  font-size: 0.62rem;
+}
+
+body[data-route="kata"]:has(.ka-board) .ka-modifier {
+  flex: 0 0 auto;
+  padding: 0.25rem 0.4rem;
+  margin-bottom: 0.2rem;
+}
+
+body[data-route="kata"]:has(.ka-board) .ka-modifier small {
+  display: none;
+}
+
+body[data-route="kata"]:has(.ka-board) .ka-modules {
+  flex: 0 0 auto;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.25rem;
+  margin-bottom: 0.2rem;
+}
+
+body[data-route="kata"]:has(.ka-board) .ka-module {
+  padding: 0.2rem 0.3rem;
+  font-size: 0.6rem;
+}
+
+body[data-route="kata"]:has(.ka-board) .ka-board {
+  flex: 1 1 0;
+  min-height: 0;
+  width: auto;
+  max-width: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+}
+
+body[data-route="kata"]:has(.ka-board) .ka-row {
+  flex: 0 0 auto;
+  display: flex;
+  gap: 3px;
+  justify-content: center;
+}
+
+body[data-route="kata"]:has(.ka-board) .ka-tile {
+  width: clamp(32px, 8.5vw, 56px);
+  height: auto;
+  aspect-ratio: 1;
+  border-width: 1.5px;
+  border-radius: 6px;
+  font-size: clamp(0.72rem, 3.6vw, 1.6rem);
+}
+
+body[data-route="kata"]:has(.ka-board) .ka-tile__icon {
+  font-size: 0.48rem;
+}
+
+body[data-route="kata"]:has(.ka-board) .ka-entry {
+  flex: 0 0 auto;
+  width: 100%;
+  min-height: 28px;
+  max-width: none;
+  margin: 0.1rem 0;
+  padding: 0.15rem 0.4rem;
+}
+
+body[data-route="kata"]:has(.ka-board) .ka-entry__hint {
+  display: none;
+}
+
+body[data-route="kata"]:has(.ka-board) .ka-keyboard {
+  flex: 0 0 auto;
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  gap: 2px;
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+body[data-route="kata"]:has(.ka-board) .ka-keyrow {
+  display: contents;
+}
+
+body[data-route="kata"]:has(.ka-board) .ka-key {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  height: 44px;
+  border-radius: 6px;
+  font-size: 0.72rem;
+}
+
+@media (max-width: 560px) {
+  body[data-route="kata"]:has(.ka-board) .ka-keyboard {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    max-width: none;
+    margin: 0;
+    gap: 1px;
+  }
+}
+
+@media (max-width: 340px) {
+  body[data-route="kata"]:has(.ka-board) .game-wrap {
+    padding-inline: 6px;
+  }
+  body[data-route="kata"]:has(.ka-board) .ka-keyboard {
+    gap: 0;
+  }
+}
+
+/* Layar lebar: pertahankan tiga baris keyboard asli agar lebih pendek. */
+@media (min-width: 560px) and (min-height: 521px) {
+  body[data-route="kata"]:has(.ka-board) .ka-keyboard {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    width: 100%;
+    max-width: 720px;
+    margin: 0 auto;
+  }
+  body[data-route="kata"]:has(.ka-board) .ka-keyrow {
+    display: flex;
+    gap: 2px;
+  }
+}
+
+body[data-route="kata"]:has(.ka-board) .ka-key--action {
+  font-size: 0.58rem;
+}
+
+body[data-route="kata"]:has(.ka-board) .ka-legend {
+  display: none;
+}
+
+@media (max-height: 520px) and (min-width: 560px) {
+  body[data-route="kata"]:has(.ka-board) .ka-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    grid-template-rows: auto auto 1fr auto;
+    gap: 0 0.4rem;
+  }
+  body[data-route="kata"]:has(.ka-board) .ka-playhead,
+  body[data-route="kata"]:has(.ka-board) .ka-status,
+  body[data-route="kata"]:has(.ka-board) .ka-modifier,
+  body[data-route="kata"]:has(.ka-board) .ka-modules {
+    grid-column: 1 / -1;
+  }
+  body[data-route="kata"]:has(.ka-board) .ka-board {
+    grid-column: 1;
+    grid-row: 3 / span 2;
+  }
+  body[data-route="kata"]:has(.ka-board) .ka-entry {
+    grid-column: 2;
+    grid-row: 3;
+    align-self: start;
+  }
+  body[data-route="kata"]:has(.ka-board) .ka-keyboard {
+    grid-column: 2;
+    grid-row: 4;
+    grid-template-columns: repeat(9, minmax(0, 1fr));
+  }
+}
+
+/* ---------- G8: Susun Kata ---------- */
+body[data-route="susun"]:has([data-su-board]) .su-content {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 0;
+  overflow: hidden;
+}
+
+body[data-route="susun"]:has([data-su-board]) .su-playhead {
+  flex: 0 0 auto;
+  gap: 0.25rem;
+  margin: 0.1rem 0 0.2rem;
+}
+
+body[data-route="susun"]:has([data-su-board]) .su-stat {
+  padding: 0.22rem 0.35rem;
+}
+
+body[data-route="susun"]:has([data-su-board]) .su-stat span {
+  font-size: 0.54rem;
+}
+
+body[data-route="susun"]:has([data-su-board]) .su-stat strong {
+  font-size: 0.92rem;
+}
+
+body[data-route="susun"]:has([data-su-board]) .su-bars {
+  flex: 0 0 auto;
+  gap: 0.15rem;
+  margin-bottom: 0.25rem;
+}
+
+body[data-route="susun"]:has([data-su-board]) .su-barlabel {
+  font-size: 0.6rem;
+}
+
+body[data-route="susun"]:has([data-su-board]) .su-bar {
+  height: 6px;
+}
+
+body[data-route="susun"]:has([data-su-board]) .su-found {
+  flex: 0 1 auto;
+  min-height: 26px;
+  max-height: 64px;
+  padding: 0.25rem 0.35rem;
+  overflow: hidden;
+}
+
+body[data-route="susun"]:has([data-su-board]) .su-found__title {
+  margin-bottom: 0.2rem;
+  font-size: 0.62rem;
+}
+
+body[data-route="susun"]:has([data-su-board]) .su-chip {
+  padding: 0.12rem 0.35rem;
+  font-size: 0.62rem;
+}
+
+body[data-route="susun"]:has([data-su-board]) .su-hints {
+  flex: 0 0 auto;
+  gap: 0.2rem;
+  margin: 0.15rem 0;
+}
+
+body[data-route="susun"]:has([data-su-board]) .su-hint {
+  padding: 0.12rem 0.35rem;
+  font-size: 0.6rem;
+}
+
+body[data-route="susun"]:has([data-su-board]) .su-entry {
+  flex: 0 0 auto;
+  min-height: 42px;
+  margin: 0.15rem 0 0.2rem;
+  font-size: 1.1rem;
+}
+
+body[data-route="susun"]:has([data-su-board]) .su-note {
+  flex: 0 0 auto;
+  min-height: 0;
+  margin: 0.1rem 0;
+  font-size: 0.66rem;
+}
+
+body[data-route="susun"]:has([data-su-board]) .su-board {
+  flex: 0 0 auto;
+  gap: 0.25rem;
+  padding: 0.35rem 0.35rem max(0.35rem, var(--safe-bottom));
+}
+
+body[data-route="susun"]:has([data-su-board]) .su-tile {
+  width: min(56px, 100%);
+  max-width: 56px;
+  border-radius: 9px;
+  font-size: clamp(1rem, 4vw, 1.5rem);
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.28), var(--shadow-sm);
+}
+
+body[data-route="susun"]:has([data-su-board]) .su-controls {
+  flex: 0 0 auto;
+  position: relative;
+  bottom: auto;
+  margin-top: 0.2rem;
+  padding: 0.25rem 0.3rem max(0.25rem, var(--safe-bottom));
+  gap: 0.3rem;
+}
+
+body[data-route="susun"]:has([data-su-board]) .su-controls button {
+  min-height: 44px;
+  padding: 0.35rem 0.65rem;
+  font-size: 0.74rem;
+}
+
+body[data-route="susun"]:has([data-su-board]) .su-jokerpick {
+  flex: 0 0 auto;
+  margin: 0 0 0.2rem;
+}
+
+body[data-route="susun"]:has([data-su-board]) .su-report {
+  flex: 0 0 auto;
+}
+
+/* ---------- G9: Piksel Prix ---------- */
+body[data-route="piksel"]:has(.pk-drive) .pk-drive {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+body[data-route="piksel"]:has(.pk-drive) .pk-stage {
+  flex: 1 1 auto;
+  min-height: 0;
+  max-width: min(100%, calc((100dvh - 250px) * 16 / 9));
+  width: 100%;
+  margin-inline: auto;
+}
+
+body[data-route="piksel"]:has(.pk-drive) .pk-toolbar {
+  flex: 0 0 auto;
+  gap: 0.2rem 0.75rem;
+}
+
+body[data-route="piksel"]:has(.pk-drive) .pk-toolbar .text-btn {
+  min-height: 44px;
+}
+
+body[data-route="piksel"]:has(.pk-drive) .pk-controls {
+  flex: 0 0 auto;
+  gap: 0.25rem 0.4rem;
+  padding: 0.3rem calc(0.3rem + var(--safe-right)) max(0.3rem, var(--safe-bottom)) calc(0.3rem + var(--safe-left));
+}
+
+body[data-route="piksel"]:has(.pk-drive) .pk-btn {
+  min-height: 44px;
+  padding: 0.3rem 0.4rem;
+  font-size: 0.72rem;
+}
+
+body[data-route="piksel"]:has(.pk-drive) .pk-hint {
+  flex: 0 0 auto;
+  font-size: 0.62rem;
+}
+
+/* ---------- Layar pendek: rapatkan teks sekunder ---------- */
+@media (max-height: 620px) {
+  body:is([data-route="multiply"]:has(.quiz-play-grid), [data-route="knowledge"]:has(.rapid-grid), [data-route="advmath"]:has(.quiz-play-grid), [data-route="memo"]:has(.memo-shell--play)) .game-head__id small,
+  body[data-route="refleks"]:has(.rf-play) .game-head__id small,
+  body[data-route="kata"]:has(.ka-board) .game-head__id small,
+  body[data-route="susun"]:has([data-su-board]) .game-head__id small,
+  body[data-route="piksel"]:has(.pk-drive) .game-head__id small {
+    display: none;
+  }
+  body:is([data-route="multiply"]:has(.quiz-play-grid), [data-route="knowledge"]:has(.rapid-grid), [data-route="advmath"]:has(.quiz-play-grid), [data-route="memo"]:has(.memo-shell--play)) .game-head,
+  body[data-route="refleks"]:has(.rf-play) .game-head,
+  body[data-route="kata"]:has(.ka-board) .game-head,
+  body[data-route="susun"]:has([data-su-board]) .game-head,
+  body[data-route="piksel"]:has(.pk-drive) .game-head {
+    padding-top: max(0.2rem, var(--safe-top));
+    padding-bottom: 0.2rem;
+  }
+  body[data-route="kata"]:has(.ka-board) .ka-status {
+    margin-bottom: 0.1rem;
+  }
+}
+
+/* ---------- Hormati preferensi gerak dan kontras paksa ---------- */
+@media (prefers-reduced-motion: reduce) {
+  body:is([data-route="multiply"]:has(.quiz-play-grid), [data-route="knowledge"]:has(.rapid-grid), [data-route="advmath"]:has(.quiz-play-grid), [data-route="memo"]:has(.memo-shell--play)) .view,
+  body[data-route="refleks"]:has(.rf-play) .view,
+  body[data-route="kata"]:has(.ka-board) .view,
+  body[data-route="susun"]:has([data-su-board]) .view,
+  body[data-route="piksel"]:has(.pk-drive) .view {
+    animation: none !important;
+  }
+}
+
+@media (forced-colors: active) {
+  body:is([data-route="multiply"]:has(.quiz-play-grid), [data-route="knowledge"]:has(.rapid-grid), [data-route="advmath"]:has(.quiz-play-grid), [data-route="memo"]:has(.memo-shell--play)) .game-shell,
+  body[data-route="refleks"]:has(.rf-play) .game-shell,
+  body[data-route="kata"]:has(.ka-board) .game-shell,
+  body[data-route="susun"]:has([data-su-board]) .game-shell,
+  body[data-route="piksel"]:has(.pk-drive) .pk-shell {
+    border: 1px solid CanvasText;
+  }
+}
