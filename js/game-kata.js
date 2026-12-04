@@ -242,12 +242,13 @@
       '</div>';
   }
 
-  function shell(inner) {
+  function shell(inner, guestNotice) {
     return UI.gameHeader({
       glyph: '🚀',
       title: 'Tebak Kata Angkasa',
       subtitle: 'Game 07 · kata, roket, dan angkasa',
-      backLabel: 'Hub'
+      backLabel: 'Hub',
+      guestNotice: !!guestNotice
     }) + inner;
   }
 
@@ -287,7 +288,7 @@
         '<div class="ka-setting"><span>Keyboard Tetap</span><button class="chip' + (p.keyboardFixed ? ' is-active' : '') + '" type="button" data-ka="keyboard" aria-pressed="' + !!p.keyboardFixed + '">' + (p.keyboardFixed ? 'Aktif' : 'Mati') + '</button></div>' +
       '</div>' +
       '<p class="tiny muted ka-footnote">Latihan dan Ekspedisi bisa dimainkan tanpa profil. Duel online memerlukan profil terdaftar.</p>'
-    ));
+    , true));
   }
 
   /* ---------------- Mesin solo ---------------- */
@@ -848,7 +849,7 @@
         '</div>' +
         '<p class="tiny muted">Progres duel online tersimpan sementara; kode room terdiri dari 5 karakter.</p>' +
       '</div>'
-    ));
+    , true));
   }
 
   function kataExtra(mode, epoch) {
@@ -909,7 +910,7 @@
           '<button class="btn btn--ghost" type="button" data-ka="home">Keluar room</button>' +
         '</div>' +
       '</div>'
-    ));
+    , true));
   }
 
   function attachNet() {

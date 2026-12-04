@@ -172,14 +172,19 @@ node tools/test-memo-browser.js
 node tools/test-input-stabilitas.js
 node tools/test-glassmorphism.js
 node tools/test-single-screen.js
+node tools/test-single-screen.js --guest
+node tools/test-guest-alert.js
 ```
 
 Runner pengukuran geometri (`test-fitur-g6g9.js`) menunggu `document.fonts.ready`
 sebelum mengukur posisi toggle, agar font yang datang belakangan tidak
-menghasilkan gagal palsu. `tools/test-single-screen.js` juga menunggu font siap
-dan animasi masuk (260 ms) selesai sebelum mengukur, lalu memeriksa scroll
-halaman, kontrol di luar viewport, dan isi shell yang terpotong pada 9 game ×
-8 viewport.
+menghasilkan gagal palsu. `tools/test-single-screen.js` juga menunggu font siap,
+animasi masuk (260 ms), dan sampler `stableLayout` (posisi elemen bermain diam
+minimal 2 sampel) selesai sebelum mengukur, lalu memeriksa scroll halaman,
+kontrol di luar viewport, dan isi shell yang terpotong pada 9 game × 8 viewport.
+Varian `--guest` memakai harness tanpa profil dan menulis bukti terpisah;
+`tools/test-guest-alert.js` memeriksa banner hub, guest notice lobby, dan
+ketiadaan guest alert/tombol profil header di state bermain aktif.
 
 ### Verifikasi cepat file JS yang diubah
 ```powershell
@@ -230,11 +235,12 @@ Setiap tugas baru wajib mengikuti urutan ini:
 
 ## 7. Fakta Operasional Penting
 
-- **Cache version saat ini:** `index.html` `?v=49`, `js/core/loader.js` `GH_LOAD_VERSION = '49'`, `harness-g1g3.html` `?v=stub-1796272131260`.
+- **Cache version saat ini:** `index.html` `?v=50`, `js/core/loader.js` `GH_LOAD_VERSION = '50'`, `harness-g1g3.html` `?v=stub-1796402552594`.
 - **Gaya UI saat ini:** glassmorphism lewat `css/glass.css` (dimuat terakhir). Bukti computed style di `docs/bukti-glassmorphism.md`: 10/10 rute LULUS dan modal 844×390 LULUS; penilaian estetika visual belum diotomatisasi.
 - **Penyederhanaan UI 2026-12-02:** hub dan lobby G1–G9 dirapikan dengan prinsip content-first + progressive disclosure. Yang dihapus hanya presentasi berulang/teknis (badge hero, indeks/glow kartu, panel rekor duplikat, kartu aturan duplikat, panel seed harian, toggle debug G6, meter FPS G9, banner profil aktif di hub). Fitur, progres, papan skor, profil, duel, dan penyimpanan tetap utuh; aturan detail dipindah ke `<details>`/dialog. Bukti regresi: `test-lazy-routes`, `test-regresi-g1g5`, `test-fitur-g6g9`, `test-mobile-usability`, `test-input-stabilitas`, `test-glassmorphism` semua LULUS.
-- **Single-screen gameplay 2026-12-03:** state bermain G1–G9 memakai lapisan `css/play-fit.css` (dimuat setelah CSS domain, sebelum `glass.css`) agar shell setinggi satu viewport, area bermain terbesar, dan kontrol utama terlihat tanpa scroll pada 320×568–1280×800. Lobby tetap bisa digulir; gerbang rotasi G5/G9 tetap. Bukti `docs/bukti-single-screen.md`: 72/72 kombinasi LULUS. G5 tetap memakai panggung tetap 1280×720 yang diskalakan, jadi gameplay portrait G5 masih ditunda.
+- **Single-screen gameplay 2026-12-03:** state bermain G1–G9 memakai lapisan `css/play-fit.css` (dimuat setelah CSS domain, sebelum `glass.css`) agar shell setinggi satu viewport, area bermain terbesar, dan kontrol utama terlihat tanpa scroll pada 320×568–1280×800. Lobby tetap bisa digulir; gerbang rotasi G5/G9 tetap. Bukti `docs/bukti-single-screen.md`: 72/72 kombinasi LULUS; mode tamu `docs/bukti-single-screen-guest.md`: 72/72 LULUS. G5 tetap memakai panggung tetap 1280×720 yang diskalakan, jadi gameplay portrait G5 masih ditunda.
+- **Guest alert 2026-12-04:** peringatan tamu hanya tampil di banner hub (tanpa profil) dan guest notice pada lobby tiap game. `UI.gameHeader()` hanya merender tombol “Buat Profil”/guest notice bila opsi `guestNotice` aktif; state bermain aktif, pergantian ronde/level, dan menu saat bermain tidak menampilkan guest alert. G6/G7/G8/G9 memakai opt-in pada beranda/lobby masing-masing; G5 identity panel memakai petunjuk netral. Notifikasi gameplay (feedback jawaban, status, konfirmasi, hasil) tetap utuh. Bukti `docs/bukti-guest-alert.md`: 19/19 LULUS.
 - **Anggaran JS awal:** 1.258.291 byte; hasil terakhir 777.519 byte dari 28 skrip awal.
 - **Remote push yang diminta:** `gemigemi https://github.com/binbonnn/gemigemi.git`, branch `main`.
-- **Rules Firestore:** sudah dipublish 2026-11-30; perubahan gaya kaca, penyederhanaan UI, dan tata letak single-screen tidak mengubah rules dan tidak memerlukan update manual.
+- **Rules Firestore:** sudah dipublish 2026-11-30; perubahan gaya kaca, penyederhanaan UI, tata letak single-screen, dan aturan tampil guest alert tidak mengubah rules dan tidak memerlukan update manual.
 - **Known gaps:** `test-memo-browser.js` diketahui bisa menggantung; runner browser punya path Edge hardcoded; deteksi tumpang-tindih/teks terpotong otomatis masih terbatas; beberapa verifikasi fisik/device nyata (sentuh, iOS/Android, notch, keyboard virtual, dua klien) belum dilakukan.

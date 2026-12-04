@@ -1674,7 +1674,7 @@
     var registered = isRegistered();
 
     host.innerHTML = '<div class="game-shell memo-shell">' +
-      UI.gameHeader({ title: 'Memo Mayhem', subtitle: 'Cosmic Recall', glyph: '✧', backLabel: 'Hub' }) +
+      UI.gameHeader({ title: 'Memo Mayhem', subtitle: 'Cosmic Recall', glyph: '✧', backLabel: 'Hub', guestNotice: true }) +
       '<div class="game-wrap">' +
         '<section class="memo-hero">' +
           '<div class="memo-hero__copy">' +
@@ -1888,7 +1888,7 @@
     var round = run.round;
     if (!round) {
       host.innerHTML = '<div class="game-shell memo-shell memo-shell--play">' +
-        UI.gameHeader({ title: 'Memo Mayhem', subtitle: 'Duel online', glyph: '◈', backLabel: 'Keluar' }) +
+        UI.gameHeader({ title: 'Memo Mayhem', subtitle: 'Duel online', glyph: '◈', backLabel: 'Keluar', guestNotice: true }) +
         '<div class="game-wrap game-wrap--narrow"><section class="room-screen room-screen--waiting">' +
           '<div class="room-badge" aria-hidden="true">◈</div>' +
           '<span class="eyebrow">Duel online</span>' +
@@ -2050,7 +2050,7 @@
     var first = (doc.questions && doc.questions[0]) || {};
     var count = doc.count || ROUND_OPTIONS[0];
     host.innerHTML = '<div class="game-shell memo-shell">' +
-      UI.gameHeader({ title: 'Memo Mayhem', subtitle: 'Duel online', glyph: '◈', backLabel: 'Keluar' }) +
+      UI.gameHeader({ title: 'Memo Mayhem', subtitle: 'Duel online', glyph: '◈', backLabel: 'Keluar', guestNotice: true }) +
       '<div class="game-wrap game-wrap--narrow"><section class="room-screen">' +
         '<div class="room-badge" aria-hidden="true">◈</div>' +
         '<span class="eyebrow">Room dibuat</span>' +
@@ -2110,7 +2110,7 @@
 
   function saveStatusHtml(result) {
     var save = result.save;
-    if (!isRegistered()) return '<p class="tiny muted">Mode tamu: skor tidak ditulis ke profil permanen.</p>';
+    if (!isRegistered()) return '<p class="tiny muted">Skor sesi ini tersimpan di tab ini.</p>';
     if (!save) return '<p class="tiny muted">Menyimpan sesi ke profil Memo…</p>';
     if (save.skipped) return '<p class="tiny muted">' + esc(save.reason || 'Sesi ini tidak disimpan.') + '</p>';
     if (!save.ok) {

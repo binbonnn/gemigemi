@@ -40,7 +40,16 @@ shell setinggi satu viewport, area bermain mendapat ruang terbesar, dan
 kontrol utama tetap terlihat tanpa scroll halaman dari 320×568 sampai
 1280×800. Lobby tetap bisa digulir, dan gerbang rotasi G5/G9 tetap berlaku.
 Bukti: [`docs/bukti-single-screen.md`](docs/bukti-single-screen.md) — 72/72
-kombinasi game × viewport LULUS.
+kombinasi game × viewport LULUS; mode tamu juga 72/72 di
+[`docs/bukti-single-screen-guest.md`](docs/bukti-single-screen-guest.md).
+
+Sejak 2026-12-04, peringatan pemain tamu dibatasi ke lobby saja: banner tamu di
+hub dan guest notice di beranda/lobby tiap game. Saat bermain, berganti
+ronde/level, atau membuka menu di tengah permainan, guest alert dan tombol
+“Buat Profil” di header tidak lagi tampil sehingga fokus bermain tetap bersih.
+Sistem profil, penyimpanan progres, papan skor, timer/skor, dan notifikasi
+gameplay (feedback jawaban, status, konfirmasi, hasil) tetap utuh. Bukti:
+[`docs/bukti-guest-alert.md`](docs/bukti-guest-alert.md) — 19/19 LULUS.
 
 ## Penyimpanan
 
@@ -66,9 +75,9 @@ Aturan keamanan ada di [`firestore.rules`](firestore.rules). File tersebut
 **sudah dipublish ke Firebase** pada 2026-11-30 setelah sintaks `let` untuk
 `rules_version = '2'` diperbaiki. Uji batas lokal 31/31 lulus; Firebase
 Emulator masih belum tersedia di lingkungan ini. Audit kegunaan ponsel
-2026-11-30, perubahan glassmorphism 2026-12-01, dan tata letak single-screen
-2026-12-03 **tidak mengubah aturan**, jadi tidak ada rules yang perlu
-di-update secara manual.
+2026-11-30, perubahan glassmorphism 2026-12-01, tata letak single-screen
+2026-12-03, dan aturan tampil guest alert 2026-12-04 **tidak mengubah aturan**,
+jadi tidak ada rules yang perlu di-update secara manual.
 
 ## Menjalankan
 
@@ -121,12 +130,21 @@ node tools/test-mobile-usability.js # target sentuh, teks, input, modal, G5, G9,
 node tools/test-input-stabilitas.js # tidak ada gambar ulang saat mengetik di G7/G8
 node tools/test-glassmorphism.js    # computed style kaca di 10 rute + modal 844×390
 node tools/test-single-screen.js    # 9 game × 8 viewport, state bermain tanpa scroll
+node tools/test-single-screen.js --guest  # sama, dengan identitas tamu
+node tools/test-guest-alert.js      # guest alert hanya di hub + lobby, tidak saat bermain
 ```
 
 `tools/test-fitur-g6g9.js` juga menguji tombol kembali ke hub, toggle dua kali
 tanpa pergeseran posisi, 24 kombinasi viewport, dan portrait/landscape Piksel;
 bukti lengkapnya ada di `docs/bukti-fitur-g6g9.md`. Runner ini memakan waktu
 beberapa menit karena setiap viewport memuat ulang halaman.
+
+`tools/test-guest-alert.js` membuka harness tanpa `registered=1`, memeriksa
+banner tamu di hub, guest notice di sembilan lobby, lalu menjalankan alur asli
+tiap game sampai state bermain aktif dan memastikan tidak ada guest notice,
+banner hub, atau tombol “Buat Profil” header. `tools/test-single-screen.js`
+menunggu font, animasi masuk, dan sampler `stableLayout` sebelum mengukur agar
+hasil tidak flaky akibat reflow yang belum selesai.
 
 `tools/test-mobile-usability.js` membuka 10 rute pada 320×568, 360×640,
 375×667, 390×844, 412×915, 430×932, 667×375, dan 844×390 dengan DPR 2 serta

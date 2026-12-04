@@ -11,7 +11,7 @@
   var API = GH.loader = {};
 
   var cache = {};
-  var version = window.GH_LOAD_VERSION || '49';
+  var version = window.GH_LOAD_VERSION || '50';
 
   function esc(value) {
     return String(value === null || value === undefined ? '' : value)

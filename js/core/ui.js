@@ -428,8 +428,9 @@
     return !!(GH.identity && typeof GH.identity.isGuestLike === 'function' && GH.identity.isGuestLike());
   }
 
-  UI.guestNotice = function () {
-    if (!isGuest()) return '';
+  UI.guestNotice = function (opts) {
+    opts = opts || {};
+    if (!opts.show || !isGuest()) return '';
     return '<div class="guest-notice" data-gh-guest-notice role="status">' +
       '<span class="guest-notice__icon" aria-hidden="true">!</span>' +
       '<p>' + U.esc(GUEST_MESSAGE) + '</p>' +
@@ -439,6 +440,7 @@
 
   UI.gameHeader = function (opts) {
     opts = opts || {};
+    var showGuest = !!opts.guestNotice && isGuest();
     return '<div class="game-head">' +
       '<button class="back-btn" type="button" data-game-back aria-label="' + U.esc(opts.backLabel || 'Kembali ke hub') + '">' +
         '<span aria-hidden="true">←</span><span class="back-btn__text">' + U.esc(opts.backLabel || 'Hub') + '</span>' +
@@ -448,7 +450,7 @@
         '<div><strong>' + U.esc(opts.title || '') + '</strong><small>' + U.esc(opts.subtitle || '') + '</small></div>' +
       '</div>' +
       '<div class="game-head__actions">' +
-        (isGuest()
+        (showGuest
           ? '<button class="btn btn--ghost btn--sm game-head__profile" type="button" data-open="create-profile" data-gh-create-profile aria-label="Buat Profil">Buat Profil</button>'
           : '') +
         (opts.actions || '') +
@@ -458,7 +460,7 @@
         '<button class="icon-btn" type="button" data-open="settings" aria-label="Setelan" title="Setelan">⚙</button>' +
       '</div>' +
     '</div>' +
-    UI.guestNotice();
+    UI.guestNotice({ show: showGuest });
   };
 
   UI.identityChip = function (name, avatar) {

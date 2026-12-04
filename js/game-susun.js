@@ -160,11 +160,13 @@
     if (kirim) kirim.disabled = !(state.input.length >= 3 && !state.jeda);
   }
   function shell(inner) {
+    var lobbyLayar = state && (state.layar === 'home' || state.layar === 'levels' || state.layar === 'lobby' || state.layar === 'netcoop' || state.layar === 'netrace');
     return UI.gameHeader({
       glyph: '🧩',
       title: 'Susun Kata',
       subtitle: 'Game 08 · susun huruf jadi kata',
-      backLabel: 'Hub'
+      backLabel: 'Hub',
+      guestNotice: !!lobbyLayar
     }) + inner;
   }
 

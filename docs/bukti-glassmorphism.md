@@ -1,6 +1,6 @@
 # Bukti glassmorphism (browser)
 
-Dihasilkan oleh `node tools/test-glassmorphism.js` dengan Edge headless + CDP pada 2026-12-03T04:35:03.605Z.
+Dihasilkan oleh `node tools/test-glassmorphism.js` dengan Edge headless + CDP pada 2026-12-04T16:38:58.159Z.
 Harness `harness-g1g3.html?registered=1&shared=1` memakai stub Firestore/Auth; tidak ada penulisan produksi.
 Bukti ini memeriksa **pemasangan gaya kaca** (computed style), bukan penilaian estetika visual.
 

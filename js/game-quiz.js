@@ -389,7 +389,7 @@
     }
 
     host.innerHTML = '<div class="game-shell" style="--theme-accent:' + cfg.accent + '">' +
-      UI.gameHeader({ title: cfg.title, subtitle: cfg.subtitle, glyph: cfg.glyph, backLabel: 'Hub' }) +
+      UI.gameHeader({ title: cfg.title, subtitle: cfg.subtitle, glyph: cfg.glyph, backLabel: 'Hub', guestNotice: true }) +
       '<div class="game-wrap">' +
         '<section class="game-hero game-hero--' + cfg.id + '">' +
           '<div class="game-hero__copy">' +

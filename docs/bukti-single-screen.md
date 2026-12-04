@@ -1,6 +1,6 @@
 # Bukti single-screen gameplay
 
-Dihasilkan oleh `node tools/test-single-screen.js` dengan Edge headless + CDP pada 2026-12-03T04:28:56.791Z.
+Dihasilkan oleh `node tools/test-single-screen.js` dengan Edge headless + CDP pada 2026-12-04T16:35:34.194Z.
 
 Runner memakai `harness-g1g3.html` (stub Firestore/Auth) dan menjalankan state bermain asli tiap game: G1–G3 kuis, G4 Memo, G5 battle, G6 arena, G7 papan kata, G8 papan susun, G9 kanvas mengemudi. Gerbang rotasi G5/G9 ditutup otomatis sebelum pengukuran.
 

@@ -19,8 +19,11 @@ const { spawn } = require('child_process');
 
 const EDGE = 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe';
 const PORT = 9241;
-const BASE = 'http://127.0.0.1:4173/harness-g1g3.html?registered=1&uid=uji-single-screen&shared=1#/';
-const OUT = path.resolve(__dirname, '../docs/bukti-single-screen.md');
+const GUEST = process.argv.indexOf('--guest') >= 0;
+const BASE = GUEST
+  ? 'http://127.0.0.1:4173/harness-g1g3.html?shared=1#/'
+  : 'http://127.0.0.1:4173/harness-g1g3.html?registered=1&uid=uji-single-screen&shared=1#/';
+const OUT = path.resolve(__dirname, GUEST ? '../docs/bukti-single-screen-guest.md' : '../docs/bukti-single-screen.md');
 
 const ARGS = {};
 process.argv.slice(2).forEach(function (arg) {
@@ -111,6 +114,8 @@ const GAMES = [
     focus: ['.ka-playhead', '.ka-status', '.ka-board', '.ka-entry', '.ka-keyboard'],
     boxes: ['.game-shell', '.game-head', '.game-wrap', '.ka-content', '.ka-content .game-head', '.ka-playhead', '.ka-status', '.ka-modifier', '.ka-modules', '.ka-board', '.ka-entry', '.ka-keyboard', '.ka-keyrow', '.ka-key', '.ka-legend'],
     start: async function (c) {
+      // Kasus terberat: pilih kata 6 huruf agar papan butuh baris paling banyak.
+      await klik(c, '[data-ka="panjang"][data-v="6"]');
       await klik(c, '[data-ka="latihan"]');
       await waitFor(c, `!!document.querySelector('.ka-board')`, 8000, 'G7 board');
     }
@@ -235,6 +240,32 @@ async function frame(cdp) {
   await evaluate(cdp, `new Promise(function (r) {
     requestAnimationFrame(function () { requestAnimationFrame(function () { r(true); }); }); })`);
   await sleep(80);
+}
+
+/* Tunggu sampai posisi elemen bermain benar-benar diam (animasi masuk dan
+   reflow selesai) sebelum mengukur, supaya hasil tidak flaky. */
+async function stableLayout(cdp, selector, timeout) {
+  const expr = `(() => {
+    var el = document.querySelector(${JSON.stringify(selector)});
+    if (!el) return '';
+    var r = el.getBoundingClientRect();
+    return [r.left, r.top, r.right, r.bottom, window.innerWidth, window.innerHeight]
+      .map(function (n) { return Math.round(n * 10) / 10; }).join(',');
+  })()`;
+  const end = Date.now() + (timeout || 2500);
+  let prev = null, sama = 0;
+  while (Date.now() < end) {
+    const now = await evaluate(cdp, expr);
+    if (now && now === prev) {
+      sama += 1;
+      if (sama >= 2) return true;
+    } else {
+      prev = now;
+      sama = 0;
+    }
+    await sleep(120);
+  }
+  return false;
 }
 
 async function measure(cdp, game) {
@@ -397,6 +428,9 @@ function main() {
             await frame(cdp);
             // Tunggu animasi masuk (260 ms) selesai agar yang diukur adalah tata letak final.
             await sleep(360);
+            // Sampler posisi: jangan ukur saat masih ada animasi/reflow yang bergerak.
+            await stableLayout(cdp, game.play);
+            await frame(cdp);
             row.m = await measure(cdp, game);
             row.ok = statusOf(row.m) === 'LULUS';
             if (ARGS.shot) {
@@ -454,8 +488,9 @@ function main() {
         });
       });
 
-      const isi = '# Bukti single-screen gameplay\n\n' +
-        'Dihasilkan oleh `node tools/test-single-screen.js` dengan Edge headless + CDP pada ' + new Date().toISOString() + '.\n\n' +
+      const isi = '# Bukti single-screen gameplay' + (GUEST ? ' (tamu)' : '') + '\n\n' +
+        'Dihasilkan oleh `node tools/test-single-screen.js' + (GUEST ? ' --guest' : '') + '` dengan Edge headless + CDP pada ' + new Date().toISOString() + '.\n\n' +
+        (GUEST ? 'Mode identitas: **tamu** (tanpa profil terdaftar).\n\n' : '') +
         'Runner memakai `harness-g1g3.html` (stub Firestore/Auth) dan menjalankan state bermain asli tiap game: ' +
         'G1–G3 kuis, G4 Memo, G5 battle, G6 arena, G7 papan kata, G8 papan susun, G9 kanvas mengemudi. ' +
         'Gerbang rotasi G5/G9 ditutup otomatis sebelum pengukuran.\n\n' +

@@ -1,6 +1,6 @@
 # Bukti fitur dan tombol G6–G9 (browser)
 
-Dihasilkan oleh `node tools/test-fitur-g6g9.js` dengan Edge headless + CDP pada 2026-12-02T06:06:06.537Z.
+Dihasilkan oleh `node tools/test-fitur-g6g9.js` dengan Edge headless + CDP pada 2026-12-04T16:41:52.227Z.
 Setiap tombol beranda diklik dari halaman yang baru dimuat. Tabel alur memuat interaksi lanjutan di dalam game.
 Harness `harness-g1g3.html?registered=1&shared=1` memakai stub Firestore/Auth; tidak ada penulisan produksi.
 
@@ -23,7 +23,7 @@ Harness `harness-g1g3.html?registered=1&shared=1` memakai stub Firestore/Auth; t
 | Tebak Kata Angkasa | 2 | `` | ⚙ | ya | 622 char · dialog: SetelanSuara, gerak, dan penyimpanan×Efek suaraNada sintetis untuk jawaban, temb | 0 | LULUS |
 | Tebak Kata Angkasa | 3 | `ka:harian` | ☀Misi HarianSatu kata untuk semua, sekali sehari | ya | 239 char | 0 | LULUS |
 | Tebak Kata Angkasa | 4 | `ka:latihan` | ◇Latihan BebasKata acak, tanpa batas | ya | 228 char | 0 | LULUS |
-| Tebak Kata Angkasa | 5 | `ka:ekspedisi` | ✧Ekspedisi5 sektor, modifier, dan Modul | ya | 363 char | 0 | LULUS |
+| Tebak Kata Angkasa | 5 | `ka:ekspedisi` | ✧Ekspedisi5 sektor, modifier, dan Modul | ya | 356 char | 0 | LULUS |
 | Tebak Kata Angkasa | 6 | `ka:sandi` | ⚡Balapan SandiDuel 3 ronde dengan kode room | ya | 278 char | 0 | LULUS |
 | Tebak Kata Angkasa | 7 | `ka:coop` | ♡Co-op BergantianSatu papan, bergantian, 6 reaks | ya | 308 char | 0 | LULUS |
 | Tebak Kata Angkasa | 8 | `ka:stats` | ▤Statistik & LencanaKadet · 0 kemenangan | ya | 788 char | 0 | LULUS |
@@ -48,7 +48,7 @@ Harness `harness-g1g3.html?registered=1&shared=1` memakai stub Firestore/Auth; t
 | Susun Kata | 14 | `su:toggle` | Penanda buta warna | ya | 614 char | 0 | LULUS |
 | Piksel Prix | 2 | `` | ⚙ | ya | 2046 char · dialog: SetelanSuara, gerak, dan penyimpanan×Efek suaraNada sintetis untuk jawaban, temb | 0 | LULUS |
 | Piksel Prix | 3 | `pk:drive` | Mulai balapan → | ya | 1510 char | 0 | LULUS |
-| Piksel Prix | 4 | `pk:latihan` | Latihan A1 | ya | 1498 char | 0 | LULUS |
+| Piksel Prix | 4 | `pk:latihan` | Latihan A1 | ya | 1482 char | 0 | LULUS |
 | Piksel Prix | 5 | `pk:gas-manual` | Gas Manual: mati | ya | 2065 char | 0 | LULUS |
 | Piksel Prix | 6 | `pk:pilih` | 1Sawah Teraseringsawah · 6 checkpoint★☆☆☆Belum a | ya | 2046 char | 0 | LULUS |
 | Piksel Prix | 7 | `pk:pilih` | 2Pesisir Senjapesisir · 6 checkpoint★☆☆☆Belum ad | ya | 2046 char | 0 | LULUS |
@@ -72,9 +72,9 @@ Harness `harness-g1g3.html?registered=1&shared=1` memakai stub Firestore/Auth; t
 
 | Game | Rangkaian klik | Bukti state/UI | Console | Status |
 |---|---|---|---|---|
-| Duel Refleks | uji → T1 → 5 tap arena → Lihat hasil | {"klik":"uji → T1 → 5 tap arena → Lihat hasil","tap":5,"hasil":"Uji Reaksi · T1KilatRata-rata150 msTerbaik111 msMedian147 msKonsistensi35.2 ms12345Ulangi T1Kembali"} | 0 | LULUS |
-| Tebak Kata Angkasa | latihan → 5 huruf → MASUK | {"klik":"latihan → 5 huruf → MASUK","kata":"abadi","sebelum":{"entry":"ABADI","baris":6},"sesudah":{"entry":"","baris":6,"teks":"←Hub🚀Tebak Kata AngkasaGame 07 · kata, roket, dan angkasa⚙Latihan BebasOrbitkan kata rahasia🚀1/6 peluncurana×b○a×d×i○Ketik 5 hurufQWERTYUI○OPA×SD×FG"}} | 0 | LULUS |
-| Susun Kata | bebas → ubin kata valid → Kirim | {"klik":"bebas → ubin kata valid → Kirim","kata":"age","sebelum":"AGE","sesudah":{"stats":["Skor8","Sisa waktu1:30","Kata1"],"catatan":"AGE +8 · Emas ×2!"}} | 0 | LULUS |
+| Duel Refleks | uji → T1 → 5 tap arena → Lihat hasil | {"klik":"uji → T1 → 5 tap arena → Lihat hasil","tap":5,"hasil":"Uji Reaksi · T1KilatRata-rata155 msTerbaik119 msMedian168 msKonsistensi28.0 ms12345Ulangi T1Kembali"} | 0 | LULUS |
+| Tebak Kata Angkasa | latihan → 5 huruf → MASUK | {"klik":"latihan → 5 huruf → MASUK","kata":"abadi","sebelum":{"entry":"ABADI","baris":6},"sesudah":{"entry":"","baris":6,"teks":"←Hub🚀Tebak Kata AngkasaGame 07 · kata, roket, dan angkasa⚙Latihan BebasOrbitkan kata rahasia🚀1/6 peluncurana×b×a×d○i○Ketik 5 hurufQWERTYUI○OPA×SD○FG"}} | 0 | LULUS |
+| Susun Kata | bebas → ubin kata valid → Kirim | {"klik":"bebas → ubin kata valid → Kirim","kata":"aka","sebelum":"AKA","sesudah":{"stats":["Skor3","Sisa waktu1:30","Kata1"],"catatan":"AKA +3"}} | 0 | LULUS |
 | Piksel Prix | pilih → drive → jeda → reset → F2 → ekspor → selesai | {"klik":"pilih → drive → jeda → reset → F2 → ekspor → selesai","terpilih":"true","jeda":true,"panel":true,"json":2381,"hasil":true} | 0 | LULUS |
 
 ## Tombol kembali ke hub
@@ -128,8 +128,8 @@ Harness `harness-g1g3.html?registered=1&shared=1` memakai stub Firestore/Auth; t
 
 | Mode | Overlay | Kanvas | Stage | Muat | Tutup overlay | Console | Status |
 |---|---|---|---|---|---|---|---|
-| portrait | grid | 356x200 | 358x201 | ya | ya | 0 | LULUS |
-| landscape | none | 428x241 | 430x242 | ya | — | 0 | LULUS |
+| portrait | grid | 369x578 | 371x580 | ya | ya | 0 | LULUS |
+| landscape | none | 247x179 | 249x181 | ya | — | 0 | LULUS |
 
 **Ringkasan:** LULUS — 59 tombol beranda, 4 alur singkat, 4 navigasi hub, 4 toggle, 24 viewport, dan 2 orientasi tanpa error/warning console..
 

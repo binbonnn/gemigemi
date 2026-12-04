@@ -458,6 +458,7 @@
     var wins = S.getDuelWins ? S.getDuelWins('refleks') : [];
     var totalWins = wins.reduce(function (a, b) { return a + num(b.wins); }, 0);
     paint(
+      UI.guestNotice({ show: true }) +
       '<div class="rf-home">' +
         '<div class="rf-hero">' +
           '<span class="eyebrow">Arena reaksi</span>' +

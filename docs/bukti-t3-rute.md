@@ -1,7 +1,7 @@
 # Bukti T3 — tautan langsung dan refresh semua rute
 
 Dihasilkan oleh `node tools/test-lazy-routes.js` memakai Edge headless + CDP
-terhadap `harness-g1g3.html` pada `http://127.0.0.1:4173/` pada 2026-12-03T04:29:38.792Z.
+terhadap `harness-g1g3.html` pada `http://127.0.0.1:4173/` pada 2026-12-04T16:36:19.252Z.
 Log console tipe `error`/`warning` dan exception dikumpulkan per rute.
 
 | Rute | Label | Tautan langsung | Panjang teks | # skrip di DOM | Skrip malas termuat | Error/warning console |

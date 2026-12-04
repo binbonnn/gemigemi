@@ -1,6 +1,6 @@
 # Bukti stabilitas input G7/G8 (browser)
 
-Dihasilkan oleh `node tools/test-input-stabilitas.js` dengan Edge headless + CDP pada 2026-12-03T04:34:54.029Z.
+Dihasilkan oleh `node tools/test-input-stabilitas.js` dengan Edge headless + CDP pada 2026-12-04T16:38:47.408Z.
 Setiap langkah memeriksa identitas simpul DOM yang sama (header, papan, keyboard, entri, dan ubin), bukan hanya teks yang tampak.
 G7 juga menghitung mutasi `childList` pada anak langsung konten: harus 0 saat mengetik dan backspace.
 Harness `harness-g1g3.html?registered=1&shared=1` memakai stub Firestore/Auth; tidak ada penulisan produksi.
@@ -14,10 +14,10 @@ Harness `harness-g1g3.html?registered=1&shared=1` memakai stub Firestore/Auth; t
 | Tebak Kata Angkasa | ketik r | KAMAR | KAMAR | 0 | 0 | 0 | 0 | LULUS |
 | Tebak Kata Angkasa | backspace | KAMA | KAMA | 0 | 0 | 0 | 0 | LULUS |
 | Tebak Kata Angkasa | backspace | KAM | KAM | 0 | 0 | 0 | 0 | LULUS |
-| Susun Kata | ubin 0 | T | T | 0 | 0 | 0 | 0 | LULUS |
-| Susun Kata | ubin 1 | TB | TB | 0 | 0 | 0 | 0 | LULUS |
-| Susun Kata | ubin 2 | TBR | TBR | 0 | 0 | 0 | 0 | LULUS |
-| Susun Kata | backspace | TB | TB | 0 | 0 | 0 | 0 | LULUS |
+| Susun Kata | ubin 0 | M | M | 0 | 0 | 0 | 0 | LULUS |
+| Susun Kata | ubin 1 | MN | MN | 0 | 0 | 0 | 0 | LULUS |
+| Susun Kata | ubin 2 | MNA | MNA | 0 | 0 | 0 | 0 | LULUS |
+| Susun Kata | backspace | MN | MN | 0 | 0 | 0 | 0 | LULUS |
 
 **Ringkasan:** LULUS — 2 game, 11 langkah input tanpa penggantian simpul utama, tanpa mutasi `childList` di G7, dan tanpa error/warning console..
 

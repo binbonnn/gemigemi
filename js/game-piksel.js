@@ -223,6 +223,7 @@
             return kartuTrack(def, T.byId(def.id), def.id === aktif);
         }).join('');
         return '<div class="pk-home">' +
+            UI.guestNotice({ show: true }) +
             '<section class="pk-hero">' +
             '<span class="eyebrow">10 sirkuit · 3 lap</span>' +
             '<h1>Pilih sirkuit, lalu bakar aspalnya.</h1>' +

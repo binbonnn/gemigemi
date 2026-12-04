@@ -114,7 +114,6 @@
   function player() { return S.getProfile(); }
 
   /* Identitas cloud: aturan main tetap dari modul ZIP, jembatan memakai UID rebuild. */
-  var GUEST_NOTICE = 'Kamu sedang bermain sebagai tamu. Buat profil pemain untuk menyimpan progres, skor, dan pencapaian di semua game.';
   var NS_BOARD_KEYS = ['nusantara:solo', 'nusantara:week'];
 
   function hashText(text) {
@@ -489,7 +488,7 @@
     var id = state.nsIdentity;
     var body;
     if (!currentUid()) {
-      body = '<p class="tiny muted">' + esc(GUEST_NOTICE) + '</p>';
+      body = '<p class="tiny muted">Masuk dengan profil terdaftar untuk memakai nama dan PIN Nusantara.</p>';
     } else if (id.proof) {
       body = '<p class="ns-id-name"><span class="badge badge--theme">' + esc(id.proof.name) + '</span>' +
         '<span class="tiny muted">' + fmt((id.player && id.player.tot && id.player.tot.score) || 0) + ' poin</span></p>' +
@@ -525,7 +524,7 @@
     var startDisabled = viewReady ? '' : ' disabled';
 
     host.innerHTML = '<div class="game-shell">' +
-      UI.gameHeader({ title: 'Nusantara Sirna', subtitle: 'Solo', glyph: '♜', backLabel: 'Hub' }) +
+      UI.gameHeader({ title: 'Nusantara Sirna', subtitle: 'Solo', glyph: '♜', backLabel: 'Hub', guestNotice: true }) +
       '<div class="game-wrap game-wrap--play">' +
         viewStatusHtml() +
         '<section class="game-hero game-hero--nusantara ns-hero">' +
